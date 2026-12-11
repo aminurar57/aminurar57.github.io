@@ -34,7 +34,7 @@ set('proj', (S.projects || []).map(p => {
 
 set('aboutp', (S.about || []).map(p => `<p>${esc(p)}</p>`).join(''));
 set('xp', (S.experience || []).map(x => `<div class="xp"><h3>${esc(x.role)}</h3><div class="org">${esc(x.org)}, ${esc(x.when)}</div>
-  <ul>${(x.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join(''));
+  ${(x.points || []).length ? `<ul>${x.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>`).join(''));
 set('kit', (S.toolkit || []).map(t => `<li>${esc(t)}</li>`).join(''));
 set('learning', (S.learning || []).map(([t, w]) => `<li><span>${esc(t)}</span><time>${esc(w)}</time></li>`).join(''));
 set('notelist', (S.notes || []).map(n => { const u = url(n.url);

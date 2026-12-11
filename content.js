@@ -86,6 +86,16 @@ window.SITE = {
       when: "Present",
       points: [
       ]
+    },
+    {
+      org: "OYO",
+      role: "Revenue Lead",
+      when: "From Jun 2024",   // add the end month, e.g. "Jun 2024 to Mar 2025"
+      points: [
+        "Led pricing, inventory control and demand forecasting for a portfolio of partner hotels to grow revenue.",
+        "Used data on market trends, customer behaviour and performance metrics to drive pricing and planning decisions.",
+        "Managed a large hotel portfolio, working with partners to keep it aligned with company goals."
+      ]
     }
   ],
 
