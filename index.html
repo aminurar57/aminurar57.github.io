@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aminur: fraud, ML and AI</title>
+<meta name="claude:search" content="A personal portfolio site with an interactive mountain scene: a cartoon hiker and his mountain dog follow the cursor with their eyes, wave and wag up close, can be dragged and tossed, and the dog fetches sticks thrown by clicking the ground. Below are projects as camps on a climb, about, a route timeline, notes and contact. Also called a developer portfolio or personal homepage.">
+<meta name="description" content="Aminur: risk analyst in fraud strategy, building machine learning and AI skills in public.">
+<meta property="og:title" content="Aminur: fraud, ML and AI">
+<meta property="og:description" content="Risk analyst in fraud strategy, building machine learning and AI in public. Come say hi to the hiker and his dog.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aminurar57.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3ecef">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="og.png">
+<link rel="preload" href="assets/fonts/hanken-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="me" href="#top" id="me">Aminur</a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#notes">Notes</a></li><li><a href="#life">Beyond work</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="top">
+  <section class="hero">
+    <div class="in herogrid">
+      <h1 id="headline">Every spike tells you something. I find out what.</h1>
+      <div>
+        <p class="role" id="role"></p>
+        <p class="intro" id="intro"></p>
+        <div class="btns" id="herobtns"></div>
+      </div>
+    </div>
+    <div class="scene" id="scenebox">
+      <svg id="scene" aria-hidden="true"></svg>
+      <div class="bub" id="bubble" hidden></div>
+      <div class="hint">
+        <p id="hinttext">Drag us around, or click the ground to throw a stick.</p>
+        <button type="button" class="btn sm" id="throwbtn">Throw a stick</button>
+        <span class="count" id="fetched" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark projects" id="projects"><div class="in">
+    <h2>Projects, one camp at a time</h2>
+    <p class="sub">What I'm building as I learn. Each one ships with code and a write-up.</p>
+    <div class="cards" id="proj"></div>
+  </div></section>
+
+  <section class="light" id="about"><div class="in two">
+    <div>
+      <h2>Where data meets fraud decisions</h2>
+      <div id="aboutp"></div>
+      <div id="xp"></div>
+    </div>
+    <div>
+      <h3>Toolkit today</h3>
+      <ul class="chips" id="kit"></ul>
+      <h3 class="gap">Learning next</h3>
+      <ul class="learnlist" id="learning"></ul>
+    </div>
+  </div></section>
+
+  <section class="light route" id="route"><div class="in">
+    <h2>The route</h2>
+    <div id="tl"></div>
+  </div></section>
+
+  <section class="light" id="notes"><div class="in">
+    <h2>Notes</h2>
+    <ul class="notes" id="notelist"></ul>
+  </div></section>
+
+  <section class="light" id="life"><div class="in">
+    <h2>Beyond work</h2>
+    <div class="life" id="lifelist"></div>
+  </div></section>
+</main>
+
+<footer class="dark" id="contact"><div class="in">
+  <div class="contact">
+    <h2>Let's talk fraud, risk and applied ML</h2>
+    <div class="btns" id="contactbtns"></div>
+  </div>
+  <p class="fine">Every project here uses public or synthetic data. Nothing on this site reflects American Express data, models or methods, and views are my own. A static page with no cookies and no tracking. <span id="yr"></span></p>
+</div></footer>
+
+<script src="content.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

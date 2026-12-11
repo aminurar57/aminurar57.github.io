@@ -1,0 +1,129 @@
+/* ==========================================================================
+   content.js — THE ONLY FILE YOU NEED TO EDIT
+   --------------------------------------------------------------------------
+   Everything on the site comes from here. Change the text between quotes,
+   save, commit. Rules of thumb:
+   - Keep the commas and brackets exactly as they are.
+   - To add an item to a list, copy an existing { ... } block, paste it,
+     put a comma between blocks, and edit it.
+   - Leave a link as "" to hide its button.
+   - Before you publish: no Amex numbers, thresholds, rule logic or
+     internal names. Public or synthetic data only.
+   ========================================================================== */
+
+window.SITE = {
+
+  name: "Aminur",
+  role: "Risk Analyst, First-Party Fraud Strategy @ American Express",
+  headline: "Fraud analyst by day. Learning ML one camp at a time.",
+  intro: "I'm a risk analyst on the First-Party Fraud Strategy team at American Express, building machine learning and AI skills in public. Say hi to me and my trail buddy below.",
+
+  // The hero scene: your dog's name, and things you say when clicked.
+  dog: "Sheru",
+  quips: [
+    "Hi! I'm Aminur.",
+    "Next camp: a fraud model of my own.",
+    "Currently learning: scikit-learn.",
+    "Click the ground and Sheru will fetch.",
+    "The tent is base camp. My projects live there.",
+    "Every summit starts with one step."
+  ],
+
+  links: {
+    linkedin: "https://www.linkedin.com/in/aminurar57/",
+    github:   "https://github.com/aminurar57",
+    email:    "",          // optional, e.g. "you@example.com"
+    resume:   ""           // e.g. "resume.pdf" after you upload a PDF next to index.html
+  },
+
+  /* ---------- Projects ----------
+     stage:  a short label shown above the title (anything you like)
+     status: "live", "building", "planned" or "soon"
+             "soon" shows a dashed placeholder card. Replace those
+             blocks with your real projects as you ship them.
+     stack:  tools used, shown as small tags
+     Links:  leave "" until they exist; buttons appear automatically. */
+  projects: [
+    {
+      stage: "Base camp",
+      status: "building",
+      name: "Movie Recommendation System",
+      what: "A content-based recommender built on the TMDB 5000 movies dataset. Each film's overview, genres, keywords, cast and director are merged into one text profile, vectorised, and compared with cosine similarity to suggest the five closest films. Served as a Streamlit app.",
+      learned: "Text preprocessing, bag-of-words vectors, similarity search and shipping a model as an app. Built by following CampusX's tutorial; my own extensions come next.",
+      stack: ["Python", "pandas", "scikit-learn", "NLTK", "Streamlit"],
+      repo: "", demo: "", post: ""
+    },
+    {
+      stage: "The climb",
+      status: "soon",
+      name: "Next project",
+      what: "In the works. A fraud and risk project on public or synthetic data.",
+      learned: "",
+      stack: [],
+      repo: "", demo: "", post: ""
+    },
+    {
+      stage: "Summit push",
+      status: "soon",
+      name: "Coming in 2027",
+      what: "An applied AI project. Details when there's something worth showing.",
+      learned: "",
+      stack: [],
+      repo: "", demo: "", post: ""
+    }
+  ],
+
+  /* ---------- About ---------- */
+  about: [
+    "Fraud strategy is mostly about where to draw the line: which patterns deserve an alert, how sensitive a threshold should be, and what it costs when you're wrong in either direction.",
+    "That's the part most machine learning courses skip, and the part I know best. Now I'm adding ML and AI engineering on top of that domain knowledge, one shipped project at a time."
+  ],
+
+  experience: [
+    {
+      org: "American Express",
+      role: "Risk Analyst, First-Party Fraud Strategy",
+      when: "Present",
+      points: [
+        "Designed a monitoring control with statistically robust alert thresholds, built on Z-scores and rolling baselines, and presented it to leadership.",
+        "Daily work in SQL, statistics and anomaly detection to detect and reduce fraud risk while protecting good customers.",
+        "Translate trade-offs between catching fraud and customer friction into decisions non-technical leaders can act on."
+      ]
+    }
+  ],
+
+  toolkit: ["SQL", "Statistics", "Anomaly detection", "Fraud strategy", "Python", "Stakeholder communication"],
+
+  // What you're learning: [skill, when]
+  learning: [
+    ["scikit-learn & model evaluation", "Dec 2026"],
+    ["XGBoost, LightGBM, SHAP", "Jan 2027"],
+    ["FastAPI, Docker, MLflow", "Feb 2027"],
+    ["LLMs, RAG, agents, evals", "Mar 2027"]
+  ],
+
+  // The route: [stage, start "YYYY-MM-DD", end "YYYY-MM-DD"]
+  roadmap: [
+    ["Foundations",    "2026-11-30", "2027-01-11"],
+    ["Fraud ML",       "2027-01-11", "2027-02-22"],
+    ["AI engineering", "2027-02-22", "2027-04-05"],
+    ["Next role",      "2027-04-05", "2027-05-31"]
+  ],
+
+  /* ---------- Notes / writing ----------
+     Newest first. url: a LinkedIn post, a blog, anything. "" = coming soon. */
+  notes: [
+    { date: "2027-01", title: "What fraud analysts know that most ML courses never teach", url: "" },
+    { date: "2026-12", title: "Z-score alerts are simple. Getting them right isn't.", url: "" },
+    { date: "2026-12", title: "A model that is 99.8% accurate and catches no fraud", url: "" },
+    { date: "2026-11", title: "Why a fraud analyst is learning machine learning in public", url: "" }
+  ],
+
+  /* ---------- Beyond work ---------- */
+  life: [
+    { title: "Mountains", text: "Winter in Kinnaur, Spiti on the list. Mountain roads are where I think best." },
+    { title: "Riding", text: "A Royal Enfield Meteor 350 and any excuse for a long road." },
+    { title: "Games", text: "Video games and game design, mostly for how the systems are built." },
+    { title: "Writing", text: "Working on a short book, Start Before You're Ready." }
+  ]
+};
