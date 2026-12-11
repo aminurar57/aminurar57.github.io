@@ -118,7 +118,7 @@ window.SITE = {
      ["Class 6-10, CBSE", "Jawahar Navodaya Vidyalaya (JNV)", "2013 to 2018"]
   ],
 
-  toolkit: ["SQL", "Statistics", "Anomaly detection", "Fraud strategy", "Python", "Stakeholder communication"],
+  toolkit: ["SQL", "Statistics", "Anomaly detection", "Strategy", "Python", "Stakeholder communication"],
 
   // What you're learning: [skill, when]
   learning: [
@@ -131,7 +131,7 @@ window.SITE = {
   // The route: [stage, start "YYYY-MM-DD", end "YYYY-MM-DD"]
   roadmap: [
     ["Foundations",    "2026-11-30", "2027-01-11"],
-    ["Fraud ML",       "2027-01-11", "2027-02-22"],
+    ["Machine Learning",       "2027-01-11", "2027-02-22"],
     ["AI engineering", "2027-02-22", "2027-04-05"],
     ["Next role",      "2027-04-05", "2027-05-31"]
   ],
@@ -139,10 +139,10 @@ window.SITE = {
   /* ---------- Notes / writing ----------
      Newest first. url: a LinkedIn post, a blog, anything. "" = coming soon. */
   notes: [
-    { date: "2027-01", title: "What fraud analysts know that most ML courses never teach", url: "" },
+    { date: "2027-01", title: "ML courses never teach", url: "" },
     { date: "2026-12", title: "Z-score alerts are simple. Getting them right isn't.", url: "" },
     { date: "2026-12", title: "A model that is 99.8% accurate and catches no fraud", url: "" },
-    { date: "2026-11", title: "Why a fraud analyst is learning machine learning in public", url: "" }
+    { date: "2026-11", title: "Why learning machine learning in public", url: "" }
   ],
 
   /* ---------- Beyond work ---------- */
