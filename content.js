@@ -16,13 +16,13 @@ window.SITE = {
   name: "Aminur",
   role: "Sr Analyst, Risk Management @ American Express",
   headline: "Learning ML one camp at a time.",
-  intro: "I'm a risk analyst on the First-Party Fraud Strategy team, building machine learning and AI skills in public. Say hi to me and my trail buddy below.",
+  intro: "I'm a risk analyst on the First-Party Fraud Strategy team, at work. In my own time I am busy exploring and currently building machine learning and AI skills. Say hi to me and my trail buddy below.",
 
   // The hero scene: your dog's name, and things you say when clicked.
   dog: "Sheru",
   quips: [
     "Hi!",
-    "Next camp: a fraud model of my own.",
+    "Next camp: ML model of my own.",
     "Currently learning: scikit-learn.",
     "Click the ground and Sheru will fetch.",
     "The tent is base camp. My projects live there.",
@@ -57,7 +57,7 @@ window.SITE = {
       stage: "The climb",
       status: "soon",
       name: "Next project",
-      what: "In the works. A fraud and risk project on public or synthetic data.",
+      what: "Feel free to chip in your ideas, until than I am busy learning",
       learned: "",
       stack: [],
       repo: "", demo: "", post: ""
@@ -75,19 +75,16 @@ window.SITE = {
 
   /* ---------- About ---------- */
   about: [
-    "Fraud strategy is mostly about where to draw the line: which patterns deserve an alert, how sensitive a threshold should be, and what it costs when you're wrong in either direction.",
-    "That's the part most machine learning courses skip, and the part I know best. Now I'm adding ML and AI engineering on top of that domain knowledge, one shipped project at a time."
+    "Strategy is mostly about solving a solution and building a long term system along the way",
+    "That's the part most machine learning courses skip, and the part I know best. Now I'm adding ML and AI domain knowledge and working on 1 project at a time."
   ],
 
   experience: [
     {
       org: "American Express",
-      role: "Risk Analyst, First-Party Fraud Strategy",
+      role: "Sr Analyst, Risk Management",
       when: "Present",
       points: [
-        "Designed a monitoring control with statistically robust alert thresholds, built on Z-scores and rolling baselines, and presented it to leadership.",
-        "Daily work in SQL, statistics and anomaly detection to detect and reduce fraud risk while protecting good customers.",
-        "Translate trade-offs between catching fraud and customer friction into decisions non-technical leaders can act on."
       ]
     }
   ],
