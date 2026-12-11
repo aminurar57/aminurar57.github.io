@@ -14,14 +14,14 @@
 window.SITE = {
 
   name: "Aminur",
-  role: "Risk Analyst, First-Party Fraud Strategy @ American Express",
-  headline: "Fraud analyst by day. Learning ML one camp at a time.",
-  intro: "I'm a risk analyst on the First-Party Fraud Strategy team at American Express, building machine learning and AI skills in public. Say hi to me and my trail buddy below.",
+  role: "Sr Analyst, Risk Management @ American Express",
+  headline: "Learning ML one camp at a time.",
+  intro: "I'm a risk analyst on the First-Party Fraud Strategy team, building machine learning and AI skills in public. Say hi to me and my trail buddy below.",
 
   // The hero scene: your dog's name, and things you say when clicked.
   dog: "Sheru",
   quips: [
-    "Hi! I'm Aminur.",
+    "Hi!",
     "Next camp: a fraud model of my own.",
     "Currently learning: scikit-learn.",
     "Click the ground and Sheru will fetch.",
