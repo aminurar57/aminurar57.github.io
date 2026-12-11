@@ -120,7 +120,7 @@ window.SITE = {
   life: [
     { title: "Mountains", text: "Winter in Kinnaur, Spiti on the list. Mountain roads are where I think best." },
     { title: "Riding", text: "A Royal Enfield Meteor 350 and any excuse for a long road." },
-    { title: "Games", text: "Video games and game design, mostly for how the systems are built." },
+    { title: "Games", text: "Video games, mostly for the love of it." },
     { title: "Writing", text: "Working on a short book, Start Before You're Ready." }
   ]
 };
