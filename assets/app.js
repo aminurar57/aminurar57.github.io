@@ -37,6 +37,9 @@ set('xp', (S.experience || []).map(x => `<div class="xp"><h3>${esc(x.role)}</h3>
   ${(x.points || []).length ? `<ul>${x.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>`).join(''));
 set('kit', (S.toolkit || []).map(t => `<li>${esc(t)}</li>`).join(''));
 set('learning', (S.learning || []).map(([t, w]) => `<li><span>${esc(t)}</span><time>${esc(w)}</time></li>`).join(''));
+const EDU = S.education || [];
+if (EDU.length) set('edu', EDU.map(([q, s, y]) => `<li><span><b>${esc(s)}</b><br>${esc(q)}</span><time>${esc(y)}</time></li>`).join(''));
+else { $('eduh').hidden = true; $('edu').hidden = true; }
 set('notelist', (S.notes || []).map(n => { const u = url(n.url);
   return `<li><time>${ym(n.date)}</time>${u ? `<a href="${esc(u)}"${tgt(u)}>${esc(n.title)}</a><span class="soon">Read</span>` : `<span>${esc(n.title)}</span><span class="soon">Soon</span>`}</li>`; }).join(''));
 set('lifelist', (S.life || []).map(x => `<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join(''));

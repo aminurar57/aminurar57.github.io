@@ -111,6 +111,12 @@ window.SITE = {
     }
   ],
 
+  // Education: [qualification, school, years]
+  education: [
+    ["B.Tech, Civil Engineering", "IIT Guwahati", "2020 to 2024"],
+    ["Class 12 and JEE, PCM and Computer Science", "Dakshana Foundation", "2018 to 2020"]
+  ],
+
   toolkit: ["SQL", "Statistics", "Anomaly detection", "Fraud strategy", "Python", "Stakeholder communication"],
 
   // What you're learning: [skill, when]
