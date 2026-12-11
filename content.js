@@ -82,19 +82,31 @@ window.SITE = {
   experience: [
     {
       org: "American Express",
-      role: "Sr Analyst, Risk Management",
-      when: "Present",
+      role: "Senior Analyst, Risk Management",
+      when: "Dec 2024 to present",
       points: [
+        "Promoted to Senior Analyst in Aug 2026, after starting as Analyst, Risk Management (Dec 2024 to Jul 2026)."
       ]
     },
     {
       org: "OYO",
-      role: "Revenue Lead",
-      when: "From Jun 2024",   // add the end month, e.g. "Jun 2024 to Mar 2025"
+      role: "Business Analyst",
+      when: "Jun 2024 to Dec 2024",
       points: [
-        "Led pricing, inventory control and demand forecasting for a portfolio of partner hotels to grow revenue.",
-        "Used data on market trends, customer behaviour and performance metrics to drive pricing and planning decisions.",
-        "Managed a large hotel portfolio, working with partners to keep it aligned with company goals."
+        "Analysed key metrics with cross-functional teams to forecast demand and optimise pricing.",
+        "Built interactive Power BI dashboards on SQL and Python so teams could make decisions in real time.",
+        "Streamlined reporting, cutting data retrieval time by 20%.",
+        "Gave revenue teams insight into customer behaviour and market dynamics."
+      ]
+    },
+    {
+      org: "Alcheringa, IIT Guwahati",
+      role: "Head, Corporate Relations and Marketing",
+      when: "May 2022 to Jun 2023",
+      points: [
+        "Led a team of 200+ to run the largest post-COVID edition of the cultural festival, with 150,000+ attendees.",
+        "Negotiated sponsorships with major companies and local businesses, growing the festival budget 17% year on year.",
+        "Cut operating costs by 10% through in-kind partnerships. Earlier: Marketing Executive (Jan 2021 to May 2022)."
       ]
     }
   ],
