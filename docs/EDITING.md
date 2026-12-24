@@ -1,0 +1,59 @@
+# Editing and controls
+
+Notes for keeping the site up to date.
+
+## Editing the text
+
+All the text on the site lives in **`content.js`**. You don't need to touch anything else.
+
+**In the browser, with no tools needed:**
+1. Open `content.js` on GitHub and click the pencil icon (Edit).
+2. Change the text between the quotes. Keep the commas and brackets.
+3. Click **Commit changes**. The site updates in about a minute.
+
+Common edits:
+| I want to… | In `content.js`… |
+|---|---|
+| Mark a project as shipped | set `status: "live"` and fill `repo`, `demo` and `post` |
+| Rename the dog or change what you both say | edit `dog`, `quips`, `talk` and `chats` near the top |
+| Add an AI fact | add a line to `facts` |
+| Add a favourite film or series | add its title to `favourites` (the explorer updates at once; run `explorer/model/5_preview.py` to refresh the front-page bubbles) |
+| Change the playlist on the radio | edit `recap` |
+| Hide the bubble preview | delete the `mini: "bubbles"` line; `explorer/model/5_preview.py` picks the titles |
+| Move a skill on the route | change its month in `learning`; it sits under the `roadmap` stage that month falls in |
+| Add a new project | replace one of the `status: "soon"` placeholder blocks in `projects` |
+| Add a LinkedIn post | copy a line in `notes`, paste it at the top, and set `date`, `title`, `url` |
+| Add an email | set `links.email` (optional; it's visible to spam bots) |
+| Update skills | edit `toolkit` (in use) or `learning` (`[skill, "Mon YYYY"]`) |
+
+**Before every commit:** public or synthetic data only, and nothing from work beyond the job title.
+
+**If the page goes blank after an edit,** a comma or quote is probably missing in `content.js`. Open the browser console (F12) to see the line number, or revert the last commit on GitHub (History → … → Revert).
+
+## Controls and modes
+
+**Controls:** `A` `D` or arrows walk (hold to run), `W` jump, `F` throw a stick, `E` use whatever is nearby. On the bike: `S` wheelie (or burnout when still), `W` jump, `W` again in the air for a backflip, `S` in the air for a front flip. On a phone there's a thumb pad. Twelve missions, nine hidden gems, a start-lights reaction game, three radio stations and a few cheat codes. Progress stays in the visitor's own browser.
+
+**Full screen:** the button by Missions offers "Just play", "Endless ride" and "Cosy mode", a quiet camp by the river for a spare monitor or for falling asleep: a big clock and date, five settings with their own sounds (campfire, rain, river, snow, forest), and a sleep mode with a sound timer. The light follows the real time of day. It keeps the screen awake while it is open. Direct links: `/#play`, `/#cosy`, `/#cosy-rain` (or `river`, `snow`, `forest`) and `/#sleep`. The code is in `assets/cosy.js`, and every sound is made in the browser.
+
+**Endless ride:** `/#ride`, or the full-screen button. A road that writes itself as you go: `assets/ride.js` picks each stretch from a dozen patterns and adjusts to how well you ride. The story, the tea stalls and the small talk are in `content.js` under `ride`.
+
+## Files
+
+```
+index.html        page shell and meta tags (for LinkedIn and Google previews)
+content.js        ← ALL your content. Edit this.
+assets/app.js     renders the page and runs the mountain scene
+assets/theme.js   day / night, remembered per visitor
+assets/engine.js  the motorbike's sound, made in the browser (no audio files)
+assets/cosy.js    Cosy mode
+assets/ride.js    the endless ride
+assets/preview.js the bubble preview in the projects section
+explorer/         the film and series explorer: page, data and Python model
+assets/site.css   design
+assets/fonts/     Hanken Grotesk and DM Mono, self-hosted (SIL Open Font License, see OFL.txt)
+favicon.svg       tab icon
+og.png            link preview image (1200×630)
+404.html          "page not found" page
+.nojekyll         tells GitHub Pages to serve the files as they are
+```

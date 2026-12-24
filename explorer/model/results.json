@@ -1,0 +1,59 @@
+{
+ "pool": 1030,
+ "tested": 515,
+ "weights": {
+  "story": 0.375,
+  "people": 0.5,
+  "genre": 0.062,
+  "themes": 0.0,
+  "setting": 0.062
+ },
+ "k": 12,
+ "table": [
+  {
+   "name": "Random films",
+   "lift": 1.0,
+   "hits": 4.9
+  },
+  {
+   "name": "Most popular films",
+   "lift": 0.54,
+   "hits": 22.0
+  },
+  {
+   "name": "Same genres",
+   "lift": 1.54,
+   "hits": 15.5
+  },
+  {
+   "name": "Same people",
+   "lift": 1.74,
+   "hits": 22.5
+  },
+  {
+   "name": "Story text only",
+   "lift": 1.43,
+   "hits": 13.2
+  },
+  {
+   "name": "Blend of all",
+   "lift": 2.03,
+   "hits": 27.5
+  },
+  {
+   "name": "Blend with variety (this site)",
+   "lift": 1.93,
+   "hits": 25.6
+  }
+ ],
+ "franchise": {
+  "film": {
+   "n": 745,
+   "found": 99.3
+  },
+  "series": {
+   "n": 10,
+   "found": 60.0
+  }
+ }
+}

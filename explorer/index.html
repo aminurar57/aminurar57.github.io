@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Film and series explorer by Aminur</title>
+<meta name="description" content="Search a film or series and see the closest titles as bubbles. Bigger bubbles are better rated, closer bubbles are more alike.">
+<meta property="og:title" content="Film and series explorer">
+<meta property="og:description" content="Search a film or series and see the closest titles as bubbles.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aminurar57.github.io/explorer/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#150f28">
+<script src="../assets/theme.js?v=17"></script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=17">
+<link rel="stylesheet" href="explorer.css?v=17">
+</head>
+<body class="xp">
+<a class="skip" href="#panel">Skip to the list of similar titles</a>
+<header class="xbar"><div class="xin">
+  <a class="back" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
+  <h1>Film and series explorer</h1>
+  <a class="how" href="#about">How it works</a>
+</div></header>
+<main>
+  <section class="xin tools2" aria-label="Search and filters">
+    <div class="find">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>
+      <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search a film or series" aria-label="Search a film or series">
+      <ul id="hits" role="listbox" aria-label="Matching titles" hidden></ul>
+    </div>
+    <div class="seg" role="group" aria-label="What to show"><button type="button" data-k="both" aria-pressed="true">Both</button><button type="button" data-k="film" aria-pressed="false">Films</button><button type="button" data-k="series" aria-pressed="false">Series</button></div>
+    <div class="seg" role="group" aria-label="View"><button type="button" data-v="near" aria-pressed="true">Close-up</button><button type="button" data-v="map" aria-pressed="false">Full map</button><button type="button" data-v="fav" aria-pressed="false">Favourites</button></div>
+    <button type="button" class="btn sm" id="dice">Surprise me</button>
+  </section>
+  <section class="xin stagewrap">
+    <div class="stagebox">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="tip" id="tip" hidden></div>
+      <div class="zoom" id="zoom" hidden><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0">Reset</button></div>
+      <noscript><p>This explorer needs JavaScript.</p></noscript>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite" tabindex="-1"></aside>
+  </section>
+  <section class="xin key"><ul id="legend"></ul><p id="keytext"></p></section>
+  <section class="xin about" id="about">
+    <h2>How it works</h2>
+    <div class="cols">
+      <div>
+        <h3>From titles to neighbours</h3>
+        <ol class="steps">
+          <li><b>Collect.</b> <span id="cnt"></span> The most widely known titles come first, with a lower bar for Indian ones so the list isn't only Hollywood.</li>
+          <li><b>Describe.</b> Each title becomes five bags of clues: story, people, genre, themes, and setting. Rare clues count for more than common ones (TF-IDF).</li>
+          <li><b>Compare.</b> Cosine similarity scores every pair on each bag, and the scores are blended. Tuning gave themes no weight between films, so they only help across films and series.</li>
+          <li><b>Draw.</b> The closest titles become bubbles. A t-SNE layout places all of them on the full map.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Is it any good?</h3>
+        <p id="evaltext"></p>
+        <table id="evaltable"><thead><tr><th scope="col">Method</th><th scope="col">Liked together, against random</th><th scope="col">Among the 50 best matches</th></tr></thead><tbody></tbody></table>
+        <p id="evalnote" class="small"></p>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>What it gets wrong</h3>
+        <ul class="dots" id="limits"></ul>
+      </div>
+      <div>
+        <h3>Data and credits</h3>
+        <ul class="dots">
+          <li>Titles, people, genres and ratings: <a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a>, public domain (CC0).</li>
+          <li>Story text used to measure similarity: <a href="https://en.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a> contributors, CC BY-SA. The text itself isn't shown here.</li>
+          <li>Testing only: <a href="https://grouplens.org/datasets/movielens/" target="_blank" rel="noopener noreferrer">MovieLens</a>, F. Maxwell Harper and Joseph A. Konstan, 2015.</li>
+          <li>No posters, no accounts, no tracking. Everything runs in your browser, and your hearts stay there.</li>
+        </ul>
+        <p><a class="btn" href="https://github.com/aminurar57/aminurar57.github.io/tree/main/explorer/model" target="_blank" rel="noopener noreferrer">Read the code</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../content.js?v=17"></script>
+<script src="data.js?v=17"></script>
+<script src="explorer.js?v=17"></script>
+</body>
+</html>

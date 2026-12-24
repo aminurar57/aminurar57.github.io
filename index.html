@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aminur: learning ML one camp at a time</title>
+<meta name="claude:search" content="A personal portfolio site with a playable neon-sunset mountain scene: walk a cartoon hiker with the keyboard or by clicking, throw sticks for his dog, feed a campfire, sit by it, open a glowing tent, and ride a motorbike, do backflips, test your reactions at the start lights, find hidden gems, or leave it running as a monitor display. A day and night switch changes the sky. Below are projects, led by a film and series explorer that shows similar titles as bubbles, experience, a trail map of the learning route, notes and contact. Also called a developer portfolio or personal homepage.">
+<meta name="description" content="Personal projects in machine learning, a playable mountain camp, and a dog called Sheru.">
+<meta property="og:title" content="Aminur: learning ML one camp at a time">
+<meta property="og:description" content="Personal projects in machine learning, a playable mountain camp, and a dog called Sheru.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aminurar57.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3a1f63">
+<script src="assets/theme.js?v=17"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="og.png">
+<link rel="preload" href="assets/fonts/hanken-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=17">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="in">
+  <a class="me" href="#top" id="me">Aminur</a>
+  <nav aria-label="Sections" id="menu"><ul>
+    <li><a href="#projects">Projects</a></li><li><a href="#about">Experience</a></li><li><a href="#route">Route</a></li><li><a href="#notes">Notes</a></li><li><a href="#life">Beyond work</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <div class="tools">
+    <button type="button" class="ic" id="theme" aria-label="Switch to night"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19"/></svg></button>
+    <button type="button" class="ic burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 8h16"/><path class="b2" d="M4 16h16"/></svg></button>
+  </div>
+</div><i class="prog" id="prog"></i></header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="in herogrid">
+      <h1 id="headline">Learning ML one camp at a time.</h1>
+      <div>
+        <p class="role" id="role"></p>
+        <p class="intro" id="intro"></p>
+        <div class="btns" id="herobtns"></div>
+      </div>
+    </div>
+    <div class="scene" id="scenebox">
+      <svg id="scene" aria-hidden="true"></svg>
+      <div class="bub" id="bubble" hidden></div>
+      <div class="toast" id="toast" role="status" hidden></div>
+      <button type="button" class="obj" id="obj" hidden title="Show another"><small></small><b></b><i><u></u></i></button>
+      <div class="lights" id="lights" hidden><div class="gantry"><i></i><i></i><i></i><i></i><i></i></div><p aria-live="polite"></p><div class="btns"><button type="button" class="btn sm" id="again">Go again</button><button type="button" class="btn sm" id="lclose">Back to camp</button></div></div>
+      <div class="hud" id="hud"><div class="in">
+        <div class="pad" id="pad"><button type="button" data-k="l" aria-label="Walk left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-k="r" aria-label="Walk right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <button type="button" class="btn sm" id="throwbtn"><kbd>F</kbd><span>Throw a stick</span></button>
+        <div class="slot"><button type="button" class="act" id="act" hidden><kbd>E</kbd><span></span></button><p id="hinttext"><kbd>A</kbd><kbd>D</kbd> walk <kbd>W</kbd> jump. Walk up to things, or click them.</p></div>
+        <button type="button" class="jumpb" id="jumpb" aria-label="Jump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+      </div></div>
+      <div class="util" id="util">
+        <button type="button" class="mbtn snd" id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+        <button type="button" class="mbtn" id="vbtn" aria-expanded="false" aria-controls="vpanel" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mx" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="mn" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+        <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mpanel"><span class="mw">Missions</span> <span id="stars"></span></button>
+      </div>
+      <div class="mpanel" id="vpanel" hidden><button type="button" class="x" aria-label="Close">×</button><b class="h">Full screen</b>
+        <button type="button" class="opt" id="goplay"><b>Just play</b><span>Only the camp. No text, no projects.</span></button>
+        <button type="button" class="opt" data-ride><b>Endless ride</b><span>A flask of chai, a dog and a road that never ends.</span></button><button type="button" class="opt" id="gocosy"><b>Cosy mode</b><span>A quiet camp by the river, for a spare screen or falling asleep.</span></button></div>
+      <div class="mpanel" id="fmpanel" hidden><button type="button" class="x" aria-label="Close">×</button><b class="h">Camp FM</b>
+        <p id="fmnow" aria-live="polite"></p><div class="btns"><button type="button" class="btn sm" id="fmnext">Next station</button><button type="button" class="btn sm" id="fmstop">Turn off</button></div><a class="opt" id="recap" target="_blank" rel="noopener noreferrer" hidden><b></b><span>Opens in YouTube Music</span></a></div>
+      <div class="mpanel" id="mpanel" hidden><button type="button" class="x" aria-label="Close">×</button><b class="h">Missions</b><ul id="goals"></ul><small id="mcount"></small>
+        <button type="button" class="opt" id="golights"><b>Start lights</b><span id="lbest">Five red lights. How fast do you react?</span></button>
+        <b class="h">Hidden gems <span id="gcount"></span></b><ul id="gems" class="gems"></ul>
+        <form id="cheat"><label for="code">Enter a cheat</label><div><input id="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit" class="btn sm">Go</button></div><small id="cheatmsg" role="status"></small></form>
+        <button type="button" id="mreset" hidden>Start again</button></div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects"><div class="in">
+    <h2>Projects, one camp at a time</h2>
+    <p class="sub">Things I build in my own time. Each one is open to try, with the code to read and an honest write-up.</p>
+    <div id="proj"></div>
+  </div></section>
+
+  <section class="light" id="about"><div class="in">
+    <div class="lead">
+      <h2>Curious by default</h2>
+      <div id="aboutp"></div>
+    </div>
+    <ol class="xps" id="xp"></ol>
+    <div class="two">
+      <div><h3>Toolkit</h3><ul class="chips" id="kit"></ul></div>
+      <div id="edubox"><h3>Education</h3><ul class="edu" id="edu"></ul></div>
+    </div>
+  </div></section>
+
+  <section class="light band" id="route"><div class="in">
+    <h2>The route</h2>
+    <p class="sub" id="routesub"></p>
+    <div class="trail"><svg id="trail" aria-hidden="true"></svg></div>
+    <ol class="stages" id="stages"></ol>
+  </div></section>
+
+  <section class="light" id="notes"><div class="in">
+    <h2>Notes</h2>
+    <div id="notelist"></div>
+  </div></section>
+
+  <section class="light flush" id="life"><div class="in">
+    <h2>Beyond work</h2>
+    <div class="life" id="lifelist"></div>
+  </div></section>
+</main>
+
+<footer id="contact">
+  <svg class="fridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 120V70L120 34 230 66 370 12 500 62 640 26 790 74 930 20 1070 66 1220 30 1340 62 1440 40V120z"/><path class="b" d="M0 120V96L160 66 300 92 450 58 610 96 760 70 920 98 1080 62 1240 94 1360 72 1440 88V120z"/></svg>
+  <div class="fbody"><div class="in">
+    <div class="contact">
+      <h2>Let's talk AI, films or lap times</h2>
+      <div class="btns" id="contactbtns"></div>
+    </div>
+    <div class="fine"><p>These are personal projects, made in my own time with public or synthetic data. Views are my own. No cookies, no tracking. <span id="yr"></span></p><a href="#top">Back to the top</a></div>
+  </div></div>
+</footer>
+
+<div id="ride" hidden>
+  <canvas id="rcv" aria-label="The endless ride, a game"></canvas>
+  <div class="rhud">
+    <div class="rl"><b id="rdist">0 m</b><span id="rnext"></span></div>
+    <div class="rflask" id="rflask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h8v12a1.500 1.500 0 0 1-1.500 1.500h-5A1.500 1.500 0 0 1 8 20zM9.500 8V5h5v3M8 13h8"/></svg><i id="rwarm" role="img" aria-label="How warm the chai is"><u></u></i></div>
+    <div class="rr"><span class="rgot"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff8a1f"><circle cx="12" cy="6" r="4"/><circle cx="17.500" cy="10" r="4"/><circle cx="15.500" cy="16.500" r="4"/><circle cx="8.500" cy="16.500" r="4"/><circle cx="6.500" cy="10" r="4"/></g><circle cx="12" cy="12" r="4.500" fill="#ffd166"/></svg><b id="rgot">0</b></span>
+      <button type="button" id="rsound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <button type="button" id="rpause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 6v12M15.500 6v12" stroke-width="3.500"/></svg></button>
+      <button type="button" id="rexit" aria-label="Back to camp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  </div>
+  <p class="rcow" id="rcow" hidden><kbd>H</kbd> Honk at the cow</p>
+  <div class="rpad"><button type="button" id="rbrake">Brake</button><button type="button" id="rgas">Faster</button><button type="button" id="rtrick">Wheelie</button></div>
+  <div class="rcard" id="rcard" role="dialog" aria-labelledby="rtitle"><h2 id="rtitle"></h2><p id="rtext"></p><p class="note" id="rnote"></p><div class="rstamps" id="rstamps"></div><div class="rbtns" id="rbtns"></div>
+    <p class="rkeys"><kbd>Space</kbd> jump, hold to flip <kbd>S</kbd> wheelie <kbd>D</kbd> faster <kbd>A</kbd> brake <kbd>H</kbd> horn</p><p class="rkeys rtap">Tap to jump. Hold in the air to flip, let go to land.</p></div>
+</div>
+
+<div id="cosy" hidden>
+  <canvas id="ccv" aria-hidden="true"></canvas>
+  <div class="cclock" id="cclock"><b id="ctime">0:00<span id="cap"></span></b><p id="cdate"></p></div>
+  <div class="cbar" role="toolbar" aria-label="Cosy mode">
+    <div class="cmoods" id="cmoods"><button type="button" data-v="fire" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4 0-7 2-10z"/></svg><span>Campfire</span></button><button type="button" data-v="rain" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a4 4 0 0 1 .5-8A5.500 5.500 0 0 1 18 7.500 3.500 3.500 0 0 1 17.500 14zM8 17l-1 3M12.500 17l-1 3M17 17l-1 3"/></svg><span>Rain</span></button><button type="button" data-v="river" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg><span>River</span></button><button type="button" data-v="snow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M12 6l-2-2M12 6l2-2M12 18l-2 2M12 18l2 2"/></svg><span>Snow</span></button><button type="button" data-v="forest" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/></svg><span>Forest</span></button><button type="button" data-v="drift" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11l-3-3M20 16H9l3 3"/></svg><span>Surprise me</span></button></div>
+    <div class="cset">
+      <button type="button" id="csound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="wv" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <input type="range" id="cvol" min="0" max="100" aria-label="Volume">
+      <button type="button" id="cmusic" aria-pressed="false" aria-label="Soft music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg></button>
+      <button type="button" id="cnight" aria-pressed="false" aria-label="Always night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <button type="button" id="csleep" class="wide" aria-pressed="false">Sleep</button>
+      <select id="ctimer" aria-label="Sound timer" hidden><option value="0">Sound all night</option><option value="30">Sound off in 30 min</option><option value="60">Sound off in 1 hour</option><option value="120">Sound off in 2 hours</option></select>
+      <button type="button" id="cexit" aria-label="Leave cosy mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="content.js?v=17"></script>
+<script src="assets/engine.js?v=17"></script>
+<script src="assets/preview.js?v=17"></script>
+<script src="assets/app.js?v=17"></script>
+<script src="assets/cosy.js?v=17"></script>
+<script src="assets/ride.js?v=17"></script>
+</body>
+</html>
