@@ -26,12 +26,27 @@ Written at 124, 100, 140, 72 and 104 beats a minute, the five tunes read 124.0, 
 
 ## What you can change
 
-35 scenes (11 from nature) and one for your own picture, 20 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
+38 scenes (11 from nature, 3 in the Bougainvillea theme) and one for your own picture, 21 colour sets plus your own, 16 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
 
+- `garden.js`: the Bougainvillea theme
 - `moods.js`: what each mood looks like
 - `scenes.js`: the scenes and colours
 - `words.js`: the lettering
 - `youtube.js`: the player
+
+## The Bougainvillea theme
+
+Three views: a swing by a lake, a heart-shaped window in a wall of flowers, and a walk through flower arches. Pick one of nine times of day (or let a whole day pass, or use the real time), eleven kinds of weather (or let the song choose) and six flower colours. A link like `/loud/#mood=bougainvillea&time=sunset&weather=rain` opens it ready.
+
+What keeps time with the song:
+- The swing makes one full swing every four beats, or every eight in fast songs.
+- In the flower walk, you pass one arch every bar.
+- The sun and moon have a soft double heartbeat, and a heart of lights gathers round them every eight bars and after a drop.
+- Each fairy light is one note: low in the middle, high at the ends. So are the palace windows, the lamps on the water and the bands of the rainbow.
+- Each beat drops a ring on the lake and shakes some petals loose.
+- Thunder waits for the first beat of a bar, at most once in six seconds. Calm mode softens it.
+
+The flowers, the couple and the palace are painted in code when the page opens. There are no picture files.
 
 ## Limits
 

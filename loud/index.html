@@ -18,7 +18,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="loud.css?v=28">
+<link rel="stylesheet" href="loud.css?v=29">
 </head>
 <body>
 <main>
@@ -38,6 +38,7 @@
       <button type="button" class="way" id="wmic"><b>Use the microphone</b><span>For music in the room.</span></button>
       <button type="button" class="way" id="wtab"><b>Listen to another tab</b><span>Turn on "Also share tab audio".</span></button>
     </div>
+    <button type="button" class="way rose" id="wgarden" aria-pressed="false"><b>Bougainvillea theme</b><span id="wgsay">Sunrise to starlight, in any weather. Turn it on, then pick your music.</span></button>
     <p class="err" id="err" role="alert"></p>
     <label class="calmrow"><input type="checkbox" id="calm0"><span><b>Calm mode.</b> This has fast motion and pulsing light. If that can affect you, turn this on, or give it a miss.</span></label>
     <p class="fine">The sound is only used to draw the picture. It stays in your browser and is never sent anywhere. YouTube loads only if you choose it.</p>
@@ -57,6 +58,7 @@
   <button type="button" class="ib" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <b id="scene" aria-live="polite"></b>
   <button type="button" class="ib" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="ib" id="skyb" aria-label="Time of day and weather" title="Time of day and weather" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8.500" r="3.200"/><path d="M8.500 1.800v1M1.800 8.500h1M3.800 3.800l.7.700M13.200 3.800l-.7.700M3.800 13.200l.7-.7"/><path d="M9.500 20h8a3.700 3.700 0 0 0 .5-7.350 5 5 0 0 0-9.300 1.250A3.100 3.100 0 0 0 9.500 20z"/></svg></button>
   <button type="button" class="tb" id="moodb">Mood</button>
   <button type="button" class="tb" id="mix">Surprise me</button>
   <button type="button" class="tb" id="opt" aria-expanded="false" aria-controls="sheet">Options</button>
@@ -69,7 +71,7 @@
   <div id="t-mood" role="tabpanel" aria-label="Mood"><p class="say">A mood picks scenes, colours, speed and punch that go together. "Match the song" listens for a few seconds, then guesses.</p><div class="chips big" id="moods"></div>
     <h2>Change scene by itself</h2><div class="chips" id="autos"></div><label class="ck"><input type="checkbox" id="c-drops"><span>Hit hard when the beat drops</span></label>
     <h2>Extras</h2><label class="ck"><input type="checkbox" id="c-dog"><span>Grumpy listens too</span></label><label class="ck"><input type="checkbox" id="c-calm"><span>Calm mode</span></label></div>
-  <div id="t-look" role="tabpanel" aria-label="Look"><h2>Scene</h2><div class="chips" id="scenes"></div><button type="button" class="tb wide" id="picb">Use a picture of yours</button>
+  <div id="t-look" role="tabpanel" aria-label="Look"><div id="skybox" hidden><h2>Time of day</h2><div class="chips" id="times"></div><h2>Weather</h2><div class="chips" id="weathers"></div><h2>Flowers</h2><div class="chips blooms" id="blooms"></div><p class="say mouse">Press D for the next time of day, E for the next weather.</p></div><h2>Scene</h2><div class="chips" id="scenes"></div><button type="button" class="tb wide" id="picb">Use a picture of yours</button>
     <h2>Colours</h2><div class="pals" id="pals"></div><div class="own" id="own" hidden><input type="color" aria-label="Darkest colour"><input type="color" aria-label="Second colour"><input type="color" aria-label="Third colour"><input type="color" aria-label="Brightest colour"></div>
     <h2>Finish</h2><div class="chips" id="fins"></div><h2>On top</h2><div class="chips" id="layers"></div><h2>Mirrors</h2><div class="chips" id="mirrors"></div>
     <h2>Fine tuning</h2><label class="sl">Speed<input type="range" id="s-speed" min="20" max="250"></label><label class="sl">Glow<input type="range" id="s-glow" min="0" max="200"></label><label class="sl">Trails<input type="range" id="s-trail" min="0" max="96"></label><label class="sl">Colour split<input type="range" id="s-split" min="0" max="200"></label></div>
@@ -91,13 +93,14 @@
 <button type="button" class="gx ui" id="gx" aria-label="Hide Grumpy" hidden><svg class="gone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="11" r="2.200"/><circle cx="9.700" cy="7" r="2.200"/><circle cx="14.300" cy="7" r="2.200"/><circle cx="18.500" cy="11" r="2.200"/></svg></button>
 <div class="drop" id="drop" hidden><b>Drop your songs</b></div>
 </main>
-<script src="../content.js?v=28"></script>
-<script src="grumpy.js?v=28"></script>
-<script src="sound.js?v=28"></script>
-<script src="scenes.js?v=28"></script>
-<script src="moods.js?v=28"></script>
-<script src="words.js?v=28"></script>
-<script src="youtube.js?v=28"></script>
-<script src="loud.js?v=28"></script>
+<script src="../content.js?v=29"></script>
+<script src="grumpy.js?v=29"></script>
+<script src="sound.js?v=29"></script>
+<script src="garden.js?v=29"></script>
+<script src="scenes.js?v=29"></script>
+<script src="moods.js?v=29"></script>
+<script src="words.js?v=29"></script>
+<script src="youtube.js?v=29"></script>
+<script src="loud.js?v=29"></script>
 </body>
 </html>
