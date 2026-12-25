@@ -122,6 +122,16 @@ window.SITE = {
     "Gangs of Wasseypur – Part 1", "Gangs of Wasseypur – Part 2", "Andhadhun", "Aashiqui 2", "Hamari Adhuri Kahani"
   ],
 
+  // The 20 bubbles on the front page. "top" is the big one in the middle, "mine" get a gold star,
+  // and "next" get a teal ring. After a change, run explorer/model/5_preview.py to redraw them.
+  bubbles: {
+    top: "Friends",
+    mine: ["Game of Thrones", "The Big Bang Theory", "3 Idiots", "Gangs of Wasseypur – Part 1", "Andhadhun",
+           "Udta Punjab", "Rockstar (2011)", "Tamasha", "Bareilly Ki Barfi"],
+    next: ["House of the Dragon", "Young Sheldon", "Highway (2014)", "PK", "Badlapur", "Sacred Games",
+           "12th Fail", "Rang De Basanti", "Ford v Ferrari", "Masaan"]
+  },
+
   links: {
     linkedin: "https://www.linkedin.com/in/aminurar57/",
     github:   "https://github.com/aminurar57",
@@ -292,14 +302,14 @@ window.SITE = {
   },
 
   /* ---------- Beyond work ----------
-     icon: "mountains", "riding", "games", "writing", "f1" or "films"
+     icon: "mountains", "riding", "games", "reading", "f1" or "films"
      link and linkText are optional */
   life: [
     { icon: "mountains", title: "Mountains", text: "Winter in Kinnaur, Spiti on the list. Mountain roads are where I think best." },
     { icon: "riding", title: "Riding", text: "A Royal Enfield Meteor 350 and any excuse for a long road." },
     { icon: "f1", title: "Formula 1", text: "A growing obsession: absurd speed, split-second strategy and a mountain of data. The camp has start lights if you fancy testing your reactions." },
-    { icon: "films", title: "Films and series", text: "From Friends to Gangs of Wasseypur. My favourites wear a gold star in the explorer.", link: "explorer/#favourites", linkText: "See them" },
+    { icon: "films", title: "Films and series", text: "Friends is my all-time favourite. The rest of my list wears gold stars in the explorer.", link: "explorer/#favourites", linkText: "See them" },
     { icon: "games", title: "Games", text: "Video games, mostly for the love of it. So I made a small one: an endless ride, a flask of chai and a dog in the trailer.", link: "#ride", linkText: "Play it" },
-    { icon: "writing", title: "Writing", text: "Working on a short book, Start Before You're Ready." }
+    { icon: "reading", title: "Reading", text: "Agatha Christie is my favourite author. My pick is And Then There Were None. Trust nobody.", link: "explorer/#Q3241699", linkText: "A Christie mystery on film" }
   ]
 };

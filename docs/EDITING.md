@@ -17,7 +17,8 @@ Common edits:
 | Mark a project as shipped | set `status: "live"` and fill `repo`, `demo` and `post` |
 | Rename the dog or change what you both say | edit `dog`, `quips`, `talk` and `chats` near the top |
 | Add an AI fact | add a line to `facts` |
-| Add a favourite film or series | add its title to `favourites` (the explorer updates at once; run `explorer/model/5_preview.py` to refresh the front-page bubbles) |
+| Add a favourite film or series | add its title to `favourites` (the explorer updates at once) |
+| Change the 20 front-page bubbles | edit `bubbles`, then run `explorer/model/5_preview.py` |
 | Change the playlist on the radio | edit `recap` |
 | Hide the bubble preview | delete the `mini: "bubbles"` line; `explorer/model/5_preview.py` picks the titles |
 | Move a skill on the route | change its month in `learning`; it sits under the `roadmap` stage that month falls in |

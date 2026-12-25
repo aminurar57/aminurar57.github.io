@@ -34,6 +34,7 @@ const cv = $('cv'), g = cv.getContext('2d'), box = cv.parentElement, tip = $('ti
 /* favourites: Aminur's come from content.js, a visitor's stay in their own browser */
 const S = window.SITE || {}, STARS = new Set(), HEARTS = new Set();
 for (const f of S.favourites || []) { const m = /^(.*?)\s*\((\d{4})\)$/.exec(f), k = fold(m ? m[1] : f); const c = T.map((t, i) => i).filter(i => KEY[i] === k && (!m || T[i][YEAR] === +m[2])).sort((a, b) => T[b][FAME] - T[a][FAME]); if (c.length) STARS.add(c[0]); else console.info('Not in the explorer yet:', f); }
+const TOP = T.map((t, i) => i).filter(i => S.bubbles && T[i][TITLE] === S.bubbles.top && STARS.has(i))[0];
 try { for (const id of (localStorage.getItem('favs') || '').split(',')) { const i = T.findIndex(t => t[ID] === id); if (i >= 0) HEARTS.add(i); } } catch (e) {}
 const heart = i => { HEARTS.has(i) ? HEARTS.delete(i) : HEARTS.add(i); try { localStorage.setItem('favs', [...HEARTS].map(k => T[k][ID]).join(',')); } catch (e) {} };
 const CODES = {Q79784: 'PIVOT', Q23572: 'WINTER', Q8539: 'BAZINGA', Q229633: 'AAL IZ WELL', Q3438002: 'ROCKSTAR', Q13417189: 'GRAVITY'};   // cheats for the camp on the front page
@@ -162,7 +163,7 @@ function setHover(i) { if (i === hover) return; hover = i; cv.classList.toggle('
 function fillTip() {
   tip.hidden = hover < 0 || (hover === focus && mode === 'near'); if (tip.hidden) return; const t = T[hover], n = links.find(k => k.i === hover);
   tip.replaceChildren(el('b', '', t[TITLE]), el('span', '', `${t[YEAR]} ${kindName(t)}${t[RATE] != null ? `, rated ${t[RATE].toFixed(1)}` : ', no open rating'}`));
-  if (STARS.has(hover)) tip.append(el('span', 'fv', "One of Aminur's favourites")); if (HEARTS.has(hover)) tip.append(el('span', 'fv', 'In your favourites'));
+  if (STARS.has(hover)) tip.append(el('span', 'fv', hover === TOP ? "Aminur's all-time favourite" : "One of Aminur's favourites")); if (HEARTS.has(hover)) tip.append(el('span', 'fv', 'In your favourites'));
   if (n && mode === 'near') tip.append(el('span', '', n.w)); else if (t[GEN].length) tip.append(el('span', '', t[GEN].join(', ')));
 }
 function placeTip() {
@@ -207,7 +208,7 @@ function panel() {
   const s = el('div', 'score'); if (t[RATE] != null) s.append(el('b', '', t[RATE].toFixed(1)), el('span', '', 'out of 10. From ' + D.sources[t[SRC]])); else s.append(el('span', '', `No openly licensed rating, so its bubble shows how widely known it is: more than ${t[FAME]}% of the ${t[KIND] ? 'series' : 'films'} here.`)); out.push(s);
   if (t[GEN].length) out.push(el('p', '', t[GEN].join(', ')));
   const hb = el('button', 'heart'); hb.type = 'button'; const ht = () => { const on = HEARTS.has(focus); hb.textContent = on ? '♥ In your favourites' : '♡ Add to my favourites'; hb.setAttribute('aria-pressed', String(on)); }; ht(); hb.addEventListener('click', () => { heart(focus); ht(); wake(); }); out.push(hb);
-  if (STARS.has(focus)) out.push(el('p', 'starline', "★ One of Aminur's favourites")); if (CODES[t[ID]]) out.push(el('p', 'code', `Psst. Camp cheat: ${CODES[t[ID]]}`));
+  if (STARS.has(focus)) out.push(el('p', 'starline', focus === TOP ? "★ Aminur's all-time favourite" : "★ One of Aminur's favourites")); if (CODES[t[ID]]) out.push(el('p', 'code', `Psst. Camp cheat: ${CODES[t[ID]]}`));
   const l = el('div', 'links'); if (t[WIKI]) { const a = el('a', '', 'Read on Wikipedia'); a.href = 'https://en.wikipedia.org/wiki/' + t[WIKI]; a.target = '_blank'; a.rel = 'noopener noreferrer'; l.append(a); }
   const b = el('button', '', mode === 'near' ? 'Find it on the map' : 'See it close up'); b.type = 'button'; b.addEventListener('click', () => view(mode === 'near' ? 'map' : 'near')); l.append(b); out.push(l);
   out.push(el('h3', '', kind === 'series' ? 'Closest series' : kind === 'film' ? 'Closest films' : 'Closest films and series'));

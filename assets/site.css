@@ -193,12 +193,12 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 
 .tags li{font-size:14px;font-weight:500;padding:4px 12px;border-radius:999px;border:1px solid var(--nline)}
 .btn.go,.projects .btn.go{background:var(--pk);border-color:var(--pk);color:#1a0b18}.projects .btn.go:hover{background:var(--onnight);border-color:var(--onnight)}
 .mini{background:radial-gradient(120% 90% at 50% 110%,#b43c80 0,#5b2a7a 34%,#2f1f66 70%);padding:clamp(16px,2vw,26px);display:flex;flex-direction:column;justify-content:center;gap:10px}
-.mini svg{display:block;width:100%;max-height:480px;overflow:visible}
-.mini .how{margin:0;font-size:15px;color:#e6dbf3;text-align:center;max-width:none}
+.mini>svg{display:block;width:100%;max-height:640px;overflow:visible}
+.mini .how{margin:0;font-size:15px;color:#e6dbf3;text-align:center;max-width:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}.mini .how span{display:inline-flex;align-items:center;gap:7px}.mini .k{width:18px;height:18px;flex:none}
 .pb{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
-.pb circle{fill:var(--c)}.pb text{font:700 12.5px var(--sans);text-anchor:middle;fill:#170d2b}
-.pb.un circle{fill:#2b1f50;stroke:var(--c);stroke-width:2;stroke-dasharray:7 4}.pb.un text{fill:#fff}
-.mini a:hover .pb,.mini a:focus-visible .pb{transform:scale(1.18)}.mini a:focus-visible{outline:none}.mini a:focus-visible circle{stroke:#fff;stroke-width:4}
+.pb .fill{fill:var(--c)}.ring{fill:none;stroke:#22e0d6;stroke-width:3}.st{fill:#ffd166}.pb .halo{fill:none;stroke:#fff4e2;stroke-width:3}.pb.top .fill{fill:#ffd166}.pb.top .st{fill:#b3265e}.pb text{font:700 14.5px var(--sans);text-anchor:middle;fill:#170d2b}
+.pb text.big{font-size:30px;font-weight:800;letter-spacing:-.03em}.pb text.all{font-size:14.5px}
+.mini a:hover .pb,.mini a:focus-visible .pb{transform:scale(1.18)}.mini a:focus-visible{outline:none}.mini a:focus-visible .fill{stroke:#fff;stroke-width:4}
 .g0{--c:#ffd166}.g1{--c:#ff5d6c}.g2{--c:#27d3e6}.g3{--c:#52dba4}.g4{--c:#6ea8ff}.g5{--c:#ff8c4a}.g6{--c:#c5ee6a}.g7{--c:#ff9bd0}.g8{--c:#bd9bff}.g9{--c:#cfc4dd}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:20px}
 .pcard{background:var(--npanel);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
