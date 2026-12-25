@@ -18,10 +18,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<script src="../assets/shell.js?v=38"></script>
+<script src="../assets/shell.js?v=39"></script>
 <link rel="expect" href="#poster" blocking="render">
-<link rel="stylesheet" href="../assets/shell.css?v=38">
-<link rel="stylesheet" href="loud.css?v=38">
+<link rel="stylesheet" href="../assets/shell.css?v=39">
+<link rel="stylesheet" href="loud.css?v=39">
 </head>
 <body>
 <main>
@@ -49,8 +49,8 @@
     <button type="button" id="wear" aria-expanded="false" aria-controls="lform"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 14v-1.500a7.500 7.500 0 0 1 15 0V14"/><rect x="3" y="13.500" width="4.500" height="7" rx="2.200"/><rect x="16.500" y="13.500" width="4.500" height="7" rx="2.200"/></svg><b>Listen in</b></button>
   </div>
   <div class="foot" data-early><button type="button" class="lk" id="wflower" aria-pressed="false">Bougainvillea</button><button type="button" class="lk" id="wnat">Nature sounds</button>
-    <label class="calmrow"><input type="checkbox" role="switch" id="calm0"><span>Calm mode</span></label>
-    <p class="fine">Fast motion and pulsing light. If that can affect you, turn on Calm mode or skip this one. Your sound never leaves the browser.</p></div>
+    <div class="vibe" role="group" aria-label="How it moves"><button type="button" data-vibe="calm" aria-pressed="true">Calm</button><button type="button" data-vibe="party" aria-pressed="false">Party</button></div>
+    <p class="fine">Calm moves slowly, one soft pulse at a time. Party has fast motion and flashing light, so stay in Calm if that can affect you. Your sound never leaves the browser.</p></div>
 </div>
 <input type="file" id="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.flac,.ogg,.wav,.lrc" multiple hidden><input type="file" id="picf" accept="image/*" hidden><input type="file" id="lrcf" accept=".lrc,.txt" hidden>
 <div id="tube" hidden></div>
@@ -67,6 +67,7 @@
   <button type="button" class="sc" id="sceneb" title="All scenes"><b id="scene" aria-live="polite"></b></button>
   <button type="button" class="ib" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="acts"><button type="button" class="ib" id="skyb" aria-label="Time of day and weather" title="Time of day and weather" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8.500" r="3.200"/><path d="M8.500 1.800v1M1.800 8.500h1M3.800 3.800l.7.700M13.200 3.800l-.7.700M3.800 13.200l.7-.7"/><path d="M9.500 20h8a3.700 3.700 0 0 0 .5-7.350 5 5 0 0 0-9.300 1.250A3.100 3.100 0 0 0 9.500 20z"/></svg></button>
+  <button type="button" class="vb" id="vibe" title="Calm or Party (V)">Calm</button>
   <button type="button" class="ib" id="fav" aria-pressed="false" aria-label="Favourite" title="Favourite (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5.500 15.500 3.500 12 3.500 8.900A4.400 4.400 0 0 1 12 7.300a4.400 4.400 0 0 1 8.500 1.600c0 3.100-2 6.600-8.500 11.100z"/></svg></button>
   <button type="button" class="ib" id="stay" aria-pressed="false" aria-label="Stay on this scene" title="Stay on this scene (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.500h6l-1 6 3.500 3.500v1.500h-11V13L10 9.500z"/><path d="M12 14.500v6"/></svg></button>
   <button type="button" class="ib" id="mix" aria-label="Surprise me" title="Surprise me (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 7h3c5 0 6 10 11 10h3M3.500 17h3c1.900 0 3.200-1.400 4.300-3.100M13.200 10.100C14.300 8.400 15.600 7 17.500 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
@@ -77,10 +78,10 @@
   <div class="shead"><div class="tabs" id="tabs" role="tablist" aria-label="Options"><button type="button" role="tab" aria-controls="t-scenes">Scenes</button><button type="button" role="tab" aria-controls="t-mood">Mood</button><button type="button" role="tab" aria-controls="t-look">Look</button><button type="button" role="tab" aria-controls="t-words">Words</button><button type="button" role="tab" aria-controls="t-sound">Sound</button></div>
   <button type="button" class="ib x" id="shut" aria-label="Close options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="t-scenes" role="tabpanel" aria-label="Scenes"><div class="chips filt" id="groups"></div><p class="say" id="nofav" hidden>No favourites yet. Tap the heart while a scene is playing.</p><div class="grid" id="scenes"></div></div>
-  <div id="t-mood" role="tabpanel" aria-label="Mood"><p class="say">A mood picks the scenes, colours and speed for you. "Match the song" listens first, then guesses.</p><div class="chips" id="moods"></div>
+  <div id="t-mood" role="tabpanel" aria-label="Mood"><div class="vibe" role="group" aria-label="How it moves"><button type="button" data-vibe="calm" aria-pressed="true">Calm</button><button type="button" data-vibe="party" aria-pressed="false">Party</button></div><p class="say">A mood picks the scenes, colours and speed for you. "Match the song" listens first, then guesses.</p><div class="chips" id="moods"></div>
     <h2>Move to a new scene</h2><div class="chips" id="autos"></div><label class="ck"><span>Jump when the beat drops</span><input type="checkbox" role="switch" id="c-drops"></label>
     <h2>Sleep timer</h2><div class="chips" id="sleeps"></div>
-    <h2>Comfort</h2><label class="ck"><span>Calm mode</span><input type="checkbox" role="switch" id="c-calm"></label><label class="ck"><span>Grumpy listens too</span><input type="checkbox" role="switch" id="c-dog"></label></div>
+    <h2>Company</h2><label class="ck"><span>Grumpy listens too</span><input type="checkbox" role="switch" id="c-dog"></label></div>
   <div id="t-look" role="tabpanel" aria-label="Look"><div id="skybox" hidden><h2>Time of day</h2><div class="chips" id="times"></div><h2>Weather</h2><div class="chips" id="weathers"></div></div><h2>Colours</h2><div class="pals" id="pals"></div><div class="own" id="own" hidden><input type="color" aria-label="Darkest colour"><input type="color" aria-label="Second colour"><input type="color" aria-label="Third colour"><input type="color" aria-label="Brightest colour"></div>
     <h2>Finish</h2><div class="chips" id="fins"></div><h2>On top</h2><div class="chips" id="layers"></div><h2>Mirrors</h2><div class="chips" id="mirrors"></div>
     <details><summary>Fine tuning</summary><label class="sl">Speed<input type="range" id="s-speed" min="20" max="250"></label><label class="sl">Glow<input type="range" id="s-glow" min="0" max="200"></label><label class="sl">Trails<input type="range" id="s-trail" min="0" max="96"></label><label class="sl">Colour split<input type="range" id="s-split" min="0" max="200"></label></details>
@@ -98,19 +99,19 @@
     <h2>Timing</h2><p class="say">Bluetooth speakers often play late. Slide right to run the picture early.</p><input type="range" id="s-nudge" min="-250" max="250" step="5" aria-label="Timing"><p class="say" id="nudgen"></p>
     <h2>Strength</h2><label class="sl">Beat punch<input type="range" id="s-punch" min="0" max="180"></label><label class="sl">Sensitivity<input type="range" id="s-sense" min="40" max="220"></label></details></div>
   <p class="say" id="msg" role="status"></p>
-  <details class="keys"><summary>Keyboard</summary><p><kbd>←</kbd><kbd>→</kbd> scene <kbd>R</kbd> surprise me <kbd>H</kbd> favourite <kbd>S</kbd> stay <kbd>↑</kbd><kbd>↓</kbd> volume <kbd>T</kbd> tap the beat <kbd>W</kbd> words <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>N</kbd> finish <kbd>L</kbd> on top <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>D</kbd> time and <kbd>E</kbd> weather in Bougainvillea <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p></details>
+  <details class="keys"><summary>Keyboard</summary><p><kbd>←</kbd><kbd>→</kbd> scene <kbd>V</kbd> calm or party <kbd>R</kbd> surprise me <kbd>H</kbd> favourite <kbd>S</kbd> stay <kbd>↑</kbd><kbd>↓</kbd> volume <kbd>T</kbd> tap the beat <kbd>W</kbd> words <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>N</kbd> finish <kbd>L</kbd> on top <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>D</kbd> time and <kbd>E</kbd> weather in Bougainvillea <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p></details>
 </aside>
 <button type="button" class="gx ui" id="gx" aria-label="Hide Grumpy" hidden><svg class="gone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="11" r="2.200"/><circle cx="9.700" cy="7" r="2.200"/><circle cx="14.300" cy="7" r="2.200"/><circle cx="18.500" cy="11" r="2.200"/></svg></button>
 <div class="drop" id="drop" hidden><b>Drop your songs</b></div>
 </main>
-<script defer src="../content.js?v=38"></script>
-<script defer src="grumpy.js?v=38"></script>
-<script defer src="sound.js?v=38"></script>
-<script defer src="garden.js?v=38"></script>
-<script defer data-kb="42" src="scenes.js?v=38"></script>
-<script defer src="moods.js?v=38"></script>
-<script defer src="words.js?v=38"></script>
-<script defer src="youtube.js?v=38"></script>
-<script defer src="loud.js?v=38"></script>
+<script defer src="../content.js?v=39"></script>
+<script defer src="grumpy.js?v=39"></script>
+<script defer src="sound.js?v=39"></script>
+<script defer src="garden.js?v=39"></script>
+<script defer data-kb="42" src="scenes.js?v=39"></script>
+<script defer src="moods.js?v=39"></script>
+<script defer src="words.js?v=39"></script>
+<script defer src="youtube.js?v=39"></script>
+<script defer src="loud.js?v=39"></script>
 </body>
 </html>

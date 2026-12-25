@@ -205,7 +205,7 @@ vec3 look(vec2 uv,vec2 p){vec2 lim=R/min(R.x,R.y);p.y+=(lim.y-1.)*.35;float ph=b
  {vec2 s=p-vec2(0.,.16);float b=box(s,vec2(.74,.34));if(b<0.){vec2 g=s*vec2(44.,44.),i=floor(g),f=fract(g)-.5;float e=sp(abs(i.x+.5)/33.*.85),l=smoothstep(.02,-.02,abs((i.y+.5)/44.)-e*.3-.01);float ring=smoothstep(.09,.0,abs(length((i+.5)/44.)-fract(ph+0.)*.8))*(1.-ph);c+=(mix(k1,k2,abs(i.y)/15.)*l*.75+k3*ring*.8)*smoothstep(.46,.2,length(f))*.62;}c+=k1*.16*exp(-abs(b)*16.);}
  vec3 L=vec3(0);
  for(int i=0;i<4;i++){float f=float(i)-1.5;vec2 o=vec2(f*.62,1.06);float a=.42*sin(S*.55+f*1.9)+f*.12;vec2 d=vec2(sin(a),-cos(a)),q=p-o;float t=dot(q,d),xx=abs(q.x*d.y-q.y*d.x)/(.03+.17*max(t,0.));L+=mix(k2,k3,float(i)/3.)*exp(-xx*xx*2.2)*step(0.,t)*exp(-t*.75)*.34*(.35+sp(.1+float(i)*.18));}
- if(md<.5){for(int i=0;i<5;i++){float f=float(i)-2.,e=sp(.05+abs(f)*.2);float op=(1.-.8*Mu.y)*(.35+.5*boom())+(1.-.8*Mu.y)*1.25*(.5+.5*sin(S*.8+abs(f)*.9))*(.5+.6*e);L+=fan(p,vec2(f*.46,hz+.02*abs(f)),-f*.2+.35*sin(S*.6+f),op,7.,mod(float(i)+N,2.)<.5?k1:k2)*(.45+1.05*e+.12*K)*wt;}}
+ if(md<.5){for(int i=0;i<5;i++){float f=float(i)-2.,e=sp(.05+abs(f)*.2);float op=(1.-.8*Mu.y)*(.35+.5*boom())+(1.-.8*Mu.y)*1.25*(.5+.5*sin(S*.8+abs(f)*.9))*(.5+.6*e);L+=fan(p,vec2(f*.46,hz+.02*abs(f)),-f*.2+.35*sin(S*.6+f),op,7.,mix(k1,k2,.5+.5*cos(3.14159*(float(i)+N-1.+smoothstep(0.,.35,ph)))))*(.45+1.05*e+.12*K)*wt;}}
  else if(md<1.5){vec2 q=p-vec2(0.,.02);float r=length(q),a=atan(q.y,q.x)+S*.18,n=3.+mod(floor(N/8.)*2.,5.),s=TAU/n,rp=r*cos(mod(a+S*.3,s)-s*.5)/cos(s*.5);rp=mix(r,rp,.75);
   float smk=ns(vec2(a*5.,log(r+.02)*3.-S*2.4))*.6+ns(vec2(a*17.,log(r+.02)*5.-S*3.6))*.6;for(int j=0;j<6;j++){float z=fract(float(j)/6.+S*.13),rr=.06+1.9*z*z;float d=abs(rp-rr);L+=mix(k1,k2,mod(float(j),2.))*(.012*(.6+z)/(d+.005)*exp(-d*5.)+.85*smk*exp(-abs(rp-rr)*(7.-3.*z))*smoothstep(rr+.25,rr,rp))*smoothstep(0.,.12,z)*(1.-z*.75)*(.6+.9*sp(.08+z*.6)+.1*K)*wt;}
   float sk=abs(fract(a/TAU*28.)-.5)/28.*TAU*r;L+=k3*.006/(sk+.007)*exp(-r*.9)*(.25+1.2*sp(fract(floor(a/TAU*28.)*.13)*.8))*wt*.7;}
@@ -262,7 +262,7 @@ vec3 look(vec2 uv,vec2 p){vec2 lim=R/min(R.x,R.y);p*=1.-.02*spr();float r=length
  {vec2 u=vec2(r*sin(af),r*cos(af)-dr);float d=length(u*vec2(1.,1.1))-.052;c=mix(c,vec3(.34,.14,.07)*(.6+.9*smoothstep(-.05,0.,d)),smoothstep(.004,-.004,d));c=mix(c,vec3(.75,.42,.12)*.7*fk,smoothstep(.004,-.004,d+.014));vec2 w=u-vec2(0.,.016+.006*sin(T*8.+hh*30.));w.x+=.3*w.y*sin(T*5.+hh*20.);float fd=length(w*vec2(1.9-w.y*9.,1.))-.027*(.85+.3*fk);c=mix(c,mix(vec3(1.,.62,.15),vec3(1.,.95,.75),smoothstep(0.,-.02,fd))*1.9,smoothstep(.006,-.006,fd));c+=vec3(1.,.55,.18)*.0016/(dot(w,w)+.0035)*fk*.6;}
  {float w=length(p);c+=mix(C[3],vec3(1.,.8,.4),.5)*(.0035/(w*w+.004))*(.6+.6*K+.4*sin(T*9.)*.2);}
  for(int j=0;j<3;j++){float f=float(j),n2=26.+10.*f,i=floor(a/TAU*n2),g=(fract(a/TAU*n2)-.5)/n2*TAU*r,h=h1(i+f*40.+floor(bp()));float rr=.93+Bt.x*(1.5+.8*h)-1.3*Bt.x*Bt.x;float d=length(vec2(g+(h-.5)*.05,r-rr-.05*h));c+=pal(h+f*.3)*smoothstep(.011,.003,d)*exp(-Bt.x*3.2)*Bt.z*1.1;}
- return c;}`],
+ {float rv=mod(N,32.)+beat();c*=.2+.8*smoothstep(0.,1.2,rv)*smoothstep(32.,30.8,rv);}return c;}`],
 ['Inferno', `float fire(vec2 p,float sd,float hi){float x=p.x*1.25+sd*3.7,y=p.y,t=S*1.55+sd*9.;float w1=ns(vec2(x*1.5,y*1.3-t*.8))-.5,w2=ns(vec2(x*3.1+4.,y*2.2-t*1.5))-.5;x+=w1*.62*(.25+y)+w2*.28*(.2+y);float a=fbm(vec2(x*2.1,y*1.05-t)),b=1.-abs(2.*ns(vec2(x*3.6+2.*a,y*1.7-t*1.7))-1.);float v=y/hi;return a*1.18+b*.36*(.35+v*.6)-v*1.02+.02-.55*smoothstep(.35,0.,1.-v*.5);}
 vec3 heat(float d){vec3 c=mix(C[0]*.6,C[1],.6)*smoothstep(0.,.22,d)*.55;c+=C[1]*smoothstep(.1,.42,d)*.6;c+=C[2]*smoothstep(.32,.72,d)*.95;c+=C[3]*smoothstep(.62,1.,d)*1.1;return c+vec3(1.,.95,.85)*smoothstep(.95,1.3,d)*1.1;}
 vec3 look(vec2 uv,vec2 p){float ly=R.y/min(R.x,R.y);p.x+=.006*sin(p.y*30.-S*9.)*(1.+2.*B);float y=(p.y+ly)/ly*.5+.02;float e=0.,ax=abs(p.x)*.42;for(int i=-2;i<3;i++)e+=sp(ax+.04+float(i)*.03);e=e*.17+.42*run(ax*.55);
@@ -534,20 +534,45 @@ const HOME = {'Mountains': 'Dawn', 'Snowfall': 'Winter', 'Forest': 'Pine', 'Bird
    Moments: planned one beat ahead, so a rocket leaves on one beat and bursts exactly on the next.
    Notes: the pitch that has just jumped out of the tune. The range follows the song, so a flute and a bass line both use the whole width of the picture.
    The bar: a smooth count of beats that leans towards the real ones, so wheels, waves and footsteps never stutter. */
-const ev = new Float32Array(32), tp = new Float32Array([0, 0, 9, 0]), bt = new Float32Array([9, .6, 0, 0]), nt = new Float32Array(32), mu = new Float32Array([0, 0, 9, .5]), was = new Float32Array(256), rnd = (a, b) => a + Math.random() * (b - a); let ei = 0, idle = 0, big = 0, pos = 0, since = 9, lo = 92, hi = 158, wait = 9;
+const ev = new Float32Array(32), tp = new Float32Array([0, 0, 9, 0]), bt = new Float32Array([9, .6, 0, 0]), nt = new Float32Array(32), mu = new Float32Array([0, 0, 9, .5]), was = new Float32Array(256), goal = new Float32Array(8), rnd = (a, b) => a + Math.random() * (b - a), near = (dt, k) => 1 - Math.exp(-dt * k), soft = x => x * x * (3 - 2 * x);
+let ei = 0, idle = 0, big = 0, pos = 0, since = 9, lo = 92, hi = 158, wait = 9, len = .6, power = 0, found = 0, foundAt = 0, party = -1, turn = 0, breath = 0, breaths = 0, sum = 0;
+/* What the pictures hear. Every scene draws from this, never from the sound itself.
+   Party: the music as it is, with the notes placed on the beat and the energy building over eight bars.
+   Calm: the same song, breathing. One slow pulse every one to two seconds, whatever the tempo. It swells into the beat, peaks exactly on it and lets go again.
+         Loudness and tone drift, one note at a time floats up, and nothing flashes. Going from one to the other takes a second or two. */
+const M = {spec: new Float32Array(256), wave: new Float32Array(512), bass: 0, mid: 0, high: 0, vol: 0, kick: 0, snare: 0, hat: 0, drop: 0, tense: 0, beats: 0, hit: false, down: false, locked: false, quiet: true, notes: nt, bar: mu, beat: bt, get party() { return party; }};
 function moment(x, y, age) { ev.set([x, y, age, rnd(.01, 1)], ei * 4); ei = (ei + 1) % 8; }
-function note(p, v) { nt.copyWithin(4, 0, 28); nt.set([p, 0, v, Math.random()], 0); }
-function notes(dt, S, calm) {
-  for (let i = 1; i < 32; i += 4) nt[i] += dt; wait += dt; let best = 0, at = -1; const s = S.spec;
+function note(p, v) { nt.copyWithin(4, 0, 28); goal.copyWithin(1, 0, 7); nt.set([p, 0, 0, Math.random()], 0); goal[0] = v; }
+function notes(dt, S, calm, now) {
+  for (let i = 0; i < 8; i++) { nt[i * 4 + 1] += dt * (calm ? .5 : 1); nt[i * 4 + 2] += (goal[i] - nt[i * 4 + 2]) * near(dt, calm ? 4 : 45); }
+  wait += dt; let best = 0, at = -1; const s = S.spec;
   for (let i = 66; i < 196; i++) { const v = s[i], up = v - was[i]; was[i] += up * Math.min(1, dt * (up > 0 ? 7 : 12)); if (up > best && v > .22 && v >= s[i - 1] && v >= s[i + 1] && v >= s[i - 2] && v >= s[i + 2]) { best = up; at = i; } }
-  if (at < 0 || best < .13 || wait < Math.max(.15, bt[1] / (calm ? 1.4 : 3))) return; wait = 0; lo += (Math.min(at, lo) - lo) * .7 + .22; hi += (Math.max(at, hi) - hi) * .7 - .22; if (hi - lo < 44) { lo -= 1; hi += 1; } const p = Math.max(0, Math.min(1, (at - lo + 3) / (hi - lo + 6))); note(p, Math.min(1, .45 + best * 1.3)); mu[3] += (p - mu[3]) * .6;
+  found *= Math.exp(-dt * (calm ? .8 : 5)); if (at >= 0 && best > .13 && best > found) { found = best; foundAt = at; }
+  if (!now || found < .1) return; const a = foundAt; lo += (Math.min(a, lo) - lo) * .7 + .22; hi += (Math.max(a, hi) - hi) * .7 - .22; if (hi - lo < 44) { lo -= 1; hi += 1; }
+  const p = Math.max(0, Math.min(1, (a - lo + 3) / (hi - lo + 6))), step = calm ? .2 : .5, q = nt[0] + Math.max(-step, Math.min(step, p - nt[0])); note(q, Math.min(1, .45 + found * 1.3) * (calm ? .7 : 1)); found = 0; wait = 0;   // the tune climbs and falls, it doesn't leap about
 }
 function tick(dt, S, calm) {
-  for (let i = 2; i < 32; i += 4) ev[i] += dt; tp[2] += dt; idle += dt; since = S.hit ? 0 : since + dt; bt[0] = S.hit ? 0 : Math.min(9, bt[0] + dt); const bpm = (S.manual || S.bpm) * S.mult, still = !!S.isPaused && S.isPaused(); bt[1] += ((bpm ? Math.max(.33, Math.min(1.2, 60 / bpm)) : .625) - bt[1]) * Math.min(1, dt * 4);
-  bt[2] += ((since > 2.4 || still ? 0 : calm ? .35 : 1) - bt[2]) * Math.min(1, dt * 5); if (!still) { pos += dt / bt[1] * (since > 2.4 ? .5 : 1); if (S.locked && since < 2.4) { let e = S.bar + S.phase - pos % 4; e -= Math.round(e / 4) * 4; pos = Math.max(0, pos + e * Math.min(1, dt * (Math.abs(e) > .6 ? 3 : 7))); } } mu[0] = pos % 4 / 4; bt[3] = Math.floor(pos / 4) % 256;
-  mu[1] += ((calm ? 0 : S.tense || 0) - mu[1]) * Math.min(1, dt * 4); mu[2] = Math.min(99, mu[2] + dt); notes(dt, S, calm);
-  if (S.drops !== big) { if (S.drops > big && !calm) { mu[2] = 0; for (let i = -1; i < 2; i++) moment(i * .6 + rnd(-.1, .1), rnd(.2, .6), 0); } big = S.drops; }
-  if (S.hit && (calm ? idle > 1.6 : bt[1] > .45 || S.beats % 2) || idle > 2.2) { const ahead = !S.hit || S.locked || !S.kind(); idle = 0; moment(rnd(-.82, .82), rnd(-.02, .62), ahead ? -(S.hit ? bt[1] : .7) : 0); }
+  if (party < 0) party = calm ? 0 : 1; party += ((calm ? 0 : 1) - party) * near(dt, 1.8); const easy = party < .5, swap = Math.abs(party * 2 - 1);
+  for (let i = 2; i < 32; i += 4) ev[i] += dt; tp[2] += dt; idle += dt; since = S.hit ? 0 : since + dt; const bpm = (S.manual || S.bpm) * S.mult, still = !!S.isPaused && S.isPaused(), lost = since > 2.4; len += ((bpm ? Math.max(.33, Math.min(1.2, 60 / bpm)) : .625) - len) * Math.min(1, dt * 4);
+  /* a smooth count of beats, leaning towards the real ones */
+  const old = pos; if (!still) { pos += dt / len * (lost ? .5 : 1); if (S.locked && !lost) { let e = S.bar + S.phase - pos % 4; e -= Math.round(e / 4) * 4; pos = Math.max(0, pos + e * Math.min(1, dt * (Math.abs(e) > .6 ? 3 : 7))); } }
+  /* the slow count: one breath for every one, two or four beats */
+  const per = len > .94 ? 1 : len > .47 ? 2 : 4; turn += Math.max(0, pos - old) / per; { let e = pos / per - turn; e -= Math.round(e); turn += e * near(dt, 1.5); } const f = turn - Math.floor(turn), full = len * per, newBreath = Math.floor(turn) !== breaths; breaths = Math.floor(turn);
+  power += ((lost || still ? 0 : 1) - power) * near(dt, 3); const air = f > .74 ? soft((f - .74) / .26) : 1 - soft(f / .74); breath += (Math.min(1, S.vol * 2.4) * (still ? 0 : lost ? .5 : 1) - breath) * near(dt, 1.5);
+  /* what the pictures hear */
+  const mix = (a, b) => a + (b - a) * party, go = (k, v, r) => { M['_' + k] = (M['_' + k] || 0) + (v - (M['_' + k] || 0)) * near(dt, r); return M['_' + k]; };
+  M.kick = mix(air * breath * .5, S.kick); M.bass = mix(go('b', S.bass, 2.4) + air * breath * .12, S.bass); M.mid = mix(go('m', S.mid, 1.8), S.mid); M.high = mix(go('h', S.high, 1.8), S.high); M.vol = mix(go('v', S.vol, 1.4), S.vol); M.snare = S.snare * party; M.hat = mix(go('z', S.hat, 1.5) * .5, S.hat); M.drop = (S.drop || 0) * party; M.tense = (S.tense || 0) * party;
+  const up = near(dt, easy ? 3.4 : 60), dn = near(dt, easy ? 1.5 : 60), wv = near(dt, easy ? 7 : 90); for (let i = 0; i < 256; i++) { const d = S.spec[i] - M.spec[i]; M.spec[i] += d * (d > 0 ? up : dn); } for (let i = 0; i < 512; i++) M.wave[i] += (S.wave[i] - M.wave[i]) * wv;
+  M.hit = easy ? newBreath && !lost : S.hit; M.down = easy ? breaths % 4 === 0 : S.down; M.locked = S.locked; M.quiet = S.quiet; M.bpm = easy ? 60 / full : bpm; sum += S.hit ? 1 : 0; M.beats = (easy ? breaths : sum) % 4096;
+  /* the beat, for the scenes. In calm its clock runs at half speed, so whatever a beat sets off rises and fades twice as slowly */
+  if (easy) { bt[0] = f * full * .5; bt[1] = full * .5; mu[0] = turn % 4 / 4; bt[3] = Math.floor(turn / 4) % 256; bt[2] = power * .42 * swap; }
+  else { bt[0] = S.hit ? 0 : Math.min(9, bt[0] + dt); bt[1] = len; mu[0] = pos % 4 / 4; bt[3] = Math.floor(pos / 4) % 256; const bars = Math.floor(pos / 4) % 8 + mu[0]; bt[2] = power * swap * (mu[2] < 6 ? 1.1 : .72 + .36 * bars / 8); }   // eight bars build from most of the way to all of it, and a drop opens it up at once
+  mu[1] += (M.tense - mu[1]) * Math.min(1, dt * 4); mu[2] = Math.min(99, mu[2] + dt);
+  /* notes: in calm one with each breath, in party on the half beat, so they always land in time */
+  const half = pos * 2 - Math.round(pos * 2), was2 = old * 2 - Math.round(old * 2); notes(dt, S, easy, easy ? newBreath : S.locked ? wait > len * .4 && (Math.abs(half) < .16 || half >= 0 && was2 < 0) : wait > len * .5);
+  if (S.drops !== big) { if (S.drops > big && !easy) { mu[2] = 0; for (let i = -1; i < 2; i++) moment(i * .6 + rnd(-.1, .1), rnd(.2, .6), 0); } big = S.drops; }
+  if (easy) { const left = (1 - f) * full; if (idle > 3.2 && left < 1.1 && left > .7 || idle > 6) { idle = 0; moment(rnd(-.7, .7), rnd(.05, .55), -left); } }
+  else if (S.hit && (len > .45 || S.beats % 2) || idle > 2.2) { const ahead = !S.hit || S.locked || !S.kind(); idle = 0; moment(rnd(-.82, .82), rnd(-.02, .62), ahead ? -(S.hit ? len : .7) : 0); }
 }
 function send(gl, u) { if (u.Ev) gl.uniform4fv(u.Ev, ev); if (u.Bt) gl.uniform4fv(u.Bt, bt); if (u.Tp) gl.uniform4fv(u.Tp, tp); if (u.Nt) gl.uniform4fv(u.Nt, nt); if (u.Mu) gl.uniform4fv(u.Mu, mu); }
 function tap(x, y, ax, ay) { tp.set([x, y, 0, 1]); moment(x / ax, y / ay, 0); }   // where you tap, something happens
@@ -556,6 +581,6 @@ const FEEL = {'Fireworks': [.15, 1], 'Stained glass': [.15, .8], 'Ribbons': [.2,
   'Mountains': [.1, .2], 'Snowfall': [.1, .4], 'Forest': [.1, .4], 'Birdsong': [.08, .16], 'Beach': [.06, .14], 'Open sea': [.1, .35], 'Sand dunes': [.08, .15], 'Fireflies': [.15, 1.1], 'Bougainvillea': [0, .12]};
 /* scenes that are places. A mood never folds these with a mirror by itself. */
 const PLACE = 'Night drive,Fireworks,Aurora lake,Sky lanterns,Rain on glass,Laser show,Mirrorball,Skyline,Arcade,Mountains,Snowfall,Forest,Birdsong,Beach,Open sea,Sand dunes,Fireflies,Bougainvillea'.split(',');
-return {list: L.map(([name, code]) => ({name, place: PLACE.includes(name), home: HOME[name] || '', split: (FEEL[name] || [1, 1])[0], glow: (FEEL[name] || [1, 1])[1], src: HEAD + code + TAIL})), POST, STAMP, DOWN, BLUR, PALETTES, tick, send, tap, heard: {notes: nt, bar: mu, beat: bt}, VERT: `#version 300 es
+return {list: L.map(([name, code]) => ({name, place: PLACE.includes(name), home: HOME[name] || '', split: (FEEL[name] || [1, 1])[0], glow: (FEEL[name] || [1, 1])[1], src: HEAD + code + TAIL})), POST, STAMP, DOWN, BLUR, PALETTES, tick, send, tap, heard: M, VERT: `#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0,1);}`};
 })();

@@ -40,6 +40,14 @@ Written at 124, 100, 140, 72 and 104 beats a minute, the five tunes read 124.0, 
 
 The page is black and white. The only colour is four bars that take the four colours of the picture. They're dots when it's quiet and bars when it's loud. They are the logo, the start buttons, the menu and the colour swatches.
 
+## Calm and Party
+
+Calm is where everyone starts. The song becomes one slow, soft pulse every one to two seconds, whatever its tempo: it swells into the beat, peaks on it and lets go. One note at a time floats up, and each view stays three times as long.
+
+Party follows the music as it is: every beat, notes placed on the half beat, and energy that builds over eight bars. Choose it on the start page, in the bar at the bottom, or with `V`. The loud moods (Rave, Baraat, Rock and others) turn it on. The car screen in Loud Miles has the same choice under Music.
+
+Both come from one place, `tick()` in `scenes.js`, which fills `SCENES.heard`. Scenes should draw from that and never straight from the sound.
+
 ## What each part of the music does
 
 Every scene answers six things: the kick, the snare, the hats, the notes of the tune, the place in the bar, and the wait before a drop. For example:
@@ -53,7 +61,7 @@ Every scene answers six things: the kick, the snare, the hats, the notes of the 
 - **Vinyl:** one turn is one bar. **Night drive:** you pass one gate a beat, and a brighter one on the first beat of the bar.
 - **Liquid chrome:** the kick pulls spikes out of the metal. **Laser show:** every note is its own beam.
 
-A flash check on all 32 scenes keeps the big changes of light under three a second. Calm mode takes the kick, the drops and the build-ups down much further.
+A flash check keeps the big changes of light under three a second in Party. In Calm, large flashes are gone from every scene it picks.
 
 ## How a few scenes work
 
@@ -83,6 +91,6 @@ The branch was modelled and rendered in Blender by a script (`tools/bougainville
 - The mood is a guess from the sound. It can't hear words or feelings, and it has only been checked on these five tunes.
 - Music without a clear beat can still confuse the tempo, or settle on half or double. Tap along, or pick Half or Double.
 - Signing in to YouTube Music isn't possible: Google offers no way for other sites to do that. Some songs can't be played outside YouTube, because their owners said so.
-- The pulse is capped at three a second, and Calm mode softens it. It still moves fast, so please skip it if flashing light affects you.
+- In Party the pulse is capped at three a second, but it still flashes and moves fast. Stay in Calm if flashing light affects you, and skip it altogether if you are very sensitive.
 
 Lettering fonts are under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)). Everything else © 2026 Aminur. All rights reserved. See [LICENSE](../LICENSE).
