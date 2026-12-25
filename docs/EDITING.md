@@ -39,7 +39,7 @@ To run the same check yourself: `node tools/check.mjs`.
 
 ## Controls and modes
 
-**Controls:** `A` `D` or arrows walk (hold to run), `W` jump, `F` throw a stick, `E` use whatever is nearby. On the bike: `S` wheelie (or burnout when still), `W` jump, `W` again in the air for a backflip, `S` in the air for a front flip. On a phone there's a thumb pad. Twelve missions, nine hidden gems, a start-lights reaction game, three radio stations and a few cheat codes. Progress stays in the visitor's own browser.
+**Controls:** `A` `D` or arrows walk (hold to run), `W` jump, `F` throw a stick, `E` use whatever is nearby. On the bike: `S` wheelie (or burnout when still), `W` jump, `W` again in the air for a backflip, `S` in the air for a front flip. On a phone there's a thumb pad. Ten missions, nine hidden gems, a start-lights reaction game, three radio stations and a few cheat codes. Progress stays in the visitor's own browser.
 
 **Full screen:** the button by Missions offers "Just play", "Endless ride" and "Cosy mode", a quiet camp by the river for a spare monitor or for falling asleep: a big clock and date, five settings with their own sounds (campfire, rain, river, snow, forest), and a sleep mode with a sound timer. The light follows the real time of day. It keeps the screen awake while it is open. Direct links: `/#play`, `/#cosy`, `/#cosy-rain` (or `river`, `snow`, `forest`) and `/#sleep`. The code is in `assets/cosy.js`, and every sound is made in the browser.
 
@@ -57,7 +57,7 @@ assets/theme.js   day / night, remembered per visitor
 assets/engine.js  the motorbike's sound, made in the browser (no audio files)
 assets/cosy.js    Cosy mode
 assets/ride.js    the endless ride
-assets/party.js   the surprise after all 12 missions (preview it at /#bravo)
+assets/party.js   the surprise after all 10 missions (preview it at /#bravo)
 assets/preview.js the bubble preview in the projects section
 explorer/         the film and series explorer: page, data and Python model
 loud/             the music visualizer: sound.js listens, scenes.js draws, garden.js is the Bougainvillea scene (its pictures come from tools/bougainvillea.py and tools/clouds.c), moods.js matches songs to looks, words.js does the lettering, youtube.js is the player, loud.js runs the page, grumpy.js is the dog, thumbs.jpg holds the gallery pictures in the same order as scenes.js

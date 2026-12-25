@@ -271,15 +271,15 @@ window.SITE = {
     { date: "2026-11", title: "Why I'm learning machine learning in public", url: "" }
   ],
 
-  // The surprise for anyone who finishes all 12 missions. {dog} becomes your dog's name.
+  // The surprise for anyone who finishes all 10 missions. {dog} becomes your dog's name.
   // {name} is what they typed, if they typed anything.
   surprise: {
     shout: "You did it!",
-    banner: "12 out of 12!",
+    banner: "10 out of 10!",
     badge: "Camp champion",
     title: "You finished the whole camp",
-    text: "All 12 missions. {dog} is impressed, and that almost never happens. Put your name on the badge and send it to me. I'd love to know you made it.",
-    message: "Hi Aminur! {name}I finished all 12 missions at your camp. {dog} says hello."
+    text: "All 10 missions. {dog} is impressed, and that almost never happens. Put your name on the badge and send it to me. I'd love to know you made it.",
+    message: "Hi Aminur! {name}I finished all 10 missions at your camp. {dog} says hello."
   },
 
   // The endless ride. "stalls" is the story: one tea stall for each stretch of road. Every line here is yours to change.
