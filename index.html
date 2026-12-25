@@ -15,12 +15,12 @@
 <meta property="og:image" content="https://aminurar57.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3a1f63">
-<script src="assets/theme.js?v=33"></script>
+<script src="assets/theme.js?v=34"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="assets/fonts/hanken-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=33">
+<link rel="preload" href="assets/fonts/national-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=34">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aminurar57.github.io/#site","url":"https://aminurar57.github.io/","name":"Learning ML one camp at a time","inLanguage":"en","author":{"@id":"https://aminurar57.github.io/#me"}},{"@type":"Person","@id":"https://aminurar57.github.io/#me","name":"Aminur","url":"https://aminurar57.github.io/","alumniOf":{"@type":"CollegeOrUniversity","name":"IIT Guwahati"},"knowsAbout":["Machine learning","Python","SQL","Statistics"],"sameAs":["https://www.linkedin.com/in/aminurar57/","https://github.com/aminurar57"]}]}</script>
 </head>
 <body>
@@ -39,16 +39,18 @@
 <main id="main">
   <noscript><div class="in light"><h1>Aminur: learning ML one camp at a time</h1><p>This site is a playable camp, so it needs JavaScript. Without it, you can still read my <a href="notes/recommendations/">notes</a>, see the <a href="https://github.com/aminurar57">code</a>, or find me on <a href="https://www.linkedin.com/in/aminurar57/">LinkedIn</a>.</p></div></noscript>
   <section class="hero" id="top">
+    <canvas id="sky" aria-hidden="true"></canvas>
     <div class="in herogrid">
       <h1 id="headline">Learning ML one camp at a time.</h1>
-      <div>
-        <p class="role" id="role"></p>
-        <p class="intro" id="intro"></p>
-        <div class="btns" id="herobtns"></div>
-      </div>
+      <p class="role" id="role"></p>
+      <p class="intro" id="intro"></p>
+      <div class="btns" id="herobtns"></div>
     </div>
+    <button type="button" class="sun" id="sun" role="slider" aria-label="Time of day. Press Enter to switch between day and night" aria-valuemin="0" aria-valuemax="24" aria-valuenow="17.5"><svg viewBox="-34 -14 68 28" aria-hidden="true"><path d="M-30-7H30M-26-7H-3L-5 4C-8 11-20 11-23 4zM3-7H26L23 4C20 11 8 11 5 4z" fill="#140c26" stroke="#140c26" stroke-width="2.500" stroke-linejoin="round"/><path d="M-21-4H-12L-18 3zM8-4H17L11 3z" fill="#ff8ab4"/></svg></button>
     <div class="scene" id="scenebox">
+      <svg class="way" id="way" aria-hidden="true"></svg>
       <svg id="scene" aria-hidden="true"></svg>
+      <nav class="camps" id="camps" aria-label="The route, as camps on the mountain"></nav>
       <div class="bub" id="bubble" hidden></div>
       <div class="toast" id="toast" role="status" hidden></div>
       <button type="button" class="obj" id="obj" hidden title="Show another"><small></small><b></b><i><u></u></i></button>
@@ -56,7 +58,7 @@
       <div class="hud" id="hud"><div class="in">
         <div class="pad" id="pad"><button type="button" data-k="l" aria-label="Walk left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-k="r" aria-label="Walk right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <button type="button" class="btn sm" id="throwbtn"><kbd>F</kbd><span>Throw a stick</span></button>
-        <div class="slot"><button type="button" class="act" id="act" hidden><kbd>E</kbd><span></span></button><p id="hinttext"><kbd>A</kbd><kbd>D</kbd> walk <kbd>W</kbd> jump. Walk up to things, or click them.</p></div>
+        <div class="slot"><button type="button" class="act" id="act" hidden><kbd>E</kbd><span></span></button><p id="hinttext"><kbd>A</kbd><kbd>D</kbd> walk <kbd>W</kbd> jump. Click anything. Drag the sun.</p></div>
         <button type="button" class="jumpb" id="jumpb" aria-label="Jump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
       </div></div>
       <div class="util" id="util">
@@ -170,9 +172,10 @@
   </div>
 </div>
 
-<script src="content.js?v=33"></script>
-<script src="assets/engine.js?v=33"></script>
-<script src="assets/preview.js?v=33"></script>
-<script src="assets/app.js?v=33"></script>
+<script src="content.js?v=34"></script>
+<script src="assets/engine.js?v=34"></script>
+<script src="assets/preview.js?v=34"></script>
+<script src="assets/valley.js?v=34"></script>
+<script src="assets/app.js?v=34"></script>
 </body>
 </html>

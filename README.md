@@ -11,7 +11,7 @@ It's a personal project, made in my own time with public data. It shows what I c
 | **Film and Series Explorer** | Search about 3,600 films and 1,000 series and see the closest matches as bubbles. Tested on 515 films the tuning never saw | [Open](https://aminurar57.github.io/explorer/) |
 | **Loud Colours** | A full-screen music visualizer. It hears the room, YouTube, a browser tab or your own songs, finds the beat, matches the mood and draws 35 scenes around it, from laser shows to quiet beaches | [Turn it up](https://aminurar57.github.io/loud/) |
 | **Loud Miles** | An endless 3D drive with Loud Colours on the car's screen, traffic, tyre physics and an autopilot that explains itself | [Drive](https://aminurar57.github.io/drive/) |
-| **The camp** | A playable mountain scene with a hiker, a dog called Grumpy and a motorbike | [Play](https://aminurar57.github.io/#play) |
+| **The camp** | A playable mountain camp with a hiker, a dog called Grumpy and a motorbike, under a 3D peak that carries my learning route. Drag the sun to change the time of day | [Play](https://aminurar57.github.io/#play) |
 | **One more turn** | An endless ride. The road writes itself and adjusts to how you ride | [Ride](https://aminurar57.github.io/#ride) |
 | **Cosy mode** | A quiet riverside evening with a clock, for a spare screen or for sleep | [Settle in](https://aminurar57.github.io/#cosy) |
 

@@ -22,7 +22,7 @@ const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
 const txt = (id, t) => { const el = $(id); if (el && t) el.textContent = t; };
 
 /* ---------- content ---------- */
-txt('headline', S.headline); txt('role', S.role); txt('intro', S.intro); txt('me', S.name);
+$('headline').replaceChildren(...String(S.headline || '').split('|').flatMap((t, i) => i ? [' ', document.createElement('br'), t.trim()] : [t.trim()])); txt('role', S.role); txt('intro', S.intro); txt('me', S.name);
 set('herobtns', `<a class="btn solid" href="#projects">See my projects</a>${btn('LinkedIn', L.linkedin)}${btn('GitHub', L.github)}`);
 
 const STAT = {live:'Live', building:'Building', planned:'Planned', soon:'Coming soon'};
@@ -66,6 +66,7 @@ set('contactbtns', `${btn('Connect on LinkedIn', L.linkedin, 'btn solid')}${btn(
 txt('yr', `© ${new Date().getFullYear()} ${S.name || ''}. All rights reserved.`);
 
 /* ---------- the route: stages, skills and today's position on one climb ---------- */
+let climb = null;
 (() => { const R = S.roadmap || []; if (!R.length) { $('route').hidden = true; return; }
   const D = t => new Date(t + 'T00:00:00').getTime(), day = 864e5;
   const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
@@ -75,7 +76,7 @@ txt('yr', `© ${new Date().getFullYear()} ${S.name || ''}. All rights reserved.`
     const t = mi < 0 ? null : new Date(+m[2], mi, 15).getTime();
     (t === null ? st[st.length-1] : st.find(x => t < x.e) || st[st.length-1]).skills.push(skill); }
   let pos = 0; st.forEach((x, i) => { x.c = today >= x.e ? 'done' : today >= x.s ? 'now' : ''; if (x.c === 'done') pos = i + 1; if (x.c === 'now') pos = i + (today - x.s) / (x.e - x.s); });
-  const a = st[0].s, b = st[st.length-1].e, wk = Math.floor((today - a) / (7*day)) + 1, tot = Math.round((b - a) / (7*day));
+  const a = st[0].s, b = st[st.length-1].e; climb = {st, pos: today < a ? 0 : pos, live: today >= a, when: x => `${fmt(x.s)} to ${fmt(x.e - day)}`};
   txt('routesub', today < a ? `The climb starts on ${fmt(a)}.` : today >= b ? 'Plan complete. Next route coming up.' : `What I'm exploring in my own time, and roughly when.`);
   set('stages', st.map(x => `<li class="${x.c}"${x.c === 'now' ? ' aria-current="step"' : ''}><h3>${esc(x.name)}</h3><div class="when">${fmt(x.s)} to ${fmt(x.e - day)}</div>${x.skills.length ? `<ul>${x.skills.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}</li>`).join(''));
   const sv = $('trail'), N = st.length;
@@ -102,17 +103,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classL
 const items = [...document.querySelectorAll('#menu a')].map(a => [a, $(a.getAttribute('href').slice(1))]);
 for (const [a, s] of items) if (s.hidden) a.parentElement.hidden = true;
 let tick = false;
-const onScroll = () => { tick = false; const max = root.scrollHeight - innerHeight, y = scrollY;
+const onScroll = () => { tick = false; nav.classList.toggle('solid', scrollY > 12); const max = root.scrollHeight - innerHeight, y = scrollY;
   $('prog').style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
   let cur = null; for (const it of items) if (!it[1].hidden && it[1].getBoundingClientRect().top < innerHeight * .4) cur = it; if (max > 0 && y >= max - 4) cur = items[items.length-1];
   for (const it of items) it === cur ? it[0].setAttribute('aria-current', 'true') : it[0].removeAttribute('aria-current'); };
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive: true});
 addEventListener('resize', onScroll); onScroll();
 const meta = document.querySelector('meta[name=theme-color]');
-const setTheme = (t, save) => { root.dataset.theme = t; $('theme').setAttribute('aria-label', t === 'dark' ? 'Switch to day' : 'Switch to night'); if (meta) meta.content = t === 'dark' ? '#0d0b22' : '#3a1f63';
-  if (save) { try { localStorage.setItem('theme', t); } catch (e) {} } };
+const setTheme = (t, save) => { root.dataset.theme = t; $('theme').setAttribute('aria-label', t === 'dark' ? 'Switch to day' : 'Switch to night'); if (save) { try { localStorage.setItem('theme', t); } catch (e) {} } };
 setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
-const flip = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(t, true); say(hk, line(t === 'dark' ? 'night' : 'day')); };
+const flip = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', t); } catch (e) {} timeTo(t === 'dark' ? NIGHT : SUNSET); say(hk, line(t === 'dark' ? 'night' : 'day')); };
 $('theme').addEventListener('click', flip);
 
 /* ---------- the playable scene: Aminur, his dog, the camp and the fire ---------- */
@@ -126,6 +126,8 @@ const R2D = 180 / Math.PI, rad = a => a / R2D;
 let W = 0, Hh = 0, sc = 1;
 let base = .79; const ground = x => Hh * (base + 0.04 * Math.sin(x / W * Math.PI * 2.2 + 0.4) + 0.022 * Math.sin(x / W * Math.PI * 5.4 + 1.9));
 const mk = (tag, attrs, html) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (html) el.innerHTML = html; return el; };
+
+const D0 = new Date(), MD = (D0.getMonth() + 1) * 100 + D0.getDate(), WINTER = MD >= 1215 || MD <= 105;
 
 /* limbs are drawn hanging from their joint, so each one only needs an angle */
 const leg = (id, a, b) => `<g id="${id}"><path d="M-7.500-3C-8 10-6.500 20-5.500 29H5.500C7.500 19 8.500 8 7.500-3z" fill="${a}"/><g id="${id}k"><path d="M-5.500-3C-6.500 8-4.500 16-4.500 21H4.500C5.500 14 6.500 6 5.500-3z" fill="${a}"/><path d="M-5.500 15H5.500V20C8 22 13 22.500 14 26.500V28H-6z" fill="${b}"/><path d="M-6 27.500H14.500V30.500H-6z" fill="#f6ead9"/><path d="M-5.500 15H5.500V18H-5.500z" fill="#f6ead9" opacity=".85"/></g></g>`;
@@ -182,9 +184,9 @@ const BIKESVG = `<g class="nightonly beam" pointer-events="none"><path d="M40-37
 /* warm light from the sun side: a thin lit edge on everything that stands in the scene */
 const defs = mk('defs', {}, `<filter id="rim" x="-15%" y="-15%" width="130%" height="130%"><feOffset in="SourceAlpha" dx="-2.200" dy="1.600" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood class="s-rim"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="r"/></feMerge></filter>
   <filter id="nb" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3.200"/></filter><radialGradient id="fg"><stop offset="0" stop-color="#ffb84d" stop-opacity=".75"/><stop offset=".45" stop-color="#ff5d5d" stop-opacity=".28"/><stop offset="1" stop-color="#ff4f8b" stop-opacity="0"/></radialGradient>
-  <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ff4f6d"/></linearGradient><linearGradient id="hl"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient><radialGradient id="tl" cy=".9"><stop offset="0" stop-color="#fff0b0"/><stop offset=".6" stop-color="#ffb23e"/><stop offset="1" stop-color="#a83a4a"/></radialGradient>`);
-const gBg = mk('g', {}), gCamp = mk('g', {}), gActors = mk('g', {}), gFx = mk('g', {'pointer-events': 'none'});
-svg.append(defs, gBg, gCamp, gActors, gFx);
+  <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ff4f6d"/></linearGradient><linearGradient id="deep" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#05030f" stop-opacity="0"/><stop offset="1" stop-color="#05030f" stop-opacity=".42"/></linearGradient><linearGradient id="hl"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient><radialGradient id="tl" cy=".9"><stop offset="0" stop-color="#fff0b0"/><stop offset=".6" stop-color="#ffb23e"/><stop offset="1" stop-color="#a83a4a"/></radialGradient>`);
+const gBg = mk('g', {}), gCamp = mk('g', {}), gActors = mk('g', {}), gFx = mk('g', {'pointer-events': 'none'}), gNear = mk('g', {'pointer-events': 'none'});
+svg.append(defs, gBg, gCamp, gActors, gFx, gNear);
 const markEl = mk('ellipse', {rx: 0, ry: 0, fill: 'none', stroke: '#ff8ab4', 'stroke-width': 3, opacity: 0, 'pointer-events': 'none'});
 const stickEl = mk('g', {opacity: 0, 'pointer-events': 'none'}, '<path d="M-16 0H16M5 0L10-7" stroke="#a65c38" stroke-width="5" stroke-linecap="round" fill="none"/>');
 const lit = (cls, html) => { const o = mk('g', {class: cls}); o.innerHTML = `<ellipse class="sh" rx="30" ry="5"/><g filter="url(#rim)"><g class="b">${html}</g></g>`; return o; };
@@ -196,32 +198,99 @@ for (const id of 'hB hA1 hA1k hA2 hA2k hL1 hL1k hL2 hL2k hT hH hM hE hP hW hS dB
 const tr = (el, s) => el.setAttribute('transform', s), f1 = v => v.toFixed(1);
 const joint = (id, x, y, a, len, b) => { tr(E[id], `translate(${x} ${y}) rotate(${f1(a)})`); tr(E[id + 'k'], `translate(0 ${len}) rotate(${f1(b)})`); };
 
-/* ---------- scenery ---------- */
+/* ---------- the valley and its light ----------
+   valley.js paints the mountains, lake and sky behind everything. Here: what time it is, where the sun
+   stands, and the colours the camp borrows from it. Without WebGL the camp gets flat hills instead. */
+const hero = $('top'), sun = $('sun'), camps = $('camps'), SUNSET = 17.5, NIGHT = 26.6;
+const air = {t: root.dataset.theme === 'dark' ? NIGHT : SUNSET, from: 0, to: null, k: 0, dur: 1, mist: 1, due: 0, drag: null, l: null, shown: false};
+const hour = t => ((t % 24) + 24) % 24, dark = t => { const h = hour(t); return h < 5.4 || h > 19.3; }, css = c => `rgb(${c.map(v => Math.round(v * 255))})`;
+let V = null, view = {top: 0, w: 1, h: 1, shore: 1}, ratio = 1; try { V = window.VALLEY && window.VALLEY.make($('sky'), innerWidth < 700 || (navigator.hardwareConcurrency || 8) < 5); } catch (e) { console.warn(e); V = null; }
+if (!V) hero.classList.add('flat');
+if (V) { V.onready = () => { TIP[0] = V.tip[0]; TIP[1] = V.tip[1] - .002; fit(); hide(); air.due = 0; hero.classList.add('lit'); }; V.onlost = () => { V = null; hero.classList.remove('lit'); hero.classList.add('flat'); if (W) drawBg(); }; }
+/* the sun rises behind the right shoulder, passes over the summit and sets on the left of it. At night the moon takes the same road. */
+function orbAt(t) { const h = hour(t), day = h >= 5.2 && h < 19.4, k = day ? (h - 5.2) / 14.2 : ((h < 5.2 ? h + 24 : h) - 19.4) / 9.8, g = view.arc, up = Math.pow(Math.sin(Math.PI * clamp(k, 0, 1)), .62); return {x: g.r + (g.l - g.r) * k, y: g.low - (g.low - g.top) * up, day, k}; }
+function paintAir() {
+  const l = air.l = window.VALLEY.light(air.t), c = l.c, st = root.style, d = dark(air.t) ? 'dark' : 'light'; if (root.dataset.theme !== d) setTheme(d);
+  ['--air', '--s1', '--s2', '--s3', '--s4'].forEach((n, i) => st.setProperty(n, css(c[i]))); ['--ground', '--edge', '--rim', '--tree', '--treel'].forEach((n, i) => st.setProperty(n, css(c[11 + i]))); st.setProperty('--orb', css(c[5])); st.setProperty('--lamp', (.25 + l.lamp * .75).toFixed(2));
+  if (meta && air.to === null && !air.drag) meta.content = '#' + c[0].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+  const o = air.o = orbAt(air.t), r = view.r, h = hour(air.t), hh = Math.floor(h), up = o.y < view.shore - r * .5; sun.style.transform = `translate(${f1(o.x)}px,${f1(o.y)}px)`; sun.style.pointerEvents = up || air.drag ? 'auto' : 'none'; sun.classList.toggle('moon', !o.day);
+  sun.setAttribute('aria-valuenow', h.toFixed(1)); sun.setAttribute('aria-valuetext', `${h < 4.5 || h > 20.5 ? 'Night' : h < 7 ? 'Sunrise' : h < 12 ? 'Morning' : h < 16.3 ? 'Afternoon' : h < 18.6 ? 'Sunset' : 'Dusk'}, ${hh % 12 || 12}:${String(Math.floor((h - hh) * 60)).padStart(2, '0')} ${hh < 12 ? 'am' : 'pm'}`);
+}
+function timeTo(t) { while (t <= air.t + .01) t += 24; if (reduce) { air.t = hour(t); air.due = 0; paintAir(); return; } air.from = air.t; air.to = t; air.k = 0; air.dur = still ? .9 : 1.5 + (t - air.t) * .13; }
+function fit() {
+  if (!W || !Hh) return; const HW = hero.clientWidth, HH = hero.clientHeight, top = box.offsetTop, phone = HW < 700 || HH > HW * 1.1, bare = root.classList.contains('play'), grid = hero.querySelector('.herogrid'), words = bare ? 0 : grid.offsetTop + grid.offsetHeight;
+  let g = 1e9; for (let i = 0; i <= 20; i++) g = Math.min(g, ground(W * i / 20)); const shore = top + g - clamp(66 * sc, 44, 124), tip = bare ? Math.max(84, HH * .13) : phone ? words + 30 : 64 + (shore - 64) * .075;
+  const f = (shore - tip) / (TIP[1] + .0652), sx = HW * (phone ? .72 : .765); let cx = sx - TIP[0] * f; cx = Math.min(cx, f * 1.16);
+  const r = phone ? 23 : clamp(HH * .05, 34, 66); view = {top, w: HW, h: HH, shore, f, cx, px: cx + TIP[0] * f, squash: phone ? 4.2 : 3.6, tx: phone ? HW * 1.7 : HW * .60, ty: words + 70, r, shade: bare ? 0 : 1, arc: {r: HW * (phone ? 1 : .975), l: phone ? HW * .26 : HW * .545, top: bare ? Math.max(r + 24, tip * .8) : phone ? words + r + 62 : Math.max(64 + r * .7, tip - r), low: shore + r * .4}};
+  sun.style.setProperty('--r', f1(r) + 'px'); paintAir(); if (V) { V.size(view, ratio); brush(performance.now()); } drawClimb(); }
+/* resizing wipes the picture, so it is always repainted in the same breath */
+const brush = now => V.draw({l: air.l, ox: air.o.x, oy: air.o.y, or: view.r, moon: air.o.day ? 0 : 1, par: still ? 0 : par * 30, t: still ? 40 : now / 1000 % 4000 + 40, mist: air.mist * air.mist, shade: view.shade});
+let TIP = [.2235, .418];   // the summit, on the land's own picture
+/* the four stages of the route are four camps on the mountain */
+let STOPS = [[.018, .085], [.100, .168], [.163, .262], [.196, .345]], WAY = [[-.030, -.046], [-.050, -.020], [-.022, .006], [-.034, .042], [.018, .085], [.062, .092], [.058, .128], [.100, .168], [.140, .172], [.134, .21], [.163, .262], [.188, .272], [.180, .31], [.196, .345], [.214, .362], [.212, .392], TIP], AT = [0, 4, 7, 10, 13, 16];
+const spot = (x, y) => [view.cx + x * view.f, view.shore - view.f * .0652 - y * view.f - view.top];
+function drawClimb() {
+  if (!climb || climb.st.length !== 4) { camps.hidden = true; return; } const {st, pos, live} = climb, P2 = WAY.map(p => spot(...p)), path = (a, b) => { let d = '', n = P2.length - 1, m = 60; for (let i = Math.round(a * m); i <= Math.round(b * m); i++) { const u = i / m * n, k = Math.min(n - 1, Math.floor(u)), t = u - k, p = [k - 1, k, k + 1, k + 2].map(j => P2[clamp(j, 0, n)]), q = [0, 1].map(e => .5 * (2 * p[1][e] + (p[2][e] - p[0][e]) * t + (2 * p[0][e] - 5 * p[1][e] + 4 * p[2][e] - p[3][e]) * t * t + (3 * p[1][e] - p[0][e] - 3 * p[2][e] + p[3][e]) * t * t * t)); d += `${d ? 'L' : 'M'}${f1(q[0])} ${f1(q[1])}`; } return d; };
+  const i0 = Math.min(3, Math.floor(pos)), here = live ? lerp(AT[i0], AT[i0 + 1], pos >= 4 ? 1 : pos - i0) / 16 : 0; $('way').innerHTML = `<path class="w0" d="${path(here, 1)}"/>${here > 0 ? `<path class="w1" d="${path(0, here)}"/>` : ''}`;
+  const last = spot(...TIP); if (!camps.children.length) { camps.innerHTML = st.map((x, i) => `<a href="#route" class="stop ${live && i <= pos && pos < i + 1 ? 'here' : live && pos >= i + 1 ? 'done' : ''}"><svg viewBox="-14 -20 28 24" aria-hidden="true"><path class="st1" d="M-11 0 0-16 11 0z"/><path class="st2" d="M0-16 11 0H4z"/><path class="st3" d="M-3 0 0-8 3 0z"/></svg><span><b>Camp ${i + 1}: ${esc(x.name)}</b><i>${climb.when(x)}</i></span></a>`).join('') + '<svg class="summit" viewBox="-4 -34 34 38" aria-hidden="true"><path d="M0 2V-31" /><path class="fl" d="M0-31Q7-35 13-31T26-31V-17Q19-13 13-17T0-17z"/></svg>'; }
+  [...camps.children].forEach((el, i) => { const [x, y] = i < 4 ? spot(...STOPS[i]) : last; el.style.left = f1(x) + 'px'; el.style.top = f1(y) + 'px'; });
+}
+/* the yeti hides behind the real skyline */
+function hide() { const c = q('peek'); if (!c || !V || !V.line) return; const yx = W * (W < 600 ? .16 : .575); let d = `${f1(yx - 90)},-900`; for (let x = -90; x <= 90; x += 4) d += ` ${f1(yx + x)},${f1(V.top(yx + x) - view.top)}`; c.setAttribute('points', d + ` ${f1(yx + 90)},-900`); yeti.x = yx; yeti.y = V.top(yx) - view.top; }
+
+/* drag the sun to change the time of day. A click still swaps day and night. */
+sun.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); const o = orbAt(air.t); air.drag = {id: e.pointerId, x: e.clientX, off: e.clientX - o.x, day: o.day, moved: false}; try { sun.setPointerCapture(e.pointerId); } catch (x) {} });
+sun.addEventListener('pointermove', e => { const d = air.drag; if (!d || e.pointerId !== d.id) return; if (!d.moved && Math.abs(e.clientX - d.x) < 5) return; if (!d.moved) { d.moved = true; air.to = null; root.classList.add('pulling'); } const g = view.arc, k = clamp((e.clientX - d.off - g.r) / (g.l - g.r), -.05, 1.06); air.t = d.day ? 5.2 + 14.2 * k : 19.4 + 9.8 * k; air.t = hour(air.t); air.due = 0; paintAir(); wake(); });
+const letGo = e => { const d = air.drag; if (!d || e.pointerId !== d.id) return; air.drag = null; root.classList.remove('pulling'); if (!d.moved) { if (e.type === 'pointerup') tapSun(); return; } dragEnd = performance.now(); try { localStorage.setItem('theme', dark(air.t) ? 'dark' : 'light'); } catch (x) {} const o = orbAt(air.t); if (o.y > view.shore - view.r * 1.2 || o.day !== d.day) timeTo(d.day ? (hour(air.t) < 7 ? 8.6 : NIGHT) : (hour(air.t) > 18 && hour(air.t) < 21 ? NIGHT : 8.6)); if (!air.told) { air.told = true; say(hk, line('sky')); } };
+sun.addEventListener('pointerup', letGo); sun.addEventListener('pointercancel', letGo); sun.addEventListener('click', e => { e.stopPropagation(); if (e.detail === 0) tapSun(); });
+function tapSun() { flip(); if (++orbN === 3) gem('sun'); shades(); }
+const shades = () => sun.classList.toggle('cool', gems.includes('sun'));
+sun.addEventListener('keydown', e => { const s = {ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5}[e.key]; if (!s) return; e.preventDefault(); e.stopPropagation(); air.to = null; air.t = hour(air.t + s); air.due = 0; paintAir(); try { localStorage.setItem('theme', dark(air.t) ? 'dark' : 'light'); } catch (x) {} });
+let slowT = 0, fast = 0, ease = 0, still = reduce || !!(V && V.soft);   // still: the valley is a painting, repainted only when the light changes
+function skyStep(raw, now) {
+  if (air.to !== null) { air.k = Math.min(1, air.k + raw / air.dur); const e = air.k < .5 ? 2 * air.k * air.k : 1 - Math.pow(-2 * air.k + 2, 2) / 2; air.t = lerp(air.from, air.to, e); if (air.k >= 1) { air.t = hour(air.to); air.to = null; } air.due = 0; paintAir(); }
+  if (!V || !V.ready) return; if (air.mist > 0) { air.mist = still ? 0 : Math.max(0, air.mist - raw / 2.6); air.due = 0; }
+  const calm = air.to === null && !air.drag && air.mist <= 0; if ((air.due -= raw) > 0) return; air.due = still && calm ? 1e9 : calm ? (ease > 1 ? .066 : .031) : 0;
+  brush(now);
+  camps.style.transform = `translateX(${(still ? 0 : par * -10.5).toFixed(2)}px)`;
+  // if this device struggles: fewer pixels, then fewer frames for the water, then a still painting at full sharpness
+  if (!still && now > 5000) { slowT = slowT * .96 + raw * .04; if (slowT > .027 && now - fast > 3000) { fast = now; ease++; if (ease === 1) ratio *= .75; if (ease === 3) { still = true; ratio /= .75; } if (ease !== 2) { V.size(view, ratio); brush(now); } } }
+}
+
+/* ---------- scenery near the camp ---------- */
 let gWish, gBirds, gFar, gMid, par = 0, camp = {};
+let rs = 7; const rn = () => (rs = rs * 16807 % 2147483647) / 2147483647 - .5;
+/* one pine: boughs that droop, and a side that catches the light */
+function pine(h, w) {
+  const T = 7, R = [], Lf = []; let L = `M0 ${-h}`, lit = `M0 ${-h}`;
+  for (const s of [1, -1]) { const o = s > 0 ? R : Lf; for (let i = 0; i < T; i++) { const u = (i + 1) / T, y = -h + h * .93 * Math.pow(u, .96), st = h / T, x = s * w * (.12 + .88 * Math.pow(u, .92)) * (1 + rn() * .22); o.push([x, y + rn() * st * .2, st]); } }
+  let p = [0, -h]; for (const [x, y, st] of R) { const a = `Q${f1(p[0] * .6 + x * .25)} ${f1(y - st * .28)} ${f1(x)} ${f1(y)}Q${f1(x * .62)} ${f1(y - st * .02)} ${f1(x * .44)} ${f1(y - st * .16)}`; L += a; lit += a; p = [x * .44, y - st * .16]; }
+  let back = ''; for (let i = T - 1; i >= 0; i--) { const [x, y, st] = R[i]; back += `L${f1(x * .20)} ${f1(y - st * .1)}L${f1(x * .06)} ${f1(y - st * .5)}`; } lit += back + 'z'; L += `L${f1(w * .3)} ${f1(-h * .045)}L${f1(-w * .3)} ${f1(-h * .045)}`;
+  for (let i = T - 1; i >= 0; i--) { const [x, y, st] = Lf[i], q0 = i ? Lf[i - 1] : [0, -h, st]; L += `L${f1(x * .44)} ${f1(y - st * .16)}Q${f1(x * .62)} ${f1(y - st * .02)} ${f1(x)} ${f1(y)}Q${f1(q0[0] * .28 + x * .25)} ${f1(y - st * .28)} ${f1(q0[0] * .44)} ${f1(q0[1] - (i ? q0[2] * .16 : 0))}`; }
+  return `<path class="c-trunk" d="M-3.500 1 -2.500 ${f1(-h * .1)}H2.500L3.500 1z"/><path class="c-tree" d="${L}z"/><path class="c-treel" d="${lit}"/>`; }
 function drawBg() {
-  let rs = 7; const rn = () => (rs = rs * 16807 % 2147483647) / 2147483647 - .5;
-  const PX = x => -24 + x * (W + 48);
-  // break straight slopes into natural rock edges (same shape every time)
+  rs = 7; const PX = x => -24 + x * (W + 48), phone = W < 600;
   const rough = (a, amp) => { let p = a.map(([x, y]) => [PX(x), y * Hh]); for (let k = 0; k < 4; k++) { const n = [p[0]]; for (let i = 1; i < p.length; i++) { const [ax, ay] = p[i-1], [cx, cy] = p[i]; n.push([(ax + cx) / 2 + rn() * (cx - ax) * .3, (ay + cy) / 2 + rn() * amp * Hh / Math.pow(1.75, k)], [cx, cy]); } p = n; } return p.map(v => f1(v[0]) + ',' + f1(v[1])).join(' '); };
-  const far = [[0,.5],[.08,.42],[.15,.46],[.24,.36],[.34,.53],[.42,.47],[.5,.52],[.6,.27],[.69,.42],[.79,.52],[.88,.56],[.95,.44],[1,.42]];
-  const mid = [[0,.66],[.1,.52],[.18,.6],[.26,.69],[.36,.52],[.44,.56],[.52,.5],[.6,.61],[.68,.57],[.76,.66],[.86,.55],[.94,.65],[1,.63]];
-  let o = '<defs>' + [['gf','f1','f2'],['gm','m1','m2']].map(([id, a, b]) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop class="s-${a}" offset="0"/><stop class="s-${b}" offset=".85"/></linearGradient>`).join('') + '<radialGradient id="gl"><stop class="s-gl" offset=".45" stop-opacity=".75"/><stop class="s-gl" offset="1" stop-opacity="0"/></radialGradient></defs><g class="nightonly" fill="#fff" pointer-events="none">';
-  for (let i = 0; i < 46; i++) { const x = (i * 0.6180339 % 1) * W, y = (i * 0.7548776 % 1) * Hh * .42; o += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${f1(.7 + (i * 7 % 5) * .28)}" opacity="${f1(.4 + (i * 3 % 6) * .1)}"/>`; }
-  const ox = W*.83, oy = Hh*.36, or = Math.max(62, Math.min(150, W*.1, Hh*.27));
-  o += `</g><g class="orb" id="orb"><circle cx="${ox}" cy="${oy}" r="${or * 1.9}" fill="url(#gl)" pointer-events="none"/><circle class="c-orb" cx="${ox}" cy="${oy}" r="${or}"/><g class="nightonly"><circle class="c-crater" cx="${ox-or*.3}" cy="${oy-or*.2}" r="${or*.2}"/><circle class="c-crater" cx="${ox+or*.3}" cy="${oy+or*.3}" r="${or*.28}"/></g><g id="oshade" opacity="0" transform="translate(${ox} ${oy - or * .16}) scale(${or / 40})"><path d="M-30-7H30M-26-7H-3L-5 4C-8 11-20 11-23 4zM3-7H26L23 4C20 11 8 11 5 4z" fill="#140c26" stroke="#140c26" stroke-width="2.500" stroke-linejoin="round"/><path d="M-21-4H-12L-18 3zM8-4H17L11 3z" fill="#ff8ab4"/></g></g>`;
+  let o = '';
+  if (!V) { const at = (x, y) => { const p = spot(x, y); return [clamp((p[0] + 24) / (W + 48), 0, 1), p[1] / Hh]; }, far = [[0, .34], [.06, .22], [.14, .3], [.22, .2], [.33, .33], at(-.13, .04), at(-.05, .11), at(.02, .2), at(.09, .29), at(.15, .34), at(TIP[0], TIP[1]), at(.28, .33), at(.33, .24), at(.40, .26), [1, .02]].filter((p, i, a) => !i || p[0] > a[i - 1][0]), lake = view.shore - view.top, mid = [[0,.66],[.1,.52],[.18,.6],[.26,.69],[.36,.52],[.44,.56],[.52,.5],[.6,.61],[.68,.57],[.76,.66],[.86,.55],[.94,.65],[1,.63]];
+    o += '<defs>' + [['gf','f1','f2'],['gm','m1','m2']].map(([id, a, b]) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop class="s-${a}" offset="0"/><stop class="s-${b}" offset=".85"/></linearGradient>`).join('') + `</defs><g id="far"><polygon fill="url(#gf)" points="-24,${Hh} ${rough(far, .055)} ${W+24},${Hh}"/></g><g id="mid"><polygon fill="url(#gm)" points="-24,${Hh} ${rough(mid.map(([x, y]) => [x, lake / Hh - (.72 - y) * .7]), .03)} ${W+24},${Hh}"/></g><rect class="c-lake" x="-6" y="${f1(lake)}" width="${W + 12}" height="${f1(Hh - lake)}"/>`; }
   o += '<g id="wish" class="wish nightonly" opacity="0"><path d="M0 0L-74-24" stroke="#fff4e2" stroke-width="3" stroke-linecap="round"/><circle r="4.500" fill="#fff"/><circle r="11" fill="#ffe9a8" opacity=".35"/><circle cx="-20" cy="-6" r="44" fill="transparent"/></g><g id="birds" class="dayonly" fill="none" stroke="#2b1b50" stroke-width="2.200" stroke-linecap="round" pointer-events="none">' + '<path/>'.repeat(5) + '</g>';
-  o += `<g id="yeti" class="hot" opacity="0"><path d="M-17 40V8C-17-10-9-18 0-18S17-10 17 8V40z" fill="#e9f3ff"/><path d="M-9-2C-9-9 9-9 9-2 9 6-9 6-9-2z" fill="#9fc0e8"/><circle cx="-4" cy="-3" r="1.800" fill="#1d1230"/><circle cx="4" cy="-3" r="1.800" fill="#1d1230"/><path d="M-3 2Q0 4 3 2" stroke="#1d1230" stroke-width="1.300" fill="none"/><path id="yarm" d="M15 10Q28 4 27-10" stroke="#e9f3ff" stroke-width="8" stroke-linecap="round" fill="none"/></g>`;
-  o += `<g id="far"><polygon fill="url(#gf)" points="-24,${Hh} ${rough(far, .055)} ${W+24},${Hh}"/></g><g id="mid"><polygon fill="url(#gm)" points="-24,${Hh} ${rough(mid, .045)} ${W+24},${Hh}"/></g>`;
-  let gp = `M0 ${Hh} L0 ${f1(ground(0))}`, edge = ''; for (let x = 0; x <= W + 6; x += 6) { const y = f1(ground(x)); gp += ` L${x} ${y}`; edge += `${x ? 'L' : 'M'}${x} ${y}`; } gp += ` L${W+6} ${Hh}Z`;
-  o += `<path class="c-ground" d="${gp}"/><path class="c-edge" d="${edge}" pointer-events="none"/>`;
-  const trees = W < 600 ? [.04, .96] : [.03, .07, .11, .47, .51, .955], owlF = W < 600 ? .96 : .47;
-  for (const f of trees) { const x = f*W, y = ground(x) + 3, s = ((f*97 % 1) * .4 + .95) * sc;
-    o += `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(2)})" ${f === owlF ? 'id="owltree" class="hot"' : 'pointer-events="none"'}>${f === owlF ? '<g id="owl" opacity="0"><path d="M-9-72C-9-88 9-88 9-72 9-60-9-60-9-72z" fill="#c98a4b"/><path d="M-9-82L-6-88-2-84M9-82L6-88 2-84" fill="#c98a4b"/><circle cx="-4" cy="-76" r="4" fill="#fff4e2"/><circle cx="4" cy="-76" r="4" fill="#fff4e2"/><circle cx="-4" cy="-76" r="2" fill="#1d1230"/><circle cx="4" cy="-76" r="2" fill="#1d1230"/><path d="M-1.500-73H1.500L0-70z" fill="#ffb22e"/></g>' : ''}<path class="c-trunk" d="M-3 0V-12H3V0z"/><path class="c-tree" d="M0-74L10-56 5-57 15-40 8-41 20-22 11-24 24-6H-24L-11-24-20-22-8-41-15-40-5-57-10-56z"/><path class="c-treel" d="M0-74L10-56 5-57 15-40 8-41 20-22 11-24 24-6H6C4-28 3-52 0-74z"/></g>`; }
+  o += `<clipPath id="ridge"><polygon id="peek" points="-9,-900 ${W + 9},-900 ${W + 9},${f1(Hh * .42)} -9,${f1(Hh * .42)}"/></clipPath><g clip-path="url(#ridge)"><g id="yeti" class="hot" opacity="0"><path d="M-17 40V8C-17-10-9-18 0-18S17-10 17 8V40z" fill="#e9f3ff"/><path d="M-9-2C-9-9 9-9 9-2 9 6-9 6-9-2z" fill="#9fc0e8"/><circle cx="-4" cy="-3" r="1.800" fill="#1d1230"/><circle cx="4" cy="-3" r="1.800" fill="#1d1230"/><path d="M-3 2Q0 4 3 2" stroke="#1d1230" stroke-width="1.300" fill="none"/><path id="yarm" d="M15 10Q28 4 27-10" stroke="#e9f3ff" stroke-width="8" stroke-linecap="round" fill="none"/></g></g>`;
+  // trees: a tall group frames the left, a smaller one the right. Behind the grass, so their feet are hidden
+  const wood = phone ? [[-.02, 132, 34], [.10, 92, 26], [.965, 104, 28]] : [[-.012, 212, 52], [.068, 150, 40], [.030, 176, 44], [.104, 104, 30], [.486, 112, 32], [.520, 82, 25], [.978, 188, 48], [.940, 116, 32], [1.012, 150, 40]], owlF = phone ? .965 : .486; let treeX = 0;
+  for (const [f, h, w] of wood) { const x = f * W, y = ground(x) + 5, m = x < W * .58 ? 1 : -1; if (f === .486) treeX = x;
+    o += `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(sc * 10 * m) / 10} ${f1(sc * 10) / 10})" ${f === owlF ? 'id="owltree" class="hot"' : 'pointer-events="none"'}>${f === owlF ? `<g transform="translate(0 ${-h + 78})"><g id="owl" opacity="0"><path d="M-9-72C-9-88 9-88 9-72 9-60-9-60-9-72z" fill="#c98a4b"/><path d="M-9-82L-6-88-2-84M9-82L6-88 2-84" fill="#c98a4b"/><circle cx="-4" cy="-76" r="4" fill="#fff4e2"/><circle cx="4" cy="-76" r="4" fill="#fff4e2"/><circle cx="-4" cy="-76" r="2" fill="#1d1230"/><circle cx="4" cy="-76" r="2" fill="#1d1230"/><path d="M-1.500-73H1.500L0-70z" fill="#ffb22e"/></g></g>` : ''}${pine(h, w)}</g>`; }
+  // the meadow: soft edge, then grass, thicker in patches and worn away around the camp
+  let gp = `M-6 ${Hh + 2} L-6 ${f1(ground(0))}`, g1 = '', g2 = ''; for (let x = 0; x <= W + 6; x += 6) gp += ` L${x} ${f1(ground(x))}`; gp += ` L${W+6} ${Hh + 2}Z`;
+  const tx = W * (phone ? .54 : .635), bald = x => clamp(Math.abs(x - tx - 60 * sc) / (190 * sc) - .35, .12, 1);
+  for (let x = -4; x < W + 8; x += 3.1) { const n = .5 + .5 * Math.sin(x * .021 + 1.3) * Math.sin(x * .0073 + .6), h = (4 + 11 * n * n + 5 * (rn() + .5)) * sc * bald(x), a = rn() * 9 * sc, y = ground(x) + 2, b = `M${f1(x)} ${f1(y + 1)}Q${f1(x + a * .2)} ${f1(y - h * .6)} ${f1(x + a)} ${f1(y - h)}`; if (rn() > -.12) g1 += b; else g2 += b; }
+  o += `<path class="c-grass" d="${g1}" pointer-events="none"/><path class="c-ground" d="${gp}"/><path class="c-tip" d="${g2}" pointer-events="none"/><path class="c-deep" d="${gp}" fill="url(#deep)" pointer-events="none"/>`;
+  let st = ''; for (let i = 0; i < (phone ? 9 : 22); i++) { const x = (i * .618 % 1) * W, y = ground(x) + (12 + (i * 37 % 40)) * sc, r = (2 + (i * 7 % 5)) * sc; st += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r * 1.7)}" ry="${f1(r * .7)}"/>`; } o += `<g class="c-stone" pointer-events="none">${st}</g>`;
   gBg.innerHTML = o; gFar = q('far'); gMid = q('mid');
-  q('orb').addEventListener('click', e => { e.stopPropagation(); flip(); if (++orbN === 3) gem('sun'); if (gems.includes('sun')) q('oshade').setAttribute('opacity', 1); });
-  if (gems.includes('sun')) q('oshade').setAttribute('opacity', 1);
+  // two dark tufts close to us, one in each corner
+  let tuft = ''; if (W > 900) for (const [cx0, n0, s0] of [[W * .012, 26, 1], [W * .992, 24, -1]]) for (let i = 0; i < n0; i++) { const u = i / n0 - .5, h = (74 - Math.abs(u) * 70 + rn() * 34) * sc, x = cx0 + u * 170 * sc, l = (u * 60 + s0 * 14 + rn() * 26) * sc; tuft += `M${f1(x - 3)} ${Hh + 3}Q${f1(x + l * .2)} ${f1(Hh - h * .6)} ${f1(x + l)} ${f1(Hh - h)}Q${f1(x + l * .3 + 4)} ${f1(Hh - h * .5)} ${f1(x + 4)} ${Hh + 3}z`; } gNear.innerHTML = tuft ? `<path class="c-near" d="${tuft}"/>` : '';
   q('owltree').addEventListener('click', e => { e.stopPropagation(); owlT = 3.2; sfx('owl'); gem('owl'); }); q('yeti').addEventListener('click', e => { e.stopPropagation(); if (yeti.t > 0) { yeti.wave = 2.5; yeti.t = Math.max(yeti.t, 2.6); gem('yeti'); say(hk, 'Grumpy. GRUMPY. Did you see that?'.replaceAll('Grumpy', DOG).replace('GRUMPY', DOG.toUpperCase())); } });
-  drawCamp(W < 600 ? null : trees[4] * W);
+  drawCamp(phone ? null : treeX); shades();
   gWish = q('wish'); gBirds = q('birds'); gWish.addEventListener('click', e => { e.stopPropagation(); if (wish.t > 0 && root.dataset.theme === 'dark') { mission('star'); say(hk, line('wish')); if (!reduce) for (let i = 0; i < 26; i++) puff('fw', wish.x, wish.y, .7); wish.t = 0; } });
 }
 function drawCamp(treeX) {
@@ -231,6 +300,9 @@ function drawCamp(treeX) {
   if (treeX) { const x0 = treeX, y0 = ground(treeX) - 66 * sc, x1 = tx - 2 * s, y1 = ty - 76 * s, at = u => [lerp(x0, x1, u), lerp(y0, y1, u) + Math.sin(Math.PI * u) * 26 * s];
     let d = ''; for (let i = 0; i <= 20; i++) { const [x, y] = at(i / 20); d += `${i ? 'L' : 'M'}${f1(x)} ${f1(y)}`; }
     bulbs = `<path d="${d}" fill="none" stroke="#1a1030" stroke-width="2"/>`; for (let i = 1; i < 9; i++) { const [x, y] = at(i / 9), c = ['#ff4f8b','#ffd166','#22e0d6'][i % 3]; bulbs += `<g class="bulb b${i % 3}"><circle cx="${f1(x)}" cy="${f1(y+6)}" r="10" fill="${c}" opacity=".25"/><circle cx="${f1(x)}" cy="${f1(y+6)}" r="3.800" fill="${c}"/></g>`; } }
+  { const x0 = tx + 2 * s, y0 = ty - 84 * s, fr = W < 600 ? .965 : .976, x1 = W * fr, y1 = ground(x1) - (W < 600 ? 88 : 152) * sc, sag = (W < 600 ? 20 : 38) * s, at = u => [lerp(x0, x1, u), lerp(y0, y1, u) + Math.sin(Math.PI * u) * sag], n = Math.max(5, Math.round((x1 - x0) / (25 * s)));
+    let d = ''; for (let i = 0; i <= 24; i++) { const [x, y] = at(i / 24); d += `${i ? 'L' : 'M'}${f1(x)} ${f1(y)}`; } bulbs += `<path d="${d}" fill="none" stroke="#1a1030" stroke-width="1.600" opacity=".8"/>`;
+    for (let i = 0; i < n; i++) { const u = (i + .75) / (n + .5), [x, y] = at(u), [xa, ya] = at(u + .01); bulbs += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(Math.atan2(ya - y, xa - x) * R2D)}) scale(${s.toFixed(3)})"><path class="pflag p${i % 5}" d="M-8 0H8L7.500 17Q4 15.500 0 17T-7.500 17z"/></g>`; } }
   const dx = W * (W < 600 ? .4 : .42), gx = W * .905; camp.dx = dx; camp.gx = W < 600 ? -1e4 : gx;
   gCamp.innerHTML = `<g id="spot" class="hot" transform="translate(${f1(dx)} ${f1(ground(dx) + 9)}) scale(${sc})"><path d="M-8-4L8 4M8-4L-8 4" stroke="#ffd166" stroke-width="3.500" stroke-linecap="round" opacity=".8"/><rect x="-20" y="-16" width="40" height="30" fill="transparent"/></g>${W < 600 ? '' : `<g id="flag" class="hot" transform="translate(${f1(gx)} ${f1(ground(gx) + 2)}) scale(${sc})"><g filter="url(#rim)"><path d="M0 0V-74" stroke="#c9bfe0" stroke-width="3.500" stroke-linecap="round"/><path d="M0-73Q12-79 22-73T44-73V-47Q32-41 22-47T0-47z" fill="#fff4e2"/><path d="M0-73Q5-76 11-76V-63H0zM22-73Q28-70 33-70V-57H22zM11-63H22V-47Q17-50 11-50zM33-60H44V-47Q38-44 33-44z" fill="#140c26"/></g><rect x="-8" y="-80" width="56" height="84" fill="transparent"/></g>`}<g pointer-events="none">${bulbs}</g><ellipse id="flight" cx="${fx}" cy="${fy}" rx="${170*s}" ry="${70*s}" fill="url(#fg)" pointer-events="none"/>
   <a href="#projects" tabindex="-1" class="tent" id="tent"><g transform="translate(${f1(tx)} ${f1(ty)}) scale(${s.toFixed(3)})"><g filter="url(#rim)">
@@ -245,6 +317,7 @@ function drawCamp(treeX) {
   <g class="nightonly" id="flies" pointer-events="none">${'<g><circle r="7" fill="#d8ff8a" opacity=".22"/><circle r="2.200" fill="#ecffb8"/></g>'.repeat(9)}</g>
   <g id="fire" class="hot"><rect x="${fx-34*s}" y="${fy-80*s}" width="${68*s}" height="${90*s}" fill="transparent"/><g transform="translate(${f1(fx)} ${f1(fy)}) scale(${s.toFixed(3)})">
     <path d="M-20-2L16-13M20-2L-16-13" stroke="#7a4030" stroke-width="8" stroke-linecap="round"/><path d="M-14-4L10-11M14-4L-10-11" stroke="#ff7a3d" stroke-width="2" stroke-linecap="round"/><path id="fl0" fill="#ff3b5c"/><path id="fl1" fill="#ff8a2b"/><path id="fl2" fill="#ffe07a"/>
+    <g class="kettle" filter="url(#rim)"><path d="M-56-3C-57-17-34-17-35-3z" fill="#8a93b8"/><path d="M-37-12L-28-17-27-14-36-6z" fill="#8a93b8"/><path d="M-53-13C-53-25-38-25-38-13" fill="none" stroke="#5b4a7a" stroke-width="2.200"/><path d="M-51-14H-40L-42-17H-49z" fill="#b9c0de"/><path d="M-54-5H-37" stroke="#6d769c" stroke-width="1.500"/></g><path class="steam" d="M-27-19C-31-25-23-29-27-35S-23-44-26-50" fill="none" stroke="#fff4e2" stroke-width="2.400" stroke-linecap="round"/>
     <g filter="url(#rim)" fill="#4a3a66"><ellipse cx="-25" cy="-1" rx="8" ry="6"/><ellipse cx="-11" cy="3" rx="8.500" ry="5.500"/><ellipse cx="6" cy="3.500" rx="9" ry="5.500"/><ellipse cx="23" cy="0" rx="8.500" ry="6"/></g></g></g>`;
   fl = [q('fl0'), q('fl1'), q('fl2')]; light = q('flight'); tent = q('tent');
   tent.addEventListener('click', () => mission('tent'));
@@ -288,10 +361,10 @@ const stick = {state: 'none', x: 0, y: 0, sx: 0, sy: 0, tx: 0, ty: 0, t: 0, dur:
 const P = {x: -1e4, y: -1e4, seen: false}, keys = {l: false, r: false, t: 0};
 function layout() {
   const oldW = W; W = svg.clientWidth; Hh = svg.clientHeight; if (!W || !Hh) return;
-  sc = W < 600 ? .82 : W < 1000 ? 1.02 : 1.2 * clamp(Math.min(W / 1366, Hh / 500), 1, 2); base = Math.min(Hh > W * 1.4 ? .69 : .79, 1 - (W < 960 ? 100 : 84) / Hh - .064);
+  sc = W < 600 ? .82 : W < 1000 ? 1.02 : 1.2 * clamp(Math.min(W / 1366, Hh / 410), .74, 2); base = Math.min(Hh > W * 1.4 ? .69 : .79, 1 - (W < 960 ? 100 : 84) / Hh - .064);
   const start = W < 600 ? [.27, .1] : [.33, .25];
   [hk, dg].forEach((a, i) => { a.x = clamp(oldW ? a.x * W / oldW : start[i] * W, 30, W - 30); if (!a.air && !a.held) a.y = ground(a.x); });
-  bike.x = clamp(oldW ? bike.x * W / oldW : (W < 600 ? .15 : .12) * W, 50, W - 50); sitting = wantSit = false; marsh = 0; drawBg();
+  bike.x = clamp(oldW ? bike.x * W / oldW : (W < 600 ? .15 : .12) * W, 50, W - 50); sitting = wantSit = false; marsh = 0; if (!ease) ratio = Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.5); fit(); drawBg(); hide();
 }
 
 /* speech bubble and action prompt */
@@ -517,19 +590,19 @@ const carEl = mk('g', {opacity: 0, 'pointer-events': 'none'}, '<path d="M-70-8H-
 const ufoEl = mk('g', {opacity: 0, 'pointer-events': 'none'}, '<path class="beam" d="M-14 8H14L46 190H-46z" fill="#9ff5ee" opacity=".28"/><path d="M-18-4C-18-22 18-22 18-4z" fill="#9ff5ee"/><path d="M-46 2C-46-8 46-8 46 2 46 12-46 12-46 2z" fill="#8a78c9"/><g fill="#ffd166"><circle cx="-28" cy="3" r="3.500"/><circle cx="0" cy="6" r="3.500"/><circle cx="28" cy="3" r="3.500"/></g>');
 gActors.append(ufoEl, carEl);
 const flakes = Array.from({length: 46}, (_, i) => { const c = mk('circle', {r: 1.400 + (i * 7 % 5) * .55, fill: '#fff', opacity: 0, 'pointer-events': 'none'}); gFx.append(c); return c; });
-const D0 = new Date(), MD = (D0.getMonth() + 1) * 100 + D0.getDate(), WINTER = MD >= 1215 || MD <= 105; if (MD >= 1220 && MD <= 1226) E.dX.setAttribute('opacity', 1);
+if (MD >= 1220 && MD <= 1226) E.dX.setAttribute('opacity', 1);
 const zoomCar = () => { car.t = 1.5; car.dir = Math.random() < .5 ? 1 : -1; sfx('car'); setTimeout(() => say(dg, line('dogCar')), 900); };
 function extras(dt, now) {
   const t = now / 1000, night = root.dataset.theme === 'dark'; owlT -= dt; lowG -= dt; party -= dt; snowT -= dt; const ow = q('owl'); if (ow) { ow.setAttribute('opacity', owlT > 0 ? 1 : 0); }
   // yeti
-  if (yeti.t > 0) yeti.t -= dt; else if ((yeti.next -= dt) < 0) { yeti.t = 5; yeti.next = 22 + Math.random() * 14; } yeti.wave -= dt; const y = q('yeti'); if (y) { const up = clamp(Math.min(yeti.t * 1.500, (5 - yeti.t) * 1.500), 0, 1), yx = W * .56, s = 1.05 * sc; y.setAttribute('opacity', yeti.t > 0 ? 1 : 0); y.style.pointerEvents = yeti.t > 0 ? 'auto' : 'none'; tr(y, `translate(${f1(yx)} ${f1(Hh * .36 + (1 - up) * 44 * s)}) scale(${s})`); const a = q('yarm'); a.setAttribute('d', yeti.wave > 0 ? `M15 10Q30 0 ${f1(26 + Math.sin(t * 14) * 7)}-20` : 'M15 10Q22 18 20 28'); }
+  if (yeti.t > 0) yeti.t -= dt; else if ((yeti.next -= dt) < 0) { yeti.t = 5; yeti.next = 22 + Math.random() * 14; } yeti.wave -= dt; const y = q('yeti'); if (y) { const up = clamp(Math.min(yeti.t * 1.500, (5 - yeti.t) * 1.500), 0, 1), yx = yeti.x || W * .56, s = .8 * sc; y.setAttribute('opacity', yeti.t > 0 ? 1 : 0); y.style.pointerEvents = yeti.t > 0 ? 'auto' : 'none'; tr(y, `translate(${f1(yx)} ${f1((yeti.y ?? Hh * .36) - 12 * s + (1 - up) * 46 * s)}) scale(${s})`); const a = q('yarm'); a.setAttribute('d', yeti.wave > 0 ? `M15 10Q30 0 ${f1(26 + Math.sin(t * 14) * 7)}-20` : 'M15 10Q22 18 20 28'); }
   // visitors who like the radio
   if (radioOn && night) ufo.heard += dt; if (ufo.heard > 11 && ufo.t <= 0) { ufo.t = 7; ufo.heard = -40; }
   if (ufo.t > 0) { ufo.t -= dt; const u = 7 - ufo.t, x = u < 2 ? lerp(-80, dg.x, u / 2) : u < 5 ? dg.x : lerp(dg.x, W + 120, (u - 5) / 2), beam = u > 2 && u < 5; tr(ufoEl, `translate(${f1(x)} ${f1(dg.y - 215 * sc + Math.sin(t * 3) * 5)}) scale(${sc})`); ufoEl.setAttribute('opacity', 1); ufoEl.firstChild.setAttribute('opacity', beam ? .32 : 0); lift = lerp(lift, beam && u < 4.200 ? 60 * sc : 0, Math.min(1, dt * 3)); if (u > 2.200 && !ufo.said) { ufo.said = true; say(hk, `Hey! Put ${DOG} down!`); gem('ufo'); } if (ufo.t <= 0) { ufo.said = false; ufoEl.setAttribute('opacity', 0); say(dg, 'Woof. | They had biscuits.'); } } else if (lift > .1) lift = lerp(lift, 0, Math.min(1, dt * 5)); else lift = 0;
   // something fast
   if (car.t > 0) { car.t -= raw0(dt); const u = 1 - car.t / 1.500, x = lerp(-180, W + 180, u); tr(carEl, `translate(${f1(car.dir > 0 ? x : W - x)} ${f1(ground(clamp(car.dir > 0 ? x : W - x, 0, W)) + 6)}) scale(${sc * car.dir} ${sc})`); carEl.setAttribute('opacity', car.t > 0 ? 1 : 0); }
   // snow in the last days of December, or by cheat
-  const sn = (WINTER || snowT > 0) && !reduce ? (snowT > 0 ? 46 : 20) : 0; flakes.forEach((f, i) => { if (i >= sn) { if (f.v) { f.v = 0; f.setAttribute('opacity', 0); } return; } f.v = 1; const sp = 26 + i * 13 % 34, fy = (t * sp + i * 97) % (Hh * .98), fx = ((i * .618 % 1) * W + Math.sin(t * .7 + i) * 26 + W) % W; f.setAttribute('cx', f1(fx)); f.setAttribute('cy', f1(fy)); f.setAttribute('opacity', (.75 * Math.min(1, (Hh * .98 - fy) / 50)).toFixed(2)); });
+  const sn = (WINTER || snowT > 0) && !reduce ? (snowT > 0 ? 46 : 30) : 0, sky0 = view.top, fall = Hh * .98 + sky0; flakes.forEach((f, i) => { if (i >= sn) { if (f.v) { f.v = 0; f.setAttribute('opacity', 0); } return; } f.v = 1; const sp = 26 + i * 13 % 34, fy = (t * sp + i * 97) % fall - sky0, fx = ((i * .618 % 1) * W + Math.sin(t * .7 + i) * 26 + W) % W; f.setAttribute('cx', f1(fx)); f.setAttribute('cy', f1(fy)); f.setAttribute('opacity', (.75 * Math.min(1, (Hh * .98 - fy) / 50)).toFixed(2)); });
   if (party > 0 && !reduce && Math.random() < dt * 5) puff('fw', W * Math.random(), Hh * Math.random() * .5, .5);
 }
 const raw0 = d => d / slow;
@@ -537,7 +610,7 @@ const raw0 = d => d / slow;
 /* cheats: some are hidden in the film explorer, next to my favourites */
 const CHEATS = {
   PIVOT: () => { gCamp.classList.remove('pivot'); void svg.clientWidth; gCamp.classList.add('pivot'); say(hk, 'Pivot! Pivot! PIVOT!'); },
-  WINTER: () => { snowT = 40; if (root.dataset.theme !== 'dark') setTheme('dark'); say(hk, 'I was told this was coming.'); },
+  WINTER: () => { snowT = 40; if (root.dataset.theme !== 'dark') timeTo(NIGHT); say(hk, 'I was told this was coming.'); },
   BAZINGA: () => { say(hk, 'Bazinga!'); if (!hk.air && !bike.on) { hk.air = true; hk.vy = -900; } show = 1; },
   AALIZWELL: () => { say(hk, 'Hand on heart. All is well.'); happyT = 5; for (let i = 0; i < 10; i++) puff('heart', hk.x + (Math.random() - .5) * 60, hk.y - 90 * sc); },
   ROCKSTAR: () => { station = 1; if (!radioOn) radio(true); party = 12; say(hk, 'Turn it up!'); },
@@ -692,7 +765,8 @@ function step(now) {
   shakeK = Math.max(0, shakeK - raw * 3.500); svg.style.transform = shakeK > .02 ? `translate(${f1(Math.sin(now / 17) * 5 * shakeK)}px,${f1(Math.cos(now / 13) * 6 * shakeK)}px)` : '';
 
   /* scenery, fire, particles, prompts */
-  if (!reduce) { par += ((P.seen ? clamp(P.x / W - .5, -.5, .5) : 0) - par) * Math.min(1, dt * 3); tr(gFar, `translate(${(par * -14).toFixed(2)} 0)`); tr(gMid, `translate(${(par * -30).toFixed(2)} 0)`); }
+  if (!reduce) { par += ((P.seen ? clamp(P.x / W - .5, -.5, .5) : 0) - par) * Math.min(1, dt * 3); if (gFar) { tr(gFar, `translate(${(par * -14).toFixed(2)} 0)`); tr(gMid, `translate(${(par * -30).toFixed(2)} 0)`); } }
+  skyStep(raw, now);
   moveFire(dt, now); skyLife(dt, now); extras(dt, now);
   if (sitting && marsh > 0) { marsh += dt * (.7 + fuel); const hx1 = hk.x - 30 * sc, hy1 = hk.y - 52 * sc, mx = camp.fx + 13 * camp.s, my = camp.fy - 46 * camp.s, c = marsh < 3 ? [255, 246, 230] : marsh < 7 ? [240, 178, 84] : [46, 28, 30], [ln, mm] = marshEl.children;
     ln.setAttribute('d', `M${f1(hx1)} ${f1(hy1)}L${f1(mx)} ${f1(my)}`); tr(mm, `translate(${f1(mx)} ${f1(my)}) rotate(20) scale(${sc})`); marsh > 7.2 && !reduce && Math.random() < dt * 9 && puff('spark', mx, my); marsh0 = marsh0.map((v, i) => lerp(v, c[i], Math.min(1, dt * 2.5))); mm.setAttribute('fill', `rgb(${marsh0.map(Math.round)})`); marshEl.setAttribute('opacity', 1); }

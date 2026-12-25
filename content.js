@@ -16,7 +16,7 @@ window.SITE = {
 
   name: "Aminur",
   role: "Sr Analyst, Risk Management @ American Express",
-  headline: "Learning ML one camp at a time.",
+  headline: "Learning ML | one camp at a time.",   // | starts a new line
   intro: "I build things in my own time to find out how they work. Right now that means machine learning, one small project at a time, with mountain roads, films and Formula 1 in between. The camp below is playable.",
 
   // The hero scene: your dog's name, and everything you both say.
@@ -39,6 +39,7 @@ window.SITE = {
     back:     ["You came back! {dog} said you would.", "Welcome back. We saved you a spot by the fire.", "Look who's back. {dog} owes me a biscuit."],
     late:     ["Up late too? Pull up a log."],
     day:      ["Sun's back. So are my excuses.", "Golden hour. My good side is all of them."],
+    sky:      ["You moved the sun. Show-off.", "Careful with that. It's the only one we have.", "So THAT'S how sunsets work."],
     night:    ["Lights out. Watch for shooting stars.", "Now it's cosy. Keep an eye on the sky."],
     pokes:    ["That tickles.", "Okay, I'm awake!", "You really like that button. I'm the button."],
     lifted:   ["Whoa! I can see my projects from here!", "Put me down. Gently. GENTLY.", "This was not on the route."],
