@@ -114,6 +114,11 @@ window.SITE = {
   // Your playlist, offered on the camp radio. Leave url "" to hide it.
   recap: { label: "My 2026 recap", url: "https://music.youtube.com/playlist?list=LRYRbuQDUAd_PfA664JIioslITxQTF_0CN4pw" },
 
+  // Playlists offered in Loud Colours, under "Play from YouTube". They must be public or unlisted. Copy a block to add one:
+  //   { name: "Road trip", url: "https://music.youtube.com/playlist?list=..." },
+  loudPlaylists: [
+  ],
+
   // Your favourite films and series. They get a gold star in the explorer.
   // Add more by title. If two share a name, add the year: "Rockstar (2011)".
   favourites: [
@@ -163,7 +168,7 @@ window.SITE = {
       stage: "The climb",
       status: "live",
       name: "Loud Colours",
-      what: "Remember media players that danced to your songs? This one fills the whole screen. It listens through the mic, to a browser tab or to your own files, finds the beat, and draws one of 13 scenes around it. Grumpy brings headphones.",
+      what: "Remember media players that danced to your songs? This one fills the whole screen. It listens through the mic, to a browser tab or to your own files, finds the beat, guesses the mood, and draws one of 25 scenes around it. It plays YouTube links too, and your words can dance along. Grumpy brings headphones.",
       learned: "Turning sound into numbers with the Fourier transform, finding a beat and its tempo in live audio, and drawing on the graphics card.",
       stack: ["JavaScript", "WebGL", "Web Audio", "Signal processing"],
       img: "loud/card.jpg",     // a still from the project; delete this line to hide it

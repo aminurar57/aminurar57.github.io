@@ -6,29 +6,38 @@ A full-screen music visualizer that runs in the browser. **[Turn it up](https://
 
 | Source | Works on |
 |---|---|
-| Three built-in tunes, written in code and played live | Everything recent |
-| Your own songs, one or several | Everything recent |
+| Five built-in tunes, written in code and played live | Everything recent |
+| YouTube and YouTube Music links, in YouTube's own player | Plays everywhere. The page can hear it in Chrome and Edge on a computer. Elsewhere, tap along or use the microphone |
+| Your own songs, with their name, cover and `.lrc` lyrics if they have them | Everything recent |
 | The microphone, for music in the room | Everything recent, after you allow it |
-| A browser tab, without a microphone | Chrome and Edge on a computer |
+| Another browser tab | Chrome and Edge on a computer |
 
-## How it hears a beat
+## How it hears a song
 
 1. A Fourier transform splits the sound into 256 bands, spaced the way we hear pitch.
 2. An automatic volume control keeps a quiet phone and a loud speaker looking alike.
-3. A beat is a sudden jump in low sound, compared with the last second or so.
+3. Kick, snare and hats are sudden jumps in the low, middle and high sound.
 4. For the tempo, the last eight seconds are slid over themselves (autocorrelation). The shift that lines up best is one beat.
+5. A clock ticks at that tempo and leans towards the real beats. It carries on when the drums stop, and it can run early to make up for a slow Bluetooth speaker.
+6. When the bass goes missing for a while and comes back, that's the drop.
+7. Tempo, drumminess and brightness give a rough guess at the mood.
 
-On the three built-in tunes, written at 124, 100 and 140 beats a minute, it reads 124.1, 100.0 and 139.6.
+Written at 124, 100, 140, 72 and 104 beats a minute, the five tunes read 124.0, 99.9, 140.1, 72.0 and 104.1. Once the clock locks, after about five seconds, its ticks are steady to about 10 milliseconds.
 
-## How it draws
+## What you can change
 
-Each scene is a small program that runs on the graphics card, once for every pixel. It gets the spectrum, the waveform, the beat and the previous picture. Slower machines draw fewer pixels to stay smooth.
+25 scenes and one for your own picture, 14 colour sets plus your own, 13 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 6 fills and 9 movements.
+
+- `moods.js`: what each mood looks like
+- `scenes.js`: the scenes and colours
+- `words.js`: the lettering
+- `youtube.js`: the player
 
 ## Limits
 
-- Music without a clear low beat, such as a solo voice or slow strings, moves the colours but confuses the tempo.
-- It may settle on half or double the real tempo.
-- Phones and Safari can't share a tab's sound, so use the microphone or a song file there.
+- The mood is a guess from the sound. It can't hear words or feelings, and it has only been checked on these five tunes.
+- Music without a clear beat can still confuse the tempo, or settle on half or double. Tap along, or pick Half or Double.
+- Signing in to YouTube Music isn't possible: Google offers no way for other sites to do that. Some songs can't be played outside YouTube, because their owners said so.
 - The pulse is capped at three a second, and Calm mode softens it. It still moves fast, so please skip it if flashing light affects you.
 
-© 2026 Aminur. All rights reserved. See [LICENSE](../LICENSE).
+Lettering fonts are under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)). Everything else © 2026 Aminur. All rights reserved. See [LICENSE](../LICENSE).

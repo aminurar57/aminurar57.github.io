@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; frame-src https://www.youtube.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Loud Colours by Aminur</title>
-<meta name="description" content="A full-screen music visualizer. Play something nearby, share a tab, or open a song, and watch it.">
+<meta name="description" content="A full-screen music visualizer. Play a song from YouTube, your files or the room, and watch it move to the beat.">
 <meta property="og:title" content="Loud Colours">
 <meta property="og:description" content="A full-screen music visualizer that hears the beat.">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="loud.css?v=22">
+<link rel="stylesheet" href="loud.css?v=23">
 </head>
 <body>
 <main>
@@ -31,60 +31,72 @@
     <h1>Loud Colours</h1>
     <p class="lead">Remember media players that danced to your songs? This is mine. Pick where the music comes from.</p>
     <div class="ways">
-      <button type="button" class="way main" id="wtune"><b>Play a built-in tune</b><span>The quickest way to see it. Three to choose from.</span></button>
+      <button type="button" class="way main" id="wtune"><b>Play a built-in tune</b><span>The quickest way to see it. Five to choose from.</span></button>
+      <button type="button" class="way" id="wtube" aria-expanded="false" aria-controls="tform"><b>Play from YouTube</b><span>A song or a playlist. YouTube Music links work too.</span></button>
+      <form id="tform" class="tform" hidden><div class="line"><input type="text" id="tlink" inputmode="url" placeholder="Paste a link" aria-label="YouTube or YouTube Music link" autocomplete="off" spellcheck="false"><button type="submit" class="tb go">Play</button></div><div class="chips" id="tlist" hidden></div><p class="fine" id="tnote">Your browser will ask to share this tab. That's how the picture hears the song. Keep "Also allow tab audio" on.</p></form>
       <button type="button" class="way" id="wfile"><b>Open a song</b><span>From this device.<i class="mouse"> You can drop files here too.</i></span></button>
-      <button type="button" class="way" id="wmic"><b>Use the microphone</b><span>For music playing in the room, from any speaker.</span></button>
-      <button type="button" class="way" id="wtab"><b>Listen to a browser tab</b><span>For YouTube and so on. Turn on "Also share tab audio".</span></button>
+      <button type="button" class="way" id="wmic"><b>Use the microphone</b><span>For music in the room.</span></button>
+      <button type="button" class="way" id="wtab"><b>Listen to another tab</b><span>Turn on "Also share tab audio".</span></button>
     </div>
     <p class="err" id="err" role="alert"></p>
     <label class="calmrow"><input type="checkbox" id="calm0"><span><b>Calm mode.</b> This has fast motion and pulsing light. If that can affect you, turn this on, or give it a miss.</span></label>
-    <p class="fine">The sound is only used to draw the picture. It stays in your browser and is never sent anywhere.</p>
+    <p class="fine">The sound is only used to draw the picture. It stays in your browser and is never sent anywhere. YouTube loads only if you choose it.</p>
   </div>
 </div>
-<input type="file" id="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.flac,.ogg,.wav" multiple hidden>
+<input type="file" id="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.flac,.ogg,.wav,.lrc" multiple hidden><input type="file" id="picf" accept="image/*" hidden><input type="file" id="lrcf" accept=".lrc,.txt" hidden>
+<div id="tube" hidden></div>
+<p id="hint" class="hint" role="status" hidden></p>
+<button type="button" id="tapbig" class="tapbig ui" hidden>Tap</button>
 
 <div class="top ui" id="top" hidden>
   <button type="button" class="ib" id="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8.500 6v12M15.500 6v12"/><path class="pl" d="M8 5.500v13l11-6.500z"/></svg></button>
   <button type="button" class="ib" id="skip" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl2" d="M5 6v12l9-6z"/><path d="M18 6v12"/></svg></button>
-  <div class="now"><b id="name"></b><span id="bpm"></span></div>
+  <div class="now"><b id="name"></b><span id="bpm"></span></div><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="dock ui" id="dock" role="toolbar" aria-label="Visualizer" hidden>
   <button type="button" class="ib" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <b id="scene" aria-live="polite"></b>
   <button type="button" class="ib" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="tb" id="moodb">Mood</button>
   <button type="button" class="tb" id="mix">Surprise me</button>
   <button type="button" class="tb" id="opt" aria-expanded="false" aria-controls="sheet">Options</button>
   <button type="button" class="ib" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button type="button" class="ib" id="quit" aria-label="Stop and go back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <aside class="sheet" id="sheet" aria-label="Options" hidden>
-  <button type="button" class="ib x" id="shut" aria-label="Close options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h2>Scene</h2><div class="chips" id="scenes"></div>
-  <h2>Colours</h2><div class="pals" id="pals"></div>
-  <h2>Mirrors</h2><div class="chips" id="mirrors"></div>
-  <h2>Change by itself</h2><div class="chips" id="autos"></div>
-  <h2>Tune it</h2>
-  <label class="sl">Sensitivity<input type="range" id="s-sense" min="40" max="220"></label>
-  <label class="sl">Speed<input type="range" id="s-speed" min="20" max="250"></label>
-  <label class="sl">Glow<input type="range" id="s-glow" min="0" max="200"></label>
-  <label class="sl">Trails<input type="range" id="s-trail" min="0" max="96"></label>
-  <label class="sl">Colour split<input type="range" id="s-split" min="0" max="200"></label>
-  <h2>Your words</h2>
-  <input type="text" id="words" maxlength="28" placeholder="Happy birthday, Riya" aria-label="Words to show on screen" autocomplete="off" spellcheck="false">
-  <h2>Extras</h2>
-  <label class="ck"><input type="checkbox" id="c-dog"><span>Grumpy listens too</span></label>
-  <label class="ck"><input type="checkbox" id="c-calm"><span>Calm mode</span></label>
-  <div class="two"><button type="button" class="tb" id="shot">Save a picture</button><button type="button" class="tb" id="rec">Record 15 seconds</button></div>
-  <button type="button" class="tb wide" id="share">Copy a link to this look</button>
+  <div class="shead"><div class="tabs" id="tabs" role="tablist" aria-label="Options"><button type="button" role="tab" aria-controls="t-mood">Mood</button><button type="button" role="tab" aria-controls="t-look">Look</button><button type="button" role="tab" aria-controls="t-words">Words</button><button type="button" role="tab" aria-controls="t-beat">Beat</button><button type="button" role="tab" aria-controls="t-music">Music</button></div>
+  <button type="button" class="ib x" id="shut" aria-label="Close options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="t-mood" role="tabpanel" aria-label="Mood"><p class="say">A mood picks scenes, colours, speed and punch that go together. "Match the song" listens for a few seconds, then guesses.</p><div class="chips big" id="moods"></div>
+    <h2>Change scene by itself</h2><div class="chips" id="autos"></div><label class="ck"><input type="checkbox" id="c-drops"><span>Hit hard when the beat drops</span></label>
+    <h2>Extras</h2><label class="ck"><input type="checkbox" id="c-dog"><span>Grumpy listens too</span></label><label class="ck"><input type="checkbox" id="c-calm"><span>Calm mode</span></label></div>
+  <div id="t-look" role="tabpanel" aria-label="Look"><h2>Scene</h2><div class="chips" id="scenes"></div><button type="button" class="tb wide" id="picb">Use a picture of yours</button>
+    <h2>Colours</h2><div class="pals" id="pals"></div><div class="own" id="own" hidden><input type="color" aria-label="Darkest colour"><input type="color" aria-label="Second colour"><input type="color" aria-label="Third colour"><input type="color" aria-label="Brightest colour"></div>
+    <h2>Finish</h2><div class="chips" id="fins"></div><h2>On top</h2><div class="chips" id="layers"></div><h2>Mirrors</h2><div class="chips" id="mirrors"></div>
+    <h2>Fine tuning</h2><label class="sl">Speed<input type="range" id="s-speed" min="20" max="250"></label><label class="sl">Glow<input type="range" id="s-glow" min="0" max="200"></label><label class="sl">Trails<input type="range" id="s-trail" min="0" max="96"></label><label class="sl">Colour split<input type="range" id="s-split" min="0" max="200"></label></div>
+  <div id="t-words" role="tabpanel" aria-label="Words"><div class="chips" id="shows"></div>
+    <div id="wordsbox"><textarea id="words" rows="4" maxlength="600" placeholder="Happy birthday, Riya&#10;Make a wish&#10;Blow the candles" aria-label="Your words, one card on each line" spellcheck="false"></textarea><p class="say">Each line is its own card. Hindi works too.</p><h2>Next line every</h2><div class="chips" id="everys"></div></div>
+    <div id="lyricsbox" hidden><p class="say">Add an .lrc file, which is lyrics with times in it. It works with your own songs and with YouTube.</p><button type="button" class="tb wide" id="lrcb">Add a lyrics file</button></div>
+    <h2>Lettering</h2><div class="chips fonts" id="fonts"></div><h2>Fill</h2><div class="chips" id="fills"></div><h2>Movement</h2><div class="chips" id="moves"></div><h2>Place</h2><div class="chips" id="spots"></div><label class="sl">Size<input type="range" id="s-size" min="35" max="160"></label>
+    <label class="ck"><input type="checkbox" id="c-melt"><span>Melt the words into the picture</span></label></div>
+  <div id="t-beat" role="tabpanel" aria-label="Beat"><h2>Tap along</h2><button type="button" class="tap" id="tap">Tap to the beat</button><p class="say" id="tapn">Tap at least three times, in time with the song.</p><button type="button" class="tb wide" id="follow" hidden>Follow the song again</button>
+    <h2>Speed of the beat</h2><div class="chips" id="mults"></div>
+    <h2>Timing</h2><p class="say">Is the picture late? Bluetooth speakers often are. Slide right to run it early.</p><input type="range" id="s-nudge" min="-250" max="250" step="5" aria-label="Timing"><p class="say" id="nudgen"></p>
+    <h2>Strength</h2><label class="sl">Beat punch<input type="range" id="s-punch" min="0" max="180"></label><label class="sl">Sensitivity<input type="range" id="s-sense" min="40" max="220"></label></div>
+  <div id="t-music" role="tabpanel" aria-label="Music"><h2>YouTube and YouTube Music</h2><form id="tform2" class="line"><input type="text" id="tlink2" inputmode="url" placeholder="Paste a song or playlist link" aria-label="YouTube or YouTube Music link" autocomplete="off" spellcheck="false"><button type="submit" class="tb go">Play</button></form><button type="button" class="tb wide" id="hear" hidden>Let the picture hear the video</button><div class="chips" id="tlist2" hidden></div>
+    <h2>Other music</h2><div class="chips" id="src"></div>
+    <h2>Keep it</h2><div class="two"><button type="button" class="tb" id="shot">Save a picture</button><button type="button" class="tb" id="rec">Record 15 seconds</button></div><button type="button" class="tb wide" id="share">Copy a link to this look</button></div>
   <p class="fine" id="msg" role="status"></p>
-  <h2>Music</h2><div class="chips" id="src"></div>
-  <p class="keys"><kbd>←</kbd><kbd>→</kbd> scene <kbd>R</kbd> surprise me <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p>
+  <p class="keys"><kbd>←</kbd><kbd>→</kbd> scene <kbd>R</kbd> surprise me <kbd>T</kbd> tap the beat <kbd>W</kbd> words <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>N</kbd> finish <kbd>L</kbd> on top <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p>
 </aside>
 <div class="drop" id="drop" hidden><b>Drop your songs</b></div>
 </main>
-<script src="grumpy.js?v=22"></script>
-<script src="sound.js?v=22"></script>
-<script src="scenes.js?v=22"></script>
-<script src="loud.js?v=22"></script>
+<script src="../content.js?v=23"></script>
+<script src="grumpy.js?v=23"></script>
+<script src="sound.js?v=23"></script>
+<script src="scenes.js?v=23"></script>
+<script src="moods.js?v=23"></script>
+<script src="words.js?v=23"></script>
+<script src="youtube.js?v=23"></script>
+<script src="loud.js?v=23"></script>
 </body>
 </html>

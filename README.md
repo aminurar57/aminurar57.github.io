@@ -9,7 +9,7 @@ It's a personal project, made in my own time with public data. It shows what I c
 | | What it does | Try it |
 |---|---|---|
 | **Film and Series Explorer** | Search about 3,600 films and 1,000 series and see the closest matches as bubbles. Tested on 515 films the tuning never saw | [Open](https://aminurar57.github.io/explorer/) |
-| **Loud Colours** | A full-screen music visualizer. It hears the room, a browser tab or your own songs, finds the beat and draws 13 scenes around it | [Turn it up](https://aminurar57.github.io/loud/) |
+| **Loud Colours** | A full-screen music visualizer. It hears the room, YouTube, a browser tab or your own songs, finds the beat, matches the mood and draws 25 scenes around it | [Turn it up](https://aminurar57.github.io/loud/) |
 | **The camp** | A playable mountain scene with a hiker, a dog called Grumpy and a motorbike | [Play](https://aminurar57.github.io/#play) |
 | **One more turn** | An endless ride. The road writes itself and adjusts to how you ride | [Ride](https://aminurar57.github.io/#ride) |
 | **Cosy mode** | A quiet riverside evening with a clock, for a spare screen or for sleep | [Settle in](https://aminurar57.github.io/#cosy) |
@@ -36,6 +36,7 @@ I built this with Claude as my coding partner. I set the direction, chose the da
 - **Strict Content Security Policy:** only this site's own scripts, styles and fonts can load. No inline scripts, no outside requests.
 - **Everything from `content.js` is escaped** before it reaches the page, and links are restricted to `https:`, `mailto:`, `#` or relative paths.
 - **No forms, cookies, analytics, packages or servers,** so there's nothing to patch and nothing to leak.
+- **One exception, by choice:** Loud Colours can load YouTube's own player, only when a visitor asks for a song.
 - **Loud Colours asks before it listens.** The sound only draws the picture. It's never sent anywhere, and nothing is kept unless you press record.
 - External links open with `rel="noopener noreferrer"`.
 

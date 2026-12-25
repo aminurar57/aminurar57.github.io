@@ -20,6 +20,8 @@ Common edits:
 | Add a favourite film or series | add its title to `favourites` (the explorer updates at once) |
 | Change the 20 front-page bubbles | edit `bubbles`, then run `explorer/model/5_preview.py` |
 | Change the playlist on the radio | edit `recap` |
+| Offer a playlist in Loud Colours | add `{ name, url }` to `loudPlaylists` (public or unlisted) |
+| Change what a mood looks like | edit `loud/moods.js` |
 | Hide the bubble preview | delete the `mini: "bubbles"` line; `explorer/model/5_preview.py` picks the titles |
 | Move a skill on the route | change its month in `learning`; it sits under the `roadmap` stage that month falls in |
 | Add a new project | replace one of the `status: "soon"` placeholder blocks in `projects` |
@@ -55,7 +57,7 @@ assets/ride.js    the endless ride
 assets/party.js   the surprise after all 12 missions (preview it at /#bravo)
 assets/preview.js the bubble preview in the projects section
 explorer/         the film and series explorer: page, data and Python model
-loud/             the music visualizer: sound.js listens, scenes.js draws, loud.js runs the page, grumpy.js is the dog
+loud/             the music visualizer: sound.js listens, scenes.js draws, moods.js matches songs to looks, words.js does the lettering, youtube.js is the player, loud.js runs the page, grumpy.js is the dog
 assets/site.css   design
 assets/fonts/     Hanken Grotesk and DM Mono, self-hosted (SIL Open Font License, see OFL.txt)
 favicon.svg       tab icon
