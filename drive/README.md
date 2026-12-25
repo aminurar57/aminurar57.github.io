@@ -2,7 +2,7 @@
 
 An endless 3D drive that runs in the browser, with [Loud Colours](https://aminurar57.github.io/loud/) on the car's screen. **[Drive](https://aminurar57.github.io/drive/)**
 
-Drive it yourself with `W A S D`, or press `F` and let the car do it. `T` leans in to the car's screen, `V` changes the view, and Garage has everything else. Exit, at the top left, or `Esc` pauses the drive and offers the way out. A phone, a keyboard or a game controller all work.
+Drive it yourself with `W A S D`, or press `F` and let the car do it. `T` leans in to the car's screen, `V` changes the view, `Z` starts Sleep mode, and Garage has everything else. Exit, at the top left, or `Esc` pauses the drive and offers the way out. A phone, a keyboard or a game controller all work.
 
 ## How it works
 
@@ -15,6 +15,7 @@ Drive it yourself with `W A S D`, or press `F` and let the car do it. `T` leans 
 | `js/fx.js` | Smoke, dust, spray, tyre marks, birds, leaves and fireworks |
 | `js/loud-engine.js` | Runs Loud Colours in a small canvas, using the same files as the full page |
 | `js/screen.js` | The touchscreen and the instruments |
+| `js/score.js` | The music: seven pieces, and the instruments that play them, all made in code |
 | `js/noise.js` | Motor, wind, tyres and horn, made in code |
 | `js/main.js` | Puts it together: camera, controls and settings |
 
@@ -22,7 +23,11 @@ Drive it yourself with `W A S D`, or press `F` and let the car do it. `T` leans 
 
 **The autopilot** steers with pure pursuit, which means aiming at a point a little way along the path. It uses the same driver model for the pedal, and checks for a gap before it changes lane. The Pilot screen shows its reasons as it goes.
 
-**Tyres** can only push so hard, and that push is shared between turning, pulling and braking. Weight moves forward when you brake and back when you accelerate, so the grip moves too.
+**Tyres** can only push so hard, and that push is shared between turning, pulling and braking. Each of the four has its own load, because weight moves forward when you brake and outwards when you turn, and its own bit of ground, so two wheels on the grass means less grip on that side. Lifting off slows the car, the petrol motor changes gear, and guard rails, trees and houses are solid.
+
+**The music** has one piece for each place and a lullaby for the night. The instruments are formulas: a felt piano, an electric piano, nylon strings, a bamboo flute, bells, a pad and brushed drums. The chords, patterns and tunes are written down, and the band varies them as it plays. Rhythm joins in as you speed up, and the sound gets softer after dark. The lights know the exact beat.
+
+**Sleep mode** turns any place into a slow night ride. You choose the weather, the moon, the sound and when it fades out. When the time is up, the music and the picture stop, so the screen can go to sleep too.
 
 **The interface** is white on dark glass, with one accent colour taken from the horizon you are driving towards. It changes with the place and the hour.
 
@@ -38,7 +43,7 @@ Compared with the first version, a frame needs 55 to 65% fewer triangles and rou
 
 ## How it was tested
 
-The final autopilot check covered 48 simulated runs over six roads, two road types and three cars, with normal and busy traffic: 561 km with no collisions and no slides. An earlier version did spin once, braking hard in a bend, which is why the brakes now favour the wheels with the most weight on them.
+The final autopilot check covered 48 simulated runs over six roads, two road types and three cars, with normal and busy traffic: 561 km with no collisions and no slides, and it was run again after the tyre model changed. Sleep mode was run for 20 simulated minutes with no collisions and no growth in memory. An earlier version did spin once, braking hard in a bend, which is why the brakes now favour the wheels with the most weight on them.
 
 ## Limits
 
