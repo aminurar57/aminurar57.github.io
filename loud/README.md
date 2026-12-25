@@ -6,7 +6,7 @@ A full-screen music visualizer that runs in the browser. **[Turn it up](https://
 
 | Source | Works on |
 |---|---|
-| Five built-in tunes, written in code and played live | Everything recent |
+| Five built-in tunes and five nature sounds, made in code and played live | Everything recent |
 | YouTube and YouTube Music links, in YouTube's own player | Plays everywhere. The page can hear it in Chrome and Edge on a computer. Elsewhere, tap along or use the microphone |
 | Your own songs, with their name, cover and `.lrc` lyrics if they have them | Everything recent |
 | The microphone, for music in the room | Everything recent, after you allow it |
@@ -26,7 +26,7 @@ Written at 124, 100, 140, 72 and 104 beats a minute, the five tunes read 124.0, 
 
 ## What you can change
 
-25 scenes and one for your own picture, 14 colour sets plus your own, 13 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 6 fills and 9 movements.
+35 scenes (11 from nature) and one for your own picture, 20 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
 
 - `moods.js`: what each mood looks like
 - `scenes.js`: the scenes and colours

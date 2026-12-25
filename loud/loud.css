@@ -70,3 +70,7 @@ input[type=text],textarea{width:100%;min-height:46px;border:2px solid #7d6ba8;bo
 @media(max-height:480px){.tubing .sheet{left:auto}#tube{height:200px;width:300px;top:76px}}
 @media(max-height:820px) and (min-width:701px){h1{font-size:48px}.lead{margin-bottom:12px;font-size:17px}.card{padding-top:16px}.calmrow{margin-top:12px}}
 .open .hint,.open .tapbig{display:none}
+/* a quick way to send Grumpy off, or call him back */
+.gx{position:fixed;left:calc(max(10px,env(safe-area-inset-left)) + clamp(140px,22vmin,280px) - 14px);bottom:calc(clamp(140px,22vmin,280px)*.66);width:40px;height:40px;border:0;border-radius:50%;background:#0d081fd9;display:grid;place-items:center;padding:0}.gx:hover{background:#43307c}.gx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round}.gx .paw{display:none;fill:currentColor;stroke:none;width:24px;height:24px}
+.nodog .gx{left:max(18px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:46px;height:46px}.nodog .gx .gone{display:none}.nodog .gx .paw{display:block}
+@media(max-width:700px){.gx{left:112px;bottom:150px;width:44px;height:44px}.nodog .gx{left:14px;bottom:88px}.open .gx{display:none}}
