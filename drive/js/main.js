@@ -183,7 +183,7 @@ function frame(now) {
   const inside = O.view === 0 && going; L.warm(raw); if (SCO.left) SCO.bake(going ? 1 : 5); if (inside) { scrAcc += raw; const mir = fr % (O.mirror ? [3, 5, 8][lvl] * (coarse ? 2 : 1) : 120) === 0; if ((scrAcc > [1 / 34, 1 / 28, 1 / 22][lvl] || draws > 0) && !mir) { L.draw(); screens(scrAcc); scrAcc = 0; draws = Math.max(0, draws - 1); } if (mir) mirrors(); } rn.info.reset(); rn.render(scene, cam);
   if (going) hud(dt); tintUI(raw); const js = (performance.now() - t0) / 1000; govern(raw, js); gauge(raw, js);
 }
-function hud(dt) { hudNow -= dt; if (hudNow > 0) return; hudNow = .12; $('b-play').classList.toggle('playing', !!S.kind() && !S.isPaused()); const set = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; }; set('spd', String(SC.spd(Math.abs(me.v)))); $('apb').setAttribute('aria-pressed', ap.mode > 0); set('apb', ap.mode === 3 ? `Autopilot, ${SC.spd(ap.set)}` : ap.mode === 1 ? `Speed held, ${SC.spd(ap.set)}` : ap.mode === 2 ? 'Steering held' : 'Autopilot'); set('why', ap.mode ? ap.why : ''); }
+function hud(dt) { hudNow -= dt; if (hudNow > 0) return; hudNow = .12; if (!!document.fullscreenElement !== body.classList.contains('full')) fullUp(); $('b-play').classList.toggle('playing', !!S.kind() && !S.isPaused()); const set = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; }; set('spd', String(SC.spd(Math.abs(me.v)))); $('apb').setAttribute('aria-pressed', ap.mode > 0); set('apb', ap.mode === 3 ? `Autopilot, ${SC.spd(ap.set)}` : ap.mode === 1 ? `Speed held, ${SC.spd(ap.set)}` : ap.mode === 2 ? 'Steering held' : 'Autopilot'); set('why', ap.mode ? ap.why : ''); }
 let hold = false;
 
 /* ---------- stopping, and the way out ---------- */
