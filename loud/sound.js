@@ -7,10 +7,10 @@ window.SOUND = (() => {
 'use strict';
 const BINS = 256, WAVE = 512, F0 = 32, F1 = 14000;
 let ac = null, an = null, out = null, src = null, stream = null, kind = '', el = null, list = [], li = 0, tune = null, onend = () => {}, onsong = () => {};
-let fd, td, map = [], raw = new Float32Array(BINS), prevRaw = new Float32Array(BINS);
+let level = .85, fd, td, map = [], raw = new Float32Array(BINS), prevRaw = new Float32Array(BINS);
 const S = {spec: new Float32Array(BINS), wave: new Float32Array(WAVE), bass: 0, mid: 0, high: 0, vol: 0, kick: 0, beats: 0, bpm: 0, conf: 0, quiet: true, gain: 1, since: 9, kind: () => kind, name: '', artist: '', snare: 0, hat: 0, drop: 0, drops: 0, tense: 0, phase: 0, bar: 0, down: false, locked: false, manual: 0, mult: 1, nudge: 0, feel: {bpm: 0, perc: 0, bright: .4, dens: 0, age: 0}, lyrics: null, cover: null};
 function init() {
-  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0; an.minDecibels = -95; an.maxDecibels = -12; out = ac.createGain(); out.gain.value = .85; out.connect(ac.destination); fd = new Uint8Array(an.frequencyBinCount); td = new Float32Array(an.fftSize);
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0; an.minDecibels = -95; an.maxDecibels = -12; out = ac.createGain(); out.gain.value = level; out.connect(ac.destination); fd = new Uint8Array(an.frequencyBinCount); td = new Float32Array(an.fftSize);
     const hz = ac.sampleRate / an.fftSize; map = Array.from({length: BINS}, (_, i) => { const a = F0 * (F1 / F0) ** (i / BINS), b = F0 * (F1 / F0) ** ((i + 1) / BINS); return [a / hz, Math.max(b / hz, a / hz + 1)]; }); }
   return ac.resume();
 }
@@ -32,6 +32,7 @@ async function tags(f, me) { try { const h = new DataView(await f.slice(0, 10).a
 async function skip(d) { if (kind === 'file') { li = (li + d + list.length) % list.length; await song(); } else if (kind === 'tune') { const a = tune.nat ? 5 : 0; await play(a + (tune.i - a + d + 5) % 5); } }
 async function play(i) { await init(); stop(); an.connect(out); kind = 'tune'; tune = makeTune(i); S.name = TUNES[i].name; }
 const paused = () => kind === 'file' ? el.paused : kind === 'tune' ? tune.held : false;
+function volume(v) { level = Math.max(0, Math.min(1, v)); if (out) out.gain.setTargetAtTime(level, ac.currentTime, .06); }   // what you hear, not what the picture sees
 function toggle() { if (kind === 'file') el.paused ? el.play() : el.pause(); else if (kind === 'tune') tune.hold(!tune.held); return paused(); }
 
 /* ---------- five tunes, written for this page and played live ---------- */
@@ -125,5 +126,5 @@ function listen(dt, sense) {
 /* tap along and the clock follows your finger until you hand it back */
 function tap() { const t = performance.now() / 1000; if (taps.length && t - taps[taps.length - 1] > 2.2) taps = []; taps.push(t); if (taps.length > 9) taps.shift(); if (taps.length < 3) return taps.length; const n = taps.length - 1; S.manual = Math.max(40, Math.min(220, 60 * n / (taps[n] - taps[0]))) / S.mult; ph = Math.round(ph); tick = ph - 1; return taps.length; }
 async function silent(name) { await init(); stop(); kind = 'tap'; S.name = name || 'Tapping along'; }
-return Object.defineProperties(S, Object.getOwnPropertyDescriptors({BINS, WAVE, TUNES, init, mic, tab, files, play, skip, tap, silent, parseLrc: lrc, follow() { S.manual = 0; taps = []; }, time: () => el ? el.currentTime : null, stop, toggle, listen, isPaused: paused, can: {mic: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), tab: !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && !matchMedia('(pointer: coarse)').matches}, set onend(f) { onend = f; }, set onsong(f) { onsong = f; }, get stream() { return out; }, get ctx() { return ac; }, tapInto(node) { an.connect(node); }, untap(node) { try { an.disconnect(node); } catch (e) {} }, get tune() { return tune ? tune.i : -1; }, get nature() { return tune && tune.nat || ''; }}));
+return Object.defineProperties(S, Object.getOwnPropertyDescriptors({BINS, WAVE, TUNES, init, mic, tab, files, play, skip, volume, tap, silent, parseLrc: lrc, follow() { S.manual = 0; taps = []; }, time: () => el ? el.currentTime : null, stop, toggle, listen, isPaused: paused, can: {mic: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), tab: !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && !matchMedia('(pointer: coarse)').matches}, set onend(f) { onend = f; }, set onsong(f) { onsong = f; }, get stream() { return out; }, get ctx() { return ac; }, tapInto(node) { an.connect(node); }, untap(node) { try { an.disconnect(node); } catch (e) {} }, get tune() { return tune ? tune.i : -1; }, get nature() { return tune && tune.nat || ''; }}));
 })();

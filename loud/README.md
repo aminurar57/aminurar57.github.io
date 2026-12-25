@@ -28,8 +28,26 @@ Written at 124, 100, 140, 72 and 104 beats a minute, the five tunes read 124.0, 
 
 35 scenes (11 from nature) and one for your own picture, 20 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
 
+- **Heart** a scene to keep it. "My favourites" plays only those.
+- **Pin** a scene and it stays. Picking one from the gallery pins it for you.
+- **Tap the picture** in Fireworks, Fireflies or Laser show, and it answers.
+- **Sleep timer** fades the sound and the picture away after 15, 30 or 60 minutes.
+
+## The design
+
+The page is black and white. The only colour is four bars that take the four colours of the picture. They're dots when it's quiet and bars when it's loud. They are the logo, the start buttons, the menu and the colour swatches.
+
+## How a few scenes work
+
+- **Fireworks:** real shell types (peony, chrysanthemum, willow, ring, palm, strobe). Each star slows down in the air and falls, worked out exactly for every pixel. A rocket is planned one beat ahead, so it bursts on the beat.
+- **Laser show:** the looks a real show uses, changing every eight beats: fans, a tunnel, liquid sky and crossfire. The beams light up drifting haze.
+- **Aurora lake:** curtains built layer by layer, with a sharp pink lower edge, green above it and violet at the top, as in the real sky.
+- **Fireflies:** a flash starts somewhere on the beat and runs through the meadow, the way synchronous fireflies do it.
+- **Water:** lakes and rivers look at the last picture upside down, so they reflect everything for almost nothing.
+
 - `moods.js`: what each mood looks like
 - `scenes.js`: the scenes and colours
+- `thumbs.jpg`: the gallery pictures, six across, in the same order as `scenes.js`
 - `words.js`: the lettering
 - `youtube.js`: the player
 

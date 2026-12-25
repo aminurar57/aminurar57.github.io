@@ -22,5 +22,5 @@ addEventListener('message', e => {
   if (m.event === 'onError') onerror(+m.info); const i = m.info; if (!i || typeof i !== 'object') return;
   if (typeof i.currentTime === 'number') { t = i.currentTime; last = performance.now(); } if (typeof i.playerState === 'number') playing = i.playerState === 1; const d = i.videoData; if (d && d.title && d.video_id !== id) { id = d.video_id; onchange(String(d.title).slice(0, 120), String(d.author || '').replace(/ - Topic$/, '').slice(0, 80)); }
 });
-return {parse, open, close, get on() { return !!f; }, get playing() { return playing; }, time: () => t == null ? null : t + (playing ? (performance.now() - last) / 1000 : 0), hold(v) { say(v ? 'pauseVideo' : 'playVideo'); }, next() { say('nextVideo'); }, set onchange(v) { onchange = v; }, set onerror(v) { onerror = v; }};
+return {parse, open, close, get on() { return !!f; }, get playing() { return playing; }, time: () => t == null ? null : t + (playing ? (performance.now() - last) / 1000 : 0), hold(v) { say(v ? 'pauseVideo' : 'playVideo'); }, next() { say('nextVideo'); }, volume(v) { say('setVolume', [Math.round(v * 100)]); }, set onchange(v) { onchange = v; }, set onerror(v) { onerror = v; }};
 })();
