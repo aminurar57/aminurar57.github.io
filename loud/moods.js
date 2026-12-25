@@ -18,7 +18,7 @@ const list = [
   {name: 'Sufi night', scenes: ['Rangoli', 'Sky lanterns', 'Stained glass', 'Ribbons', 'Aurora lake'], colours: ['Marigold', 'Rose', 'Aurora', 'Camp'], speed: 65, punch: 70, glow: 125, trail: 35, split: 20, every: 64, fin: 1, layer: 0, mirror: .2},
   {name: 'Retro games', scenes: ['Arcade', 'Night drive', 'Hyperspace', 'Speaker', 'Scope'], colours: ['Neon', 'Camp', 'Jungle', 'Rave'], speed: 100, punch: 110, glow: 90, trail: 0, split: 90, every: 32, fin: 0, layer: 0, mirror: .1},
   {name: 'Nature walk', scenes: ['Mountains', 'Forest', 'River', 'Birdsong', 'Waterfall', 'Beach', 'Sand dunes'], colours: ['Dawn', 'Pine', 'Lagoon'], speed: 60, punch: 40, glow: 60, trail: 0, split: 10, every: 64, fin: 0, layer: 0, mirror: 0},
-  {name: 'Peaceful', scenes: ['Open sea', 'Snowfall', 'Fireflies', 'Aurora lake', 'Beach', 'River', 'Sky lanterns'], colours: ['Dusk', 'Winter', 'Lagoon'], speed: 45, punch: 25, glow: 70, trail: 0, split: 0, every: 64, fin: 0, layer: 0, mirror: 0},
+  {name: 'Peaceful', scenes: ['Open sea', 'Bougainvillea', 'Snowfall', 'Fireflies', 'Aurora lake', 'Beach', 'River', 'Sky lanterns'], colours: ['Dusk', 'Winter', 'Lagoon'], speed: 45, punch: 25, glow: 70, trail: 0, split: 0, every: 64, fin: 0, layer: 0, mirror: 0},
   {name: 'Focus', scenes: ['Ribbons', 'Ink', 'Aurora lake', 'Vinyl', 'Forest', 'Open sea'], colours: ['Moonlight', 'Deep sea', 'Coffee', 'Aurora'], speed: 35, punch: 20, glow: 80, trail: 30, split: 0, every: 64, fin: 0, layer: 0, mirror: 0}];
 /* a rough guess from tempo, how drummy it is, and how bright it is. It's a guess: it can't hear words or feelings. */
 function guess(f) {

@@ -26,7 +26,7 @@ Written at 124, 100, 140, 72 and 104 beats a minute, the five tunes read 124.0, 
 
 ## What you can change
 
-35 scenes (11 from nature) and one for your own picture, 20 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
+36 scenes (12 from nature) and one for your own picture, 21 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
 
 - **Heart** a scene to keep it. "My favourites" plays only those.
 - **Pin** a scene and it stays. Picking one from the gallery pins it for you.
@@ -47,9 +47,18 @@ The page is black and white. The only colour is four bars that take the four col
 
 - `moods.js`: what each mood looks like
 - `scenes.js`: the scenes and colours
+- `garden.js`: the Bougainvillea scene
 - `thumbs.jpg`: the gallery pictures, six across, in the same order as `scenes.js`
 - `words.js`: the lettering
 - `youtube.js`: the player
+
+## Bougainvillea
+
+One branch, one sun, still water. Pick sunset, sunrise, day or moonlight, or let a slow day pass. The weather can be clear, cloudy, misty, rainy, snowy or breezy. A link like `/loud/#scene=bougainvillea&time=sunrise&weather=mist` opens it ready.
+
+The music touches it lightly: the glow round the sun breathes with the bass, the water glints with the high notes, light passes along the petals, the branch nods with the beat, and now and then one petal lets go on the first beat of a bar.
+
+The branch was modelled and rendered in Blender by a script (`tools/bougainvillea.py`), once in the light of the sky and once with a low sun behind it. `garden.js` mixes the two in the colours of the hour.
 
 ## Limits
 
