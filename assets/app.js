@@ -35,7 +35,7 @@ set('proj', (main ? `<article class="feat${hasMini ? '' : ' solo'}"><div class="
       <p class="how"><span><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><path class="st" d="M0-7.500 2.200-2.600 7.500-2.100 3.500 1.400 4.700 6.600 0 3.800-4.700 6.600-3.500 1.400-7.500-2.100-2.200-2.600z"/></svg>My favourites</span> <span><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle class="ring" r="6"/></svg>What the explorer and I would try next</span></p></div>` : ''}</article>` : '') +
   `<div class="more">${PR.filter(p => p !== main).map(p => p.status === 'soon'
     ? `<article class="pcard soon"><div class="stage">${esc(p.stage)}</div><h3>${esc(p.name)}</h3><p>${esc(p.what)}</p></article>`
-    : `<article class="pcard">${stage(p)}<h3>${esc(p.name)}</h3><p>${esc(p.what)}</p>${tags(p)}${links(p)}</article>`).join('')}</div>`);
+    : `<article class="pcard">${p.img ? `<a class="pimg" href="${url(p.demo)}" tabindex="-1" aria-hidden="true"><img src="${url(p.img)}" alt="" loading="lazy" width="1000" height="460"></a>` : ''}${stage(p)}<h3>${esc(p.name)}</h3><p>${esc(p.what)}</p>${tags(p)}${links(p)}</article>`).join('')}</div>`);
 set('aboutp', (S.about || []).map(p => `<p>${esc(p)}</p>`).join(''));
 // results such as 20%, 200+ and 150,000+ are emphasised automatically
 const nums = s => esc(s).replace(/\d[\d,]*(?:%|\+)/g, '<b>$&</b>');

@@ -52,6 +52,7 @@ assets/ride.js    the endless ride
 assets/party.js   the surprise after all 12 missions (preview it at /#bravo)
 assets/preview.js the bubble preview in the projects section
 explorer/         the film and series explorer: page, data and Python model
+loud/             the music visualizer: sound.js listens, scenes.js draws, loud.js runs the page, grumpy.js is the dog
 assets/site.css   design
 assets/fonts/     Hanken Grotesk and DM Mono, self-hosted (SIL Open Font License, see OFL.txt)
 favicon.svg       tab icon

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Loud Colours by Aminur</title>
+<meta name="description" content="A full-screen music visualizer. Play something nearby, share a tab, or open a song, and watch it.">
+<meta property="og:title" content="Loud Colours">
+<meta property="og:description" content="A full-screen music visualizer that hears the beat.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aminurar57.github.io/loud/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0618">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="loud.css?v=21">
+</head>
+<body>
+<canvas id="cv" aria-label="Moving colours that follow the music" role="img"></canvas>
+<div id="dog" aria-hidden="true"></div>
+
+<main class="start" id="start">
+  <div class="card">
+    <a class="back" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
+    <h1>Loud Colours</h1>
+    <p class="lead">Remember media players that danced to your songs? This is mine. Pick where the music comes from.</p>
+    <div class="ways">
+      <button type="button" class="way main" id="wtune"><b>Play a built-in tune</b><span>The quickest way to see it. Three to choose from.</span></button>
+      <button type="button" class="way" id="wfile"><b>Open a song</b><span>From this device.<i class="mouse"> You can drop files here too.</i></span></button>
+      <button type="button" class="way" id="wmic"><b>Use the microphone</b><span>For music playing in the room, from any speaker.</span></button>
+      <button type="button" class="way" id="wtab"><b>Listen to a browser tab</b><span>For YouTube and so on. Turn on "Also share tab audio".</span></button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <label class="calmrow"><input type="checkbox" id="calm0"><span><b>Calm mode.</b> This has fast motion and pulsing light. If that can affect you, turn this on, or give it a miss.</span></label>
+    <p class="fine">The sound is only used to draw the picture. It stays in your browser and is never sent anywhere.</p>
+  </div>
+</main>
+<input type="file" id="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.flac,.ogg,.wav" multiple hidden>
+
+<div class="top ui" id="top" hidden>
+  <button type="button" class="ib" id="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8.500 6v12M15.500 6v12"/><path class="pl" d="M8 5.500v13l11-6.500z"/></svg></button>
+  <button type="button" class="ib" id="skip" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl2" d="M5 6v12l9-6z"/><path d="M18 6v12"/></svg></button>
+  <div class="now"><b id="name"></b><span id="bpm"></span></div>
+</div>
+<div class="dock ui" id="dock" role="toolbar" aria-label="Visualizer" hidden>
+  <button type="button" class="ib" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <b id="scene" aria-live="polite"></b>
+  <button type="button" class="ib" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="tb" id="mix">Surprise me</button>
+  <button type="button" class="tb" id="opt" aria-expanded="false" aria-controls="sheet">Options</button>
+  <button type="button" class="ib" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button type="button" class="ib" id="quit" aria-label="Stop and go back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<aside class="sheet" id="sheet" aria-label="Options" hidden>
+  <button type="button" class="ib x" id="shut" aria-label="Close options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2>Scene</h2><div class="chips" id="scenes"></div>
+  <h2>Colours</h2><div class="pals" id="pals"></div>
+  <h2>Mirrors</h2><div class="chips" id="mirrors"></div>
+  <h2>Change by itself</h2><div class="chips" id="autos"></div>
+  <h2>Tune it</h2>
+  <label class="sl">Sensitivity<input type="range" id="s-sense" min="40" max="220"></label>
+  <label class="sl">Speed<input type="range" id="s-speed" min="20" max="250"></label>
+  <label class="sl">Glow<input type="range" id="s-glow" min="0" max="200"></label>
+  <label class="sl">Trails<input type="range" id="s-trail" min="0" max="96"></label>
+  <label class="sl">Colour split<input type="range" id="s-split" min="0" max="200"></label>
+  <h2>Your words</h2>
+  <input type="text" id="words" maxlength="28" placeholder="Happy birthday, Riya" aria-label="Words to show on screen" autocomplete="off" spellcheck="false">
+  <h2>Extras</h2>
+  <label class="ck"><input type="checkbox" id="c-dog"><span>Grumpy listens too</span></label>
+  <label class="ck"><input type="checkbox" id="c-calm"><span>Calm mode</span></label>
+  <div class="two"><button type="button" class="tb" id="shot">Save a picture</button><button type="button" class="tb" id="rec">Record 15 seconds</button></div>
+  <p class="fine" id="msg" role="status"></p>
+  <h2>Music</h2><div class="chips" id="src"></div>
+  <p class="keys"><kbd>←</kbd><kbd>→</kbd> scene <kbd>R</kbd> surprise me <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p>
+</aside>
+<div class="drop" id="drop" hidden><b>Drop your songs</b></div>
+<script src="grumpy.js?v=21"></script>
+<script src="sound.js?v=21"></script>
+<script src="scenes.js?v=21"></script>
+<script src="loud.js?v=21"></script>
+</body>
+</html>
