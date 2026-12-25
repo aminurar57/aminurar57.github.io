@@ -6,7 +6,7 @@ window.MOODS = (() => {
 'use strict';
 const list = [
   {name: 'Slow and dreamy', scenes: ['Aurora lake', 'Jellyfish', 'Ribbons', 'Ink', 'Lava lamp', 'Sky lanterns', 'Open sea', 'Fireflies'], colours: ['Aurora', 'Deep sea', 'Moonlight', 'Rose'], speed: 55, punch: 45, glow: 120, trail: 30, split: 30, every: 64, fin: 1, layer: 0, mirror: 0},
-  {name: 'Love song', scenes: ['Sky lanterns', 'Ribbons', 'Lava lamp', 'Ink', 'Aurora lake'], colours: ['Rose', 'Camp', 'Sweet shop'], speed: 60, punch: 60, glow: 125, trail: 20, split: 30, every: 64, fin: 1, layer: 4, mirror: 0},
+  {name: 'Love song', scenes: ['Sky lanterns', 'Heart of flowers', 'Ribbons', 'Lava lamp', 'Flower walk', 'Ink', 'Aurora lake'], colours: ['Rose', 'Camp', 'Sweet shop'], speed: 60, punch: 60, glow: 125, trail: 20, split: 30, every: 64, fin: 1, layer: 4, mirror: 0},
   {name: 'Heartbreak', scenes: ['Rain on glass', 'Ink', 'Jellyfish', 'Aurora lake', 'Snowfall'], colours: ['Wet street', 'Moonlight', 'Deep sea'], speed: 50, punch: 40, glow: 95, trail: 20, split: 20, every: 64, fin: 0, layer: 0, mirror: 0},
   {name: 'Lo-fi', scenes: ['Vinyl', 'Rain on glass', 'Lava lamp', 'Skyline', 'Night drive'], colours: ['Coffee', 'Wet street', 'Camp'], speed: 60, punch: 60, glow: 85, trail: 10, split: 60, every: 64, fin: 2, layer: 0, mirror: 0},
   {name: 'Road trip', scenes: ['Night drive', 'Hyperspace', 'Skyline', 'Wormhole', 'Mountains', 'Sand dunes'], colours: ['Camp', 'Neon', 'Deep sea', 'Embers'], speed: 110, punch: 90, glow: 100, trail: 0, split: 80, every: 32, fin: 0, layer: 0, mirror: .1},
@@ -19,7 +19,8 @@ const list = [
   {name: 'Retro games', scenes: ['Arcade', 'Night drive', 'Hyperspace', 'Speaker', 'Scope'], colours: ['Neon', 'Camp', 'Jungle', 'Rave'], speed: 100, punch: 110, glow: 90, trail: 0, split: 90, every: 32, fin: 0, layer: 0, mirror: .1},
   {name: 'Nature walk', scenes: ['Mountains', 'Forest', 'River', 'Birdsong', 'Waterfall', 'Beach', 'Sand dunes'], colours: ['Dawn', 'Pine', 'Lagoon'], speed: 60, punch: 40, glow: 60, trail: 0, split: 10, every: 64, fin: 0, layer: 0, mirror: 0},
   {name: 'Peaceful', scenes: ['Open sea', 'Snowfall', 'Fireflies', 'Aurora lake', 'Beach', 'River', 'Sky lanterns'], colours: ['Dusk', 'Winter', 'Lagoon'], speed: 45, punch: 25, glow: 70, trail: 0, split: 0, every: 64, fin: 0, layer: 0, mirror: 0},
-  {name: 'Focus', scenes: ['Ribbons', 'Ink', 'Aurora lake', 'Vinyl', 'Forest', 'Open sea'], colours: ['Moonlight', 'Deep sea', 'Coffee', 'Aurora'], speed: 35, punch: 20, glow: 80, trail: 30, split: 0, every: 64, fin: 0, layer: 0, mirror: 0}];
+  {name: 'Focus', scenes: ['Ribbons', 'Ink', 'Aurora lake', 'Vinyl', 'Forest', 'Open sea'], colours: ['Moonlight', 'Deep sea', 'Coffee', 'Aurora'], speed: 35, punch: 20, glow: 80, trail: 30, split: 0, every: 64, fin: 0, layer: 0, mirror: 0},
+  {name: 'Bougainvillea', scenes: ['Swing by the lake', 'Heart of flowers', 'Flower walk'], colours: ['Bougainvillea'], speed: 70, punch: 80, glow: 100, trail: 0, split: 20, every: 64, fin: 0, layer: 0, mirror: 0}];
 /* a rough guess from tempo, how drummy it is, and how bright it is. It's a guess: it can't hear words or feelings. */
 function guess(f) {
   if (f.age < 7) return null; const b = f.bpm, d = f.perc;

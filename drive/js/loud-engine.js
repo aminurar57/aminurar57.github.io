@@ -3,10 +3,11 @@
    and draws into its own little canvas, which the dashboard then shows. */
 window.LOUDCAR = (() => {
 'use strict';
-const S = window.SOUND, SC = window.SCENES, MD = window.MOODS, W4 = window.WORDS, TAU = Math.PI * 2, W = 768, H = 432, GW = W >> 2, GH = H >> 2, PIC = SC.list.length - 1, ALL = SC.PALETTES.length;
+const S = window.SOUND, SC = window.SCENES, MD = window.MOODS, W4 = window.WORDS, GD = window.GARDEN, TAU = Math.PI * 2, W = 768, H = 432, GW = W >> 2, GH = H >> 2, PIC = SC.list.length - 1, ALL = SC.PALETTES.length;
 const MIRRORS = ['Off', 'Left and right', 'Four ways', '6 slices', '8 slices', '12 slices'], FINS = ['Clean', 'Dreamy', 'Old tape', 'Pixels', 'Comic', 'Neon lines', 'Old film'], LAYERS = ['None', 'Beat rings', 'Confetti', 'Snow', 'Hearts', 'Sound frame'], SHOWS = ['Nothing', 'Song name', 'Your words', 'Lyrics', 'Speed'];
 /* mood: -3 follows the drive, -2 leaves everything to you, -1 follows the song, 0 and up is one from moods.js */
-const O = {scene: 1, pal: 0, mirror: 0, auto: 32, fin: 0, layer: 0, mood: -3, speed: 100, punch: 100, glow: 100, trail: 0, split: 100, show: 0, words: '', font: 0, fill: 1, move: 1, calm: false};
+const O = {scene: 1, pal: 0, mirror: 0, auto: 32, fin: 0, layer: 0, mood: -3, speed: 100, punch: 100, glow: 100, trail: 0, split: 100, show: 0, time: 0, weather: 0, words: '', font: 0, fill: 1, move: 1, calm: false};
+const inGarden = () => GD.has(SC.list[O.scene].name);   // the Bougainvillea theme has its own sky and weather
 const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
 let gl, progs = [], post, down, blur, tex = [], fbo = [], gt = [], gf = [], cur = 0, aud, his, wtx, ltx, itx, img = null, imgA = 1, half = true, ok = false;
 const adata = new Float32Array(1024), hrow = new Float32Array(64), col = new Float32Array(12), rip = new Float32Array([0, 0, 9, 0, 0, 9, 0, 0, 9, 0, 0, 9]);
@@ -16,12 +17,12 @@ function program(fs) { const p = gl.createProgram(); for (const [t, s] of [[gl.V
 function use(o) { if (!o.u) { if (!gl.getProgramParameter(o.p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error('shader ' + gl.getShaderInfoLog(o.p.sh)); o.u = {}; const n = gl.getProgramParameter(o.p, gl.ACTIVE_UNIFORMS) || 0; for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(o.p, i); o.u[a.name.replace('[0]', '')] = gl.getUniformLocation(o.p, a.name); } } gl.useProgram(o.p); return o.u; }
 /* a new scene is built in the background and only shown once it is ready, so changing scenes never stops the car */
 let par = null, liveS = -1, warmT = 0; const queue = []; function ask(i) { if (!progs[i]) progs[i] = program(SC.list[i].src); const o = progs[i]; if (o.u || !par) return true; return o.done || (o.done = gl.getProgramParameter(o.p, par.COMPLETION_STATUS_KHR)); }
-function warm(dt) { if (!gl) start(); if (!ok || gl.isContextLost()) return; warmT -= dt; if (warmT > 0) return; warmT = par ? .7 : 6; if (progs.some(o => o && !o.u && !ask(progs.indexOf(o)))) return; const m = worn(), first = m ? m.scenes.map(n => SC.list.findIndex(s => s.name === n)) : [], i = [...first, ...SC.list.keys()].find(j => j >= 0 && !progs[j]); if (i !== undefined) ask(i); }
+function warm(dt) { if (!gl) start(); if (!ok || gl.isContextLost()) return; warmT -= dt; if (warmT > 0) return; warmT = par ? .7 : 6; if (progs.some(o => o && !o.u && !ask(progs.indexOf(o)))) return; const m = worn(), first = m ? m.scenes.map(n => SC.list.findIndex(s => s.name === n)) : [], i = [...first, ...SC.list.keys()].find(j => j >= 0 && !progs[j]); if (i !== undefined) ask(i); else GD.ready(); }
 function mkTex(w, h, inf, fmt, ty, wrap) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, inf, w, h, 0, fmt, ty, null); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, wrap || gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, wrap || gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; }
 function mkFbo(t) { const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); return f; }
 const pic = (w, h) => half ? mkTex(w, h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT) : mkTex(w, h, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE);
 function start() {
-  gl = cv.getContext('webgl2', {alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true}); if (!gl) return;
+  gl = cv.getContext('webgl2', {alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true}); if (!gl) return; GD.forget(gl);
   par = gl.getExtension('KHR_parallel_shader_compile'); half = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   progs = []; post = program(SC.POST); down = program(SC.DOWN); blur = program(SC.BLUR); aud = mkTex(512, 2, gl.R16F, gl.RED, gl.FLOAT); his = mkTex(64, 64, gl.R16F, gl.RED, gl.FLOAT, gl.REPEAT); wtx = mkTex(1, 1, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE); itx = mkTex(1, 1, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE); ltx = mkTex(512, 2, gl.RG16F, gl.RG, gl.FLOAT); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
@@ -55,7 +56,7 @@ function mood(i) { O.mood = i; felt = -1; feltT = 9; cand = -1; if (i >= 0) wear
 /* called every frame, even when the screen is out of sight, because the road and the lights listen too */
 function step(dt) {
   const on = !!S.kind() && !S.isPaused(); if (on) S.listen(dt, 1); else pretend(dt);
-  time += dt; flow += dt * O.speed / 100 * (O.calm ? .45 : 1) * (.55 + S.vol * 1.1 + S.kick * (O.calm ? 0 : .7 * O.punch / 100)) * (1 - S.tense * .35); fade = Math.min(1, fade + dt * 1.1); colours(dt); for (let i = 2; i < 12; i += 3) rip[i] += dt;
+  time += dt; flow += dt * O.speed / 100 * (O.calm ? .45 : 1) * (.55 + S.vol * 1.1 + S.kick * (O.calm ? 0 : .7 * O.punch / 100)) * (1 - S.tense * .35); fade = Math.min(1, fade + dt * 1.1); colours(dt); if (inGarden()) GD.step(dt, S, O); for (let i = 2; i < 12; i += 3) rip[i] += dt;
   if (on && S.drops !== seen) { seen = S.drops; dropAt = time; if (!O.calm && O.auto && swapT > 4) shuffle(false); }
   if (on && O.auto && !S.quiet) { swapT += dt; const n = S.beats - lastSwap; if (S.hit && (S.locked ? n >= O.auto - 2 && S.down : n >= O.auto) || swapT > O.auto * 1.5) shuffle(false); }
   if (O.mood === -3 || O.mood === -1 && on && !S.nature) feel(dt); wordStep(dt); SC.tick(dt, S, O.calm);
@@ -68,7 +69,7 @@ function draw() {
   const t = Math.floor(flow * 4.4); if (t - tick > 64) tick = t - 64; for (; tick < t; tick++) { row = (row + 1) % 64; for (let i = 0; i < 64; i++) hrow[i] = Math.max(S.spec[i * 4], S.spec[i * 4 + 2]); bind(2, his); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, row, 64, 1, gl.RED, gl.FLOAT, hrow); }
   if (ask(O.scene) || liveS < 0) liveS = O.scene; const k = Math.min(1.35, S.kick * O.punch / 100) * (calm ? .22 : 1), u = use(progs[liveS]), nx = 1 - cur;
   bind(0, tex[cur]); bind(1, aud); bind(2, his); bind(3, itx); gl.uniform1i(u.P, 0); gl.uniform1i(u.U, 1); gl.uniform1i(u.Y, 2); if (u.Im) gl.uniform1i(u.Im, 3); gl.uniform2f(u.R, W, H); gl.uniform3fv(u.C, col); const s1 = (n, v) => { if (u[n]) gl.uniform1f(u[n], v); };
-  s1('T', time); s1('S', flow); s1('B', S.bass); s1('M', S.mid); s1('H', S.high); s1('V', S.vol); s1('K', k); s1('J', S.snare * (calm ? .25 : 1)); s1('Z', S.hat * (calm ? .4 : 1)); s1('E', S.drop * (calm ? .2 : 1)); s1('Ia', imgA); s1('N', S.beats % 4096); s1('A', fade >= 1 ? 1 : .04 + .3 * fade * fade); s1('D', O.trail / 100); s1('Yo', (row - tick % 2 + .5) / 64); SC.send(gl, u); tri(fbo[nx], W, H); cur = nx;
+  s1('T', time); s1('S', flow); s1('B', S.bass); s1('M', S.mid); s1('H', S.high); s1('V', S.vol); s1('K', k); s1('J', S.snare * (calm ? .25 : 1)); s1('Z', S.hat * (calm ? .4 : 1)); s1('E', S.drop * (calm ? .2 : 1)); s1('Ia', imgA); s1('N', S.beats % 4096); s1('A', fade >= 1 ? 1 : .04 + .3 * fade * fade); s1('D', O.trail / 100); s1('Yo', (row - tick % 2 + .5) / 64); SC.send(gl, u); GD.dress(gl, u); tri(fbo[nx], W, H); cur = nx;
   let v = use(down); bind(0, tex[cur]); gl.uniform1i(v.P, 0); gl.uniform2f(v.R, GW, GH); tri(gf[0], GW, GH); v = use(blur); gl.uniform1i(v.P, 0); gl.uniform2f(v.R, GW, GH);
   for (let i = 0; i < 4; i++) { bind(0, gt[i % 2]); const d = 1 + (i >> 1) * 1.8; gl.uniform2f(v.Di, i % 2 ? 0 : d, i % 2 ? d : 0); tri(gf[1 - i % 2], GW, GH); }
   v = use(post); wordUniforms(v, k); bind(0, tex[cur]); bind(3, gt[0]); gl.uniform1i(v.P, 0); gl.uniform1i(v.G, 3); gl.uniform2f(v.R, W, H); if (v.C) gl.uniform3fv(v.C, col); if (v.Rp) gl.uniform3fv(v.Rp, rip); const p1 = (n, x) => { if (v[n]) gl.uniform1f(v[n], x); };

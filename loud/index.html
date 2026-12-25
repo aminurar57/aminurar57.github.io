@@ -18,7 +18,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="loud.css?v=33">
+<link rel="stylesheet" href="loud.css?v=34">
 </head>
 <body>
 <main>
@@ -39,7 +39,7 @@
     <button type="button" id="wfile"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><b>Your song</b></button>
     <button type="button" id="wmic"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/></svg><b>Mic</b></button>
   </div>
-  <div class="foot"><button type="button" class="lk" id="wnat">Nature sounds</button><button type="button" class="lk" id="wtab">Another tab</button>
+  <div class="foot"><button type="button" class="lk" id="wnat">Nature sounds</button><button type="button" class="lk" id="wtab">Another tab</button><button type="button" class="lk" id="wgarden" aria-pressed="false">Bougainvillea theme</button>
     <label class="calmrow"><input type="checkbox" role="switch" id="calm0"><span>Calm mode</span></label>
     <p class="fine">Fast motion and pulsing light. If that can affect you, turn on Calm mode or skip this one. Your sound never leaves the browser.</p></div>
 </div>
@@ -53,7 +53,7 @@
 <div class="dock ui" id="dock" role="toolbar" aria-label="Visualizer" hidden>
   <div class="song"><button type="button" class="ib" id="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8.500 6v12M15.500 6v12"/><path class="pl f" d="M8 5.500v13l11-6.500z"/></svg></button>
   <button type="button" class="ib" id="skip" aria-label="Next song" title="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5 6.500v11l8.500-5.500z"/><path d="M18 6.500v11"/></svg></button>
-  <div class="now"><b id="name"></b><span id="bpm"></span></div></div>
+  <div class="now"><b id="name"></b><span id="bpm"></span></div><button type="button" class="ib" id="skyb" aria-label="Time of day and weather" title="Time of day and weather" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8.500" r="3.200"/><path d="M8.500 1.800v1M1.800 8.500h1M3.800 3.800l.7.700M13.200 3.800l-.7.700M3.800 13.200l.7-.7"/><path d="M9.500 20h8a3.700 3.700 0 0 0 .5-7.350 5 5 0 0 0-9.300 1.250A3.100 3.100 0 0 0 9.500 20z"/></svg></button></div>
   <div class="pick"><button type="button" class="ib" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button type="button" class="sc" id="sceneb" title="All scenes"><b id="scene" aria-live="polite"></b></button>
   <button type="button" class="ib" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -71,7 +71,7 @@
     <h2>Move to a new scene</h2><div class="chips" id="autos"></div><label class="ck"><span>Jump when the beat drops</span><input type="checkbox" role="switch" id="c-drops"></label>
     <h2>Sleep timer</h2><div class="chips" id="sleeps"></div>
     <h2>Comfort</h2><label class="ck"><span>Calm mode</span><input type="checkbox" role="switch" id="c-calm"></label><label class="ck"><span>Grumpy listens too</span><input type="checkbox" role="switch" id="c-dog"></label></div>
-  <div id="t-look" role="tabpanel" aria-label="Look"><h2>Colours</h2><div class="pals" id="pals"></div><div class="own" id="own" hidden><input type="color" aria-label="Darkest colour"><input type="color" aria-label="Second colour"><input type="color" aria-label="Third colour"><input type="color" aria-label="Brightest colour"></div>
+  <div id="t-look" role="tabpanel" aria-label="Look"><div id="skybox" hidden><h2>Time of day</h2><div class="chips" id="times"></div><h2>Weather</h2><div class="chips" id="weathers"></div><h2>Flowers</h2><div class="chips blooms" id="blooms"></div><p class="say">Press D for the next time of day, E for the next weather.</p></div><h2>Colours</h2><div class="pals" id="pals"></div><div class="own" id="own" hidden><input type="color" aria-label="Darkest colour"><input type="color" aria-label="Second colour"><input type="color" aria-label="Third colour"><input type="color" aria-label="Brightest colour"></div>
     <h2>Finish</h2><div class="chips" id="fins"></div><h2>On top</h2><div class="chips" id="layers"></div><h2>Mirrors</h2><div class="chips" id="mirrors"></div>
     <details><summary>Fine tuning</summary><label class="sl">Speed<input type="range" id="s-speed" min="20" max="250"></label><label class="sl">Glow<input type="range" id="s-glow" min="0" max="200"></label><label class="sl">Trails<input type="range" id="s-trail" min="0" max="96"></label><label class="sl">Colour split<input type="range" id="s-split" min="0" max="200"></label></details>
     <h2>Save or share</h2><div class="chips"><button type="button" id="shot">Picture</button><button type="button" id="rec">15-second clip</button><button type="button" id="share">Link to this look</button></div></div>
@@ -93,13 +93,14 @@
 <button type="button" class="gx ui" id="gx" aria-label="Hide Grumpy" hidden><svg class="gone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="11" r="2.200"/><circle cx="9.700" cy="7" r="2.200"/><circle cx="14.300" cy="7" r="2.200"/><circle cx="18.500" cy="11" r="2.200"/></svg></button>
 <div class="drop" id="drop" hidden><b>Drop your songs</b></div>
 </main>
-<script src="../content.js?v=33"></script>
-<script src="grumpy.js?v=33"></script>
-<script src="sound.js?v=33"></script>
-<script src="scenes.js?v=33"></script>
-<script src="moods.js?v=33"></script>
-<script src="words.js?v=33"></script>
-<script src="youtube.js?v=33"></script>
-<script src="loud.js?v=33"></script>
+<script src="../content.js?v=34"></script>
+<script src="grumpy.js?v=34"></script>
+<script src="sound.js?v=34"></script>
+<script src="garden.js?v=34"></script>
+<script src="scenes.js?v=34"></script>
+<script src="moods.js?v=34"></script>
+<script src="words.js?v=34"></script>
+<script src="youtube.js?v=34"></script>
+<script src="loud.js?v=34"></script>
 </body>
 </html>
