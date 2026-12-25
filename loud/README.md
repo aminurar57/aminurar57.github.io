@@ -58,7 +58,7 @@ One branch, one sun, still water. Pick sunset, sunrise, day or moonlight, or let
 
 The music touches it lightly: the glow round the sun breathes with the bass, the water glints with the high notes, light passes along the petals, the branch nods with the beat, and now and then one petal lets go on the first beat of a bar.
 
-The branch was modelled and rendered in Blender by a script (`tools/bougainvillea.py`), once in the light of the sky and once with a low sun behind it. `garden.js` mixes the two in the colours of the hour.
+The branch was modelled and rendered in Blender by a script (`tools/bougainvillea.py`), once in the light of the sky and once with a low sun behind it. `garden.js` mixes the two in the colours of the hour. The clouds were simulated in three dimensions (`tools/clouds.c`) and are lit by the same sun, and each small wave mirrors the piece of sky it leans towards.
 
 ## Limits
 

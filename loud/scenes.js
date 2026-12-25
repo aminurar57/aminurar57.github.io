@@ -503,7 +503,7 @@ function send(gl, u) { if (u.Ev) gl.uniform4fv(u.Ev, ev); if (u.Bt) gl.uniform2f
 function tap(x, y, ax, ay) { tp.set([x, y, 0, 1]); moment(x / ax, y / ay, 0); }   // where you tap, something happens
 /* how much of the colour split and the glow each scene can take. Fine detail turns to mush with too much split, and daylight turns to milk with too much glow. */
 const FEEL = {'Fireworks': [.15, 1], 'Stained glass': [.15, .8], 'Ribbons': [.2, .7], 'Aurora lake': [.1, .8], 'Sky lanterns': [.15, 1], 'Rain on glass': [.15, .8], 'Laser show': [.4, 1], 'Rangoli': [.1, .6], 'Skyline': [.12, .8], 'Arcade': [.3, .8], 'Mirrorball': [.5, 1], 'Inferno': [.3, .8],
-  'Mountains': [.1, .2], 'Snowfall': [.1, .4], 'River': [.1, .25], 'Forest': [.1, .4], 'Birdsong': [.08, .16], 'Beach': [.06, .14], 'Open sea': [.1, .35], 'Sand dunes': [.08, .15], 'Fireflies': [.15, 1.1], 'Waterfall': [.1, .3], 'Bougainvillea': [0, .05]};
+  'Mountains': [.1, .2], 'Snowfall': [.1, .4], 'River': [.1, .25], 'Forest': [.1, .4], 'Birdsong': [.08, .16], 'Beach': [.06, .14], 'Open sea': [.1, .35], 'Sand dunes': [.08, .15], 'Fireflies': [.15, 1.1], 'Waterfall': [.1, .3], 'Bougainvillea': [0, .12]};
 /* scenes that are places. A mood never folds these with a mirror by itself. */
 const PLACE = 'Night drive,Fireworks,Aurora lake,Sky lanterns,Rain on glass,Laser show,Mirrorball,Skyline,Arcade,Mountains,Snowfall,River,Forest,Birdsong,Beach,Open sea,Sand dunes,Fireflies,Waterfall,Bougainvillea'.split(',');
 return {list: L.map(([name, code]) => ({name, place: PLACE.includes(name), home: HOME[name] || '', split: (FEEL[name] || [1, 1])[0], glow: (FEEL[name] || [1, 1])[1], src: HEAD + code + TAIL})), POST, STAMP, DOWN, BLUR, PALETTES, tick, send, tap, VERT: `#version 300 es
