@@ -5,9 +5,9 @@
 window.MOODS = (() => {
 'use strict';
 const list = [
-  {name: 'Slow and dreamy', scenes: ['Aurora lake', 'Jellyfish', 'Ribbons', 'Ink', 'Lava lamp', 'Sky lanterns', 'Open sea', 'Fireflies'], colours: ['Aurora', 'Deep sea', 'Moonlight', 'Rose'], speed: 55, punch: 45, glow: 120, trail: 30, split: 30, every: 64, fin: 1, layer: 0, mirror: 0},
+  {name: 'Slow and dreamy', scenes: ['Aurora lake', 'Ribbons', 'Ink', 'Lava lamp', 'Sky lanterns', 'Open sea', 'Fireflies'], colours: ['Aurora', 'Deep sea', 'Moonlight', 'Rose'], speed: 55, punch: 45, glow: 120, trail: 30, split: 30, every: 64, fin: 1, layer: 0, mirror: 0},
   {name: 'Love song', scenes: ['Sky lanterns', 'Ribbons', 'Lava lamp', 'Ink', 'Aurora lake'], colours: ['Rose', 'Camp', 'Sweet shop'], speed: 60, punch: 60, glow: 125, trail: 20, split: 30, every: 64, fin: 1, layer: 4, mirror: 0},
-  {name: 'Heartbreak', scenes: ['Rain on glass', 'Ink', 'Jellyfish', 'Aurora lake', 'Snowfall'], colours: ['Wet street', 'Moonlight', 'Deep sea'], speed: 50, punch: 40, glow: 95, trail: 20, split: 20, every: 64, fin: 0, layer: 0, mirror: 0},
+  {name: 'Heartbreak', scenes: ['Rain on glass', 'Ink', 'Aurora lake', 'Snowfall', 'Sky lanterns'], colours: ['Wet street', 'Moonlight', 'Deep sea'], speed: 50, punch: 40, glow: 95, trail: 20, split: 20, every: 64, fin: 0, layer: 0, mirror: 0},
   {name: 'Lo-fi', scenes: ['Vinyl', 'Rain on glass', 'Lava lamp', 'Skyline', 'Night drive'], colours: ['Coffee', 'Wet street', 'Camp'], speed: 60, punch: 60, glow: 85, trail: 10, split: 60, every: 64, fin: 2, layer: 0, mirror: 0},
   {name: 'Road trip', scenes: ['Night drive', 'Hyperspace', 'Skyline', 'Wormhole', 'Mountains', 'Sand dunes'], colours: ['Camp', 'Neon', 'Deep sea', 'Embers'], speed: 110, punch: 90, glow: 100, trail: 0, split: 80, every: 32, fin: 0, layer: 0, mirror: .1},
   {name: 'House party', scenes: ['Mirrorball', 'Laser show', 'Speaker', 'Lava lamp', 'Stained glass', 'Fireworks', 'Liquid chrome'], colours: ['Sweet shop', 'Neon', 'Camp', 'All of them'], speed: 110, punch: 110, glow: 110, trail: 0, split: 100, every: 32, fin: 0, layer: 2, mirror: .25},
@@ -17,8 +17,8 @@ const list = [
   {name: 'Rock', scenes: ['Inferno', 'Speaker', 'Black hole', 'Scope', 'Hyperspace', 'Crystal cave'], colours: ['Embers', 'Marigold', 'Moonlight'], speed: 130, punch: 140, glow: 100, trail: 0, split: 130, every: 16, fin: 0, layer: 0, mirror: .15},
   {name: 'Sufi night', scenes: ['Rangoli', 'Sky lanterns', 'Stained glass', 'Ribbons', 'Aurora lake'], colours: ['Marigold', 'Rose', 'Aurora', 'Camp'], speed: 65, punch: 70, glow: 125, trail: 35, split: 20, every: 64, fin: 1, layer: 0, mirror: .2},
   {name: 'Retro games', scenes: ['Arcade', 'Night drive', 'Hyperspace', 'Speaker', 'Scope'], colours: ['Neon', 'Camp', 'Jungle', 'Rave'], speed: 100, punch: 110, glow: 90, trail: 0, split: 90, every: 32, fin: 0, layer: 0, mirror: .1},
-  {name: 'Nature walk', scenes: ['Mountains', 'Forest', 'River', 'Birdsong', 'Waterfall', 'Beach', 'Sand dunes'], colours: ['Dawn', 'Pine', 'Lagoon'], speed: 60, punch: 40, glow: 60, trail: 0, split: 10, every: 64, fin: 0, layer: 0, mirror: 0},
-  {name: 'Peaceful', scenes: ['Open sea', 'Bougainvillea', 'Snowfall', 'Fireflies', 'Aurora lake', 'Beach', 'River', 'Sky lanterns'], colours: ['Dusk', 'Winter', 'Lagoon'], speed: 45, punch: 25, glow: 70, trail: 0, split: 0, every: 64, fin: 0, layer: 0, mirror: 0},
+  {name: 'Nature walk', scenes: ['Mountains', 'Forest', 'Birdsong', 'Beach', 'Open sea', 'Sand dunes'], colours: ['Dawn', 'Pine', 'Lagoon'], speed: 60, punch: 40, glow: 60, trail: 0, split: 10, every: 64, fin: 0, layer: 0, mirror: 0},
+  {name: 'Peaceful', scenes: ['Open sea', 'Bougainvillea', 'Snowfall', 'Fireflies', 'Aurora lake', 'Beach', 'Forest', 'Sky lanterns'], colours: ['Dusk', 'Winter', 'Lagoon'], speed: 45, punch: 25, glow: 70, trail: 0, split: 0, every: 64, fin: 0, layer: 0, mirror: 0},
   {name: 'Focus', scenes: ['Ribbons', 'Ink', 'Aurora lake', 'Vinyl', 'Forest', 'Open sea'], colours: ['Moonlight', 'Deep sea', 'Coffee', 'Aurora'], speed: 35, punch: 20, glow: 80, trail: 30, split: 0, every: 64, fin: 0, layer: 0, mirror: 0}];
 /* a rough guess from tempo, how drummy it is, and how bright it is. It's a guess: it can't hear words or feelings. */
 function guess(f) {

@@ -9,7 +9,7 @@ It's a personal project, made in my own time with public data. It shows what I c
 | | What it does | Try it |
 |---|---|---|
 | **Film and Series Explorer** | Search about 3,600 films and 1,000 series and see the closest matches as bubbles. Tested on 515 films the tuning never saw | [Open](https://aminurar57.github.io/explorer/) |
-| **Loud Colours** | A full-screen music visualizer. It hears the room, YouTube, a browser tab or your own songs, finds the beat, matches the mood and draws 36 scenes around it, from laser shows to a bougainvillea branch at sunset | [Turn it up](https://aminurar57.github.io/loud/) |
+| **Loud Colours** | A full-screen music visualizer. It hears any app on your computer, a browser tab, YouTube, the room or your own songs, finds the beat and the notes, matches the mood and draws 33 scenes that play along, from laser shows to a bougainvillea branch at sunset | [Turn it up](https://aminurar57.github.io/loud/) |
 | **Loud Miles** | An endless 3D drive with Loud Colours on the car's screen, traffic, tyre physics and an autopilot that explains itself | [Drive](https://aminurar57.github.io/drive/) |
 | **The camp** | A playable mountain scene with a hiker, a dog called Grumpy and a motorbike | [Play](https://aminurar57.github.io/#play) |
 | **One more turn** | An endless ride. The road writes itself and adjusts to how you ride | [Ride](https://aminurar57.github.io/#ride) |

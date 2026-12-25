@@ -18,7 +18,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="loud.css?v=34">
+<link rel="stylesheet" href="loud.css?v=36">
 </head>
 <body>
 <main>
@@ -31,15 +31,20 @@
     <h1>Loud Colours</h1>
     <p class="lead" id="lead">Play something, and watch it.</p>
     <form id="tform" class="tform" hidden><div class="line"><input type="text" id="tlink" inputmode="url" placeholder="Paste a YouTube link" aria-label="YouTube or YouTube Music link" autocomplete="off" spellcheck="false"><button type="submit" class="tb go">Play</button></div><div class="chips" id="tlist" hidden></div><p class="say" id="tnote">Songs and playlists work, from YouTube Music too. Your browser will ask to share this tab. That's how the picture hears the song, so keep "Also allow tab audio" on.</p></form>
+    <div id="lform" class="tform" hidden><div class="ears">
+      <button type="button" id="wall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2.500"/><path d="M8.500 20h7M9 12.500v-3M12 13.500v-5M15 12v-2.500"/></svg><b>Any app on this computer</b><span>Spotify, VLC, a game. Pick Entire screen, then turn on system audio.</span></button>
+      <button type="button" id="wtab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.500v-11a2 2 0 0 1 2-2h4.500l2 3H19a2 2 0 0 1 2 2v8a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18.500z"/><path d="M9.500 16v-2.500M12 17v-4.500M14.500 16v-2.500"/></svg><b>A browser tab</b><span>YouTube Music, Spotify Web, anything. Pick the tab and keep its audio on.</span></button>
+      <button type="button" id="wmic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/></svg><b>The room</b><span>A speaker, a party, your guitar. Uses the microphone.</span></button></div>
+      <p class="say" id="lnote" hidden></p></div>
     <p class="err" id="err" role="alert"></p>
   </div>
   <div class="four" id="four" role="group" aria-label="Where the music comes from">
     <button type="button" id="wtune"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z" class="f"/></svg><b>Play a tune</b></button>
     <button type="button" id="wtube" aria-expanded="false" aria-controls="tform"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="4"/><path d="M10.500 9.500v5l4-2.500z" class="f"/></svg><b>YouTube</b></button>
     <button type="button" id="wfile"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><b>Your song</b></button>
-    <button type="button" id="wmic"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/></svg><b>Mic</b></button>
+    <button type="button" id="wear" aria-expanded="false" aria-controls="lform"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 14v-1.500a7.500 7.500 0 0 1 15 0V14"/><rect x="3" y="13.500" width="4.500" height="7" rx="2.200"/><rect x="16.500" y="13.500" width="4.500" height="7" rx="2.200"/></svg><b>Listen in</b></button>
   </div>
-  <div class="foot"><button type="button" class="lk" id="wflower" aria-pressed="false">Bougainvillea</button><button type="button" class="lk" id="wnat">Nature sounds</button><button type="button" class="lk" id="wtab">Another tab</button>
+  <div class="foot"><button type="button" class="lk" id="wflower" aria-pressed="false">Bougainvillea</button><button type="button" class="lk" id="wnat">Nature sounds</button>
     <label class="calmrow"><input type="checkbox" role="switch" id="calm0"><span>Calm mode</span></label>
     <p class="fine">Fast motion and pulsing light. If that can affect you, turn on Calm mode or skip this one. Your sound never leaves the browser.</p></div>
 </div>
@@ -82,7 +87,7 @@
     <h2>Lettering</h2><div class="chips fonts" id="fonts"></div><h2>Fill</h2><div class="chips" id="fills"></div><h2>Movement</h2><div class="chips" id="moves"></div><h2>Place</h2><div class="chips" id="spots"></div><label class="sl">Size<input type="range" id="s-size" min="35" max="160"></label>
     <label class="ck"><span>Melt the words into the picture</span><input type="checkbox" role="switch" id="c-melt"></label></div>
   <div id="t-sound" role="tabpanel" aria-label="Sound"><label class="sl" id="volrow">Volume<input type="range" id="s-vol" min="0" max="100"></label>
-    <h2>Play</h2><div class="chips" id="src"></div><h2>Nature sounds</h2><div class="chips" id="nats"></div>
+    <h2>Play</h2><div class="chips" id="src"></div><div id="inbox" hidden><h2>Listen through</h2><div class="chips" id="ins"></div><p class="say">A virtual cable such as BlackHole or VB-Cable shows up here too. It lets any browser hear the computer.</p></div><h2>Nature sounds</h2><div class="chips" id="nats"></div>
     <h2>YouTube</h2><form id="tform2" class="line"><input type="text" id="tlink2" inputmode="url" placeholder="Paste a song or playlist link" aria-label="YouTube or YouTube Music link" autocomplete="off" spellcheck="false"><button type="submit" class="tb go">Play</button></form><button type="button" class="tb wide" id="hear" hidden>Let the picture hear the video</button><div class="chips" id="tlist2" hidden></div>
     <details id="beatbox"><summary>Is the picture off the beat?</summary><button type="button" class="tap" id="tap">Tap to the beat</button><p class="say" id="tapn">Tap at least three times, in time with the song.</p><button type="button" class="tb wide" id="follow" hidden>Follow the song again</button>
     <h2>Speed of the beat</h2><div class="chips" id="mults"></div>
@@ -94,14 +99,14 @@
 <button type="button" class="gx ui" id="gx" aria-label="Hide Grumpy" hidden><svg class="gone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="11" r="2.200"/><circle cx="9.700" cy="7" r="2.200"/><circle cx="14.300" cy="7" r="2.200"/><circle cx="18.500" cy="11" r="2.200"/></svg></button>
 <div class="drop" id="drop" hidden><b>Drop your songs</b></div>
 </main>
-<script src="../content.js?v=34"></script>
-<script src="grumpy.js?v=34"></script>
-<script src="sound.js?v=34"></script>
-<script src="garden.js?v=34"></script>
-<script src="scenes.js?v=34"></script>
-<script src="moods.js?v=34"></script>
-<script src="words.js?v=34"></script>
-<script src="youtube.js?v=34"></script>
-<script src="loud.js?v=34"></script>
+<script src="../content.js?v=36"></script>
+<script src="grumpy.js?v=36"></script>
+<script src="sound.js?v=36"></script>
+<script src="garden.js?v=36"></script>
+<script src="scenes.js?v=36"></script>
+<script src="moods.js?v=36"></script>
+<script src="words.js?v=36"></script>
+<script src="youtube.js?v=36"></script>
+<script src="loud.js?v=36"></script>
 </body>
 </html>

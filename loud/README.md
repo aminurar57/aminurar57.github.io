@@ -10,7 +10,9 @@ A full-screen music visualizer that runs in the browser. **[Turn it up](https://
 | YouTube and YouTube Music links, in YouTube's own player | Plays everywhere. The page can hear it in Chrome and Edge on a computer. Elsewhere, tap along or use the microphone |
 | Your own songs, with their name, cover and `.lrc` lyrics if they have them | Everything recent |
 | The microphone, for music in the room | Everything recent, after you allow it |
+| Everything the computer plays (Spotify, VLC, a game) | Chrome and Edge on Windows and ChromeOS, and on a Mac with Chrome 141 and macOS 14.2 or newer. Choose Entire screen and turn on system audio |
 | Another browser tab | Chrome and Edge on a computer |
+| Any sound input, such as a line-in or a virtual cable | Everything recent. Allow the microphone, then pick it under Sound |
 
 ## How it hears a song
 
@@ -21,12 +23,13 @@ A full-screen music visualizer that runs in the browser. **[Turn it up](https://
 5. A clock ticks at that tempo and leans towards the real beats. It carries on when the drums stop, and it can run early to make up for a slow Bluetooth speaker.
 6. When the bass goes missing for a while and comes back, that's the drop.
 7. Tempo, drumminess and brightness give a rough guess at the mood.
+8. The note that jumps out of the tune is followed as it moves. Low notes land on the left, high ones on the right.
 
 Written at 124, 100, 140, 72 and 104 beats a minute, the five tunes read 124.0, 99.9, 140.1, 72.0 and 104.1. Once the clock locks, after about five seconds, its ticks are steady to about 10 milliseconds.
 
 ## What you can change
 
-36 scenes (12 from nature) and one for your own picture, 21 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
+33 scenes (10 from nature) and one for your own picture, 21 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
 
 - **Heart** a scene to keep it. "My favourites" plays only those.
 - **Pin** a scene and it stays. Picking one from the gallery pins it for you.
@@ -36,6 +39,21 @@ Written at 124, 100, 140, 72 and 104 beats a minute, the five tunes read 124.0, 
 ## The design
 
 The page is black and white. The only colour is four bars that take the four colours of the picture. They're dots when it's quiet and bars when it's loud. They are the logo, the start buttons, the menu and the colour swatches.
+
+## What each part of the music does
+
+Every scene answers six things: the kick, the snare, the hats, the notes of the tune, the place in the bar, and the wait before a drop. For example:
+
+- **Birdsong:** each bird sings its own part of the range, and the notes float out of its beak.
+- **Forest:** twelve mushrooms are a keyboard. **Stained glass:** the outer panes are the keys and the petals count the bar.
+- **Snowfall:** the snowman and the trees sway in time, and the snowman throws his arms up on the snare.
+- **Sand dunes:** the camels walk on the beat, and each balloon's flame lights for its own notes.
+- **Beach:** a ball bounces from umbrella to umbrella on every beat, and a wave comes in every two bars.
+- **Open sea:** the birds are the tune, drawn as you hear it.
+- **Vinyl:** one turn is one bar. **Night drive:** you pass one gate a beat, and a brighter one on the first beat of the bar.
+- **Liquid chrome:** the kick pulls spikes out of the metal. **Laser show:** every note is its own beam.
+
+A flash check on all 32 scenes keeps the big changes of light under three a second. Calm mode takes the kick, the drops and the build-ups down much further.
 
 ## How a few scenes work
 
@@ -56,7 +74,7 @@ The page is black and white. The only colour is four bars that take the four col
 
 One branch, one sun, still water. Pick sunset, sunrise, day or moonlight, or let a slow day pass. The weather can be clear, cloudy, misty, rainy, snowy or breezy. A link like `/loud/#scene=bougainvillea&time=sunrise&weather=mist` opens it ready.
 
-The music touches it lightly: the glow round the sun breathes with the bass, the water glints with the high notes, light passes along the petals, the branch nods with the beat, and now and then one petal lets go on the first beat of a bar.
+The music touches it lightly: the glow round the sun breathes with the bass, the water glints with the high notes, each note of the tune warms a few petals and leaves one small ring on the water, the branch nods with the beat, and now and then one petal lets go on the first beat of a bar.
 
 The branch was modelled and rendered in Blender by a script (`tools/bougainvillea.py`), once in the light of the sky and once with a low sun behind it. `garden.js` mixes the two in the colours of the hour. The clouds were simulated in three dimensions (`tools/clouds.c`) and are lit by the same sun, and each small wave mirrors the piece of sky it leans towards.
 

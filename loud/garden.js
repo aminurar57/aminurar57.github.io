@@ -3,7 +3,7 @@
    The branch was modelled and lit in 3D (see docs/EDITING.md). It comes as two pictures: one lit by the sky, one lit by a low sun behind it. A third holds the clouds.
    Mixing the two, each in its own colour, lets the same flowers live through sunrise, day, sunset and moonlight.
    The music only touches things lightly: the glow round the sun breathes with the bass, the water glints with the high notes,
-   light passes along the petals, the branch nods with the beat, and now and then a petal lets go on the first beat of a bar. */
+   each note of the tune warms a few petals and leaves one small ring on the water, the branch nods with the beat, and now and then a petal lets go on the first beat of a bar. */
 window.GARDEN = (() => {
 'use strict';
 const HZ = -.42, base = document.currentScript ? document.currentScript.src : location.href, mixN = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = t => t * t * (3 - 2 * t);
@@ -89,6 +89,7 @@ vec2 slope(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.),du=30.*
 vec3 sea(vec2 p){float dd=HZ-p.y,D0=dd*.62+.0015,D=dd/(1.+1.1*dd*clamp(R.y/min(R.x,R.y)-1.,0.,1.))*.62+.0015,z=.34/D0,X=p.x*.62*z,dz=z*z/.34*1.24/min(R.x,R.y);vec2 w=vec2(0);float rest=.00035+.0006*Mo.w;float f=1.1,a=.0110*(1.+.7*Mo.w);vec2 q=vec2(X,z);mat2 tw=rot(.55);
  for(int i=0;i<6;i++){float k=float(i),far=exp(-pow(f*dz*1.1,2.));vec2 s=slope(q*vec2(f*.55,f)+vec2(.23,.41)*T*(.55+.28*k)+k*17.);w+=s*a*far;rest+=a*a*.30*(1.-far);q=tw*q;f*=2.05;a*=1.06;}
  for(int i=0;i<${N};i++){if(Pq[i].z>0.){vec2 o=(p-Pt[i].xy)*vec2(1.,3.1);float r=length(o)+1e-4,t=Pq[i].z,u=(r-t*.085)*22.;w+=o/r*cos((r-t*.085)*95.)*exp(-u*u)*exp(-t*.75)*.10;}}
+ for(int i=0;i<4;i++){float t=Nt[i].y;if(t>3.||t<=0.)continue;vec2 o=(p-vec2(mix(-.75,.85,Nt[i].x),HZ-.13-.20*Nt[i].w))*vec2(1.,3.4);float r=length(o)+1e-4,u=(r-t*.075)*26.;w+=o/r*cos((r-t*.075)*105.)*exp(-u*u)*exp(-t*1.1)*smoothstep(0.,.15,t)*.055*Nt[i].z*Bt.z;}
  if(Wa.z>.02){float ly=22.*log(HZ-p.y+.055),zz=1./(HZ-p.y+.09);for(int l=0;l<2;l++){float k=float(l);vec2 g=vec2(p.x*(1.6+.55*zz)*(3.+2.*k),ly*(.75+.4*k));vec2 i=floor(g);float t0=T*.9+h2(i+k*9.),t=fract(t0);vec2 o=fract(g)-.5-(h22(i+floor(t0))-.5)*.4;float r=length(o)+1e-4;w+=o/r*smoothstep(.08,.0,abs(r-t*.4))*(1.-t)*.09*Wa.z;}rest+=.0008*Wa.z;}
  /* close by, look at the sky a little more softly, so ripples read as light and not as lines */
  float e=D+1.7*w.y;e=sqrt(e*e+.0009);vec3 c=heaven(vec2(p.x+w.x*.7,HZ+e/.62+.012),0.);float F=.03+.97*pow(1.-clamp(D+w.y*.8,0.,1.),4.2);vec3 deep=mix(Sk[3],Sk[4],.4)*.42+Sk[1]*.05;c=mix(deep,c,F*.94);
@@ -104,7 +105,7 @@ vec3 look(vec2 uv,vec2 p){vec3 c=p.y<HZ?sea(p):heaven(p,1.);float hy=abs(p.y-HZ)
  for(int i=0;i<${N};i++){if(Pq[i].y<=0.)continue;float s=Pt[i].w;vec2 o=p-Pt[i].xy;bool w=Pq[i].z>0.;if(w)o.y=(o.y-.004*sin(T*1.1+Pq[i].x))*2.9;if(dot(o,o)>s*s*.5)continue;o*=rot(Pq[i].x);vec2 q=o/s+.5;if(q.x<.02||q.x>.98||q.y<.02||q.y>.98)continue;float f=floor(Pt[i].z),k=w?0.:smoothstep(.15,.85,Pt[i].z-f);vec3 b=c;vec2 at=vec2((mod(f,8.)+q.x)/8.,(1776.+(1.-q.y)*256.)/2048.),a2=vec2((mod(f+1.,8.)+q.x)/8.,at.y);vec3 c1=c,c2=c;lay(c1,at,1.05);lay(c2,a2,1.05);c=mix(b,mix(c1,c2,k),Pq[i].y);}
  /* the branch, moving more the further it is from where it grows */
  vec2 q=vec2((p.x-(Bx.x-Bx.z))/Bx.z,(Bx.y-p.y)/Bx.w);if(q.x>-.05&&q.y<1.05&&q.y>-.05){float far=clamp((1.-q.x)*.75+q.y*.45,0.,1.4);far*=far;float am=.0045+.011*Mo.w;vec2 v=vec2(sin(Mo.x+q.y*1.6)+.4*sin(Mo.x*1.7+q.x*4.),.7*sin(Mo.x*.83+1.+q.x*2.)+.35*sin(Mo.x*2.1+q.y*5.))*am*far;v.y-=Mo.z*.030*far;v+=vec2(sin(Mo.x*2.6+q.x*19.+q.y*7.),cos(Mo.x*2.3+q.y*17.))*(.0006+.0011*Mo.w);q+=v;
-  if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){float along=clamp(q.y*.6+(1.-q.x)*.4,0.,1.);lay(c,vec2(q.x,q.y*1761./2048.),.93+.20*sp(.05+along*.6)+.22*Da.w);}}
+  if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){float along=clamp(q.y*.6+(1.-q.x)*.4,0.,1.);float tune=0.;for(int i=0;i<5;i++){float t=Nt[i].y,d=(along-mix(.78,.12,Nt[i].x))*6.5;tune+=exp(-d*d)*smoothstep(0.,.14,t)*exp(-t*1.5)*Nt[i].z;}lay(c,vec2(q.x,q.y*1761./2048.),.93+.20*sp(.05+along*.6)+.22*Da.w+.42*min(tune,1.4)*Bt.z);}}
  if(Wa.z>.02){vec2 g0=p;g0.x+=p.y*(.05+.10*Mo.w);for(int l=0;l<3;l++){float k=float(l);vec2 g=g0*vec2(34.-8.*k,1.5-.2*k);float i=floor(g.x);g.y+=T*(3.4-.4*k)+h1(i+k*31.)*9.;float r=h2(vec2(i,floor(g.y))+k*17.);if(r>.42)continue;vec2 f=fract(g);c+=mix(Sk[0],vec3(1.),.25)*smoothstep(.10,.0,abs(f.x-.5-(r-.2)*.8))*smoothstep(.1,.8,f.y)*smoothstep(1.,.92,f.y)*(.045+.02*k)*Wa.z;}}
  if(Wa.w>.02){for(int l=0;l<5;l++){float k=float(l);vec2 g=p*(7.6-1.15*k);g.y+=T*(.34+.03*k);g.x+=.4*sin(T*.22+k*2.+g.y*.5)+k*5.+T*.12*Mo.w;vec2 i=floor(g),f=fract(g)-.5-(h22(i)-.5)*.66;c=mix(c,vec3(.95,.97,1.)*(Sk[7]*1.1+Sk[8]*.45+.06),smoothstep(.045+.035*h2(i+3.),.01,length(f))*step(h2(i+k*7.),.42*Wa.w)*(.45+.09*k));}}
  /* light spilling softly over everything near the sun */
