@@ -115,7 +115,7 @@ $('theme').addEventListener('click', flip);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
 const svg = $('scene'), box = $('scenebox'), bub = $('bubble'), act = $('act');
 const NS = 'http://www.w3.org/2000/svg';
-const DOG = String(S.dog || 'Sheru');
+const DOG = String(S.dog || 'Grumpy');
 const QUIPS = (S.quips && S.quips.length ? S.quips : ["Hi! I'm Aminur."]).map(String);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
 const R2D = 180 / Math.PI, rad = a => a / R2D;
@@ -216,7 +216,7 @@ function drawBg() {
   gBg.innerHTML = o; gFar = q('far'); gMid = q('mid');
   q('orb').addEventListener('click', e => { e.stopPropagation(); flip(); if (++orbN === 3) gem('sun'); if (gems.includes('sun')) q('oshade').setAttribute('opacity', 1); });
   if (gems.includes('sun')) q('oshade').setAttribute('opacity', 1);
-  q('owltree').addEventListener('click', e => { e.stopPropagation(); owlT = 3.2; sfx('owl'); gem('owl'); }); q('yeti').addEventListener('click', e => { e.stopPropagation(); if (yeti.t > 0) { yeti.wave = 2.5; yeti.t = Math.max(yeti.t, 2.6); gem('yeti'); say(hk, 'Sheru. SHERU. Did you see that?'.replaceAll('Sheru', DOG).replace('SHERU', DOG.toUpperCase())); } });
+  q('owltree').addEventListener('click', e => { e.stopPropagation(); owlT = 3.2; sfx('owl'); gem('owl'); }); q('yeti').addEventListener('click', e => { e.stopPropagation(); if (yeti.t > 0) { yeti.wave = 2.5; yeti.t = Math.max(yeti.t, 2.6); gem('yeti'); say(hk, 'Grumpy. GRUMPY. Did you see that?'.replaceAll('Grumpy', DOG).replace('GRUMPY', DOG.toUpperCase())); } });
   drawCamp(W < 600 ? null : trees[4] * W);
   gWish = q('wish'); gBirds = q('birds'); gWish.addEventListener('click', e => { e.stopPropagation(); if (wish.t > 0 && root.dataset.theme === 'dark') { mission('star'); say(hk, line('wish')); if (!reduce) for (let i = 0; i < 26; i++) puff('fw', wish.x, wish.y, .7); wish.t = 0; } });
 }

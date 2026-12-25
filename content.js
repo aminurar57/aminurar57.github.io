@@ -22,7 +22,7 @@ window.SITE = {
   // The hero scene: your dog's name, and everything you both say.
   // Add, remove or reword lines freely. One line from a list is picked each time.
   // {dog} becomes the dog's name. In the dog's lines, the part after | is the translation.
-  dog: "Sheru",
+  dog: "Grumpy",
   quips: [                       // when someone clicks you
     "Every summit starts with one step.",
     "Next camp: an ML model of my own.",

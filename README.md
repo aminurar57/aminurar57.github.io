@@ -9,7 +9,7 @@ It's a personal project, made in my own time with public data. It shows what I c
 | | What it does | Try it |
 |---|---|---|
 | **Film and Series Explorer** | Search about 3,600 films and 1,000 series and see the closest matches as bubbles. Tested on 515 films the tuning never saw | [Open](https://aminurar57.github.io/explorer/) |
-| **The camp** | A playable mountain scene with a hiker, a dog called Sheru and a motorbike | [Play](https://aminurar57.github.io/#play) |
+| **The camp** | A playable mountain scene with a hiker, a dog called Grumpy and a motorbike | [Play](https://aminurar57.github.io/#play) |
 | **One more turn** | An endless ride. The road writes itself and adjusts to how you ride | [Ride](https://aminurar57.github.io/#ride) |
 | **Cosy mode** | A quiet riverside evening with a clock, for a spare screen or for sleep | [Settle in](https://aminurar57.github.io/#cosy) |
 
