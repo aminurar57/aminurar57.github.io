@@ -197,7 +197,7 @@ window.SITE = {
 
   /* ---------- About ---------- */
   about: [
-    "I learn by building. I get a first version working, look at it hard, and change whatever isn't right. This site took nine rounds, and a whole garden of flowers and butterflies didn't survive the edit.",
+    "I learn by building. I get a first version working, look at it hard, and change whatever isn't right. This site has been redrawn again and again, and a whole garden of flowers and butterflies didn't survive the edit.",
     "I trained as a civil engineer, so I care about what holds up under load. I test an idea before I trust it, and I show the result even when it's modest.",
     "I use AI as a building partner. I set the direction, question what comes back, and keep only what works."
   ],
