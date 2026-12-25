@@ -6,6 +6,8 @@ const $ = id => document.getElementById(id), cv = $('cv'), body = document.body,
 const MIRRORS = ['Off', 'Left and right', 'Four ways', '6 slices', '8 slices', '12 slices'], AUTOS = [[0, 'Off'], [16, '16 beats'], [32, '32 beats'], [64, '64 beats']];
 const O = {scene: 0, pal: 0, mirror: 0, auto: 32, sense: 100, speed: 100, glow: 100, trail: 0, split: 100, words: '', dog: true, calm: reduce};
 try { const v = JSON.parse(localStorage.getItem('loud') || '{}'); for (const k in O) if (typeof v[k] === typeof O[k]) O[k] = v[k]; } catch (e) {}
+const slugOf = s => s.toLowerCase().replace(/ /g, '-'), LOOK = new URLSearchParams(location.hash.slice(1));   // a shared link opens the same look: #scene=night-drive&colours=neon&mirror=3
+{ const i = SC.list.findIndex(s => slugOf(s.name) === LOOK.get('scene')), p = SC.PALETTES.findIndex(x => slugOf(x[0]) === LOOK.get('colours')); if (i >= 0) { O.scene = i; O.pal = Math.max(0, p); O.mirror = +LOOK.get('mirror') || 0; O.auto = 0; } }
 O.scene = Math.min(SC.list.length - 1, Math.max(0, O.scene | 0)); O.pal = Math.min(SC.PALETTES.length - 1, Math.max(0, O.pal | 0)); O.mirror = Math.min(5, Math.max(0, O.mirror | 0));
 const save = () => { try { localStorage.setItem('loud', JSON.stringify(O)); } catch (e) {} };
 
@@ -113,7 +115,9 @@ function record() {
   rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); }; rec.onstop = () => { clearInterval(sayR); clearTimeout(recT); if (dest) { S.untap(dest); dest = null; } st.getTracks().forEach(t => t.stop()); rec = null; $('rec').textContent = 'Record 15 seconds'; $('rec').classList.remove('live'); give(new Blob(parts, {type: ty.split(';')[0]}), name + (ty.includes('mp4') ? '.mp4' : '.webm')); $('msg').textContent = snd ? 'Clip saved to your downloads.' : 'Clip saved, without sound, since the room is private.'; };
   rec.start(1000); let n = 15; $('rec').classList.add('live'); $('rec').textContent = 'Stop, 15 left'; sayR = setInterval(() => { n--; if (n > 0) $('rec').textContent = `Stop, ${n} left`; }, 1000); recT = setTimeout(stopRec, 15000);
 }
-$('shot').addEventListener('click', shot); $('rec').addEventListener('click', record);
+async function share() { const u = `${location.origin}${location.pathname}#scene=${slugOf(SC.list[O.scene].name)}&colours=${slugOf(SC.PALETTES[O.pal][0])}${O.mirror ? '&mirror=' + O.mirror : ''}`, say = t => { $('msg').textContent = t; };
+  if (matchMedia('(pointer: coarse)').matches && navigator.share) { try { await navigator.share({title: 'Loud Colours', url: u}); return; } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(u); say('Link copied. It opens this scene, with these colours and mirrors.'); } catch (e) { say(u); } }
+$('share').addEventListener('click', share); $('shot').addEventListener('click', shot); $('rec').addEventListener('click', record);
 
 /* ---------- go ---------- */
 body.classList.add('pre'); dog(O.dog); calm(O.calm); pal(O.pal); mirror(O.mirror); press('autos', Math.max(0, AUTOS.findIndex(a => a[0] === O.auto))); scene(O.scene); fade = 1;

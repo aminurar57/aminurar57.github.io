@@ -44,3 +44,4 @@ input[type=checkbox]{appearance:none;flex:none;width:24px;height:24px;margin:0;b
 @media(max-width:900px){.pre #dog{display:none}}
 .way:disabled{opacity:.45;cursor:default}
 .way i{font-style:normal}@media(pointer:coarse){.mouse{display:none}}
+.wide{width:100%;margin-top:8px}

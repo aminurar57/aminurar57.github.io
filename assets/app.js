@@ -2,7 +2,11 @@
 /* app.js — renders the page from content.js and runs the camp. You shouldn't need to edit this. */
 (() => {
 'use strict';
-const S = window.SITE || {};
+if (!window.SITE) {   // content.js has a typing mistake, so say hello anyway
+  document.getElementById('main').innerHTML = '<section class="light"><div class="in"><h1>Aminur</h1><p class="sub">The camp is being tidied up. It should be back shortly.</p><p><a class="btn solid" href="https://www.linkedin.com/in/aminurar57/">LinkedIn</a> <a class="btn" href="explorer/">Film and Series Explorer</a> <a class="btn" href="loud/">Loud Colours</a></p></div></section>'; document.getElementById('nav').hidden = true;
+  console.error('content.js did not load. The line above this one shows where the mistake is: usually a missing comma or quote.'); return;
+}
+const S = window.SITE;
 const L = S.links || {};
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31,7 +35,7 @@ const hasMini = main && main.mini === 'bubbles' && PV;
 const stage = p => { const s = STAT[p.status] ? p.status : 'planned'; return `<div class="stage"><b class="${s}">${STAT[s]}</b>${esc(p.stage)}</div>`; };
 set('proj', (main ? `<article class="feat${hasMini ? '' : ' solo'}"><div class="ftext">${stage(main)}<h3>${esc(main.name)}</h3><p>${esc(main.what)}</p>
     ${main.learned ? `<p><strong>What I'm learning:</strong> ${esc(main.learned)}</p>` : ''}${tags(main)}${links(main)}</div>
-    ${hasMini ? `<div class="mini"><svg viewBox="0 0 ${PV.w} ${PV.h}" role="group" aria-label="A few titles from the explorer">${PV.b.map(([n, id, g, r, x, y, k, f]) => { const w = lines(n, f ? k : k - 5), top = f === 2, q = k * .72; return `<a href="explorer/#${id}" aria-label="${esc(n)}. ${top ? 'My all-time favourite' : f ? 'One of my favourites' : 'Try next'}"><g class="pb g${g}${top ? ' top' : ''}">${top ? `<circle class="halo" cx="${x}" cy="${y}" r="${k + 5}"/>` : f ? '' : `<circle class="ring" cx="${x}" cy="${y}" r="${k}"/>`}<circle class="fill" cx="${x}" cy="${y}" r="${f ? k : k - 5}"/>${top ? `<text class="big" x="${x}" y="${y + 1}">${esc(n)}</text><text class="all" x="${x}" y="${y + 21}">My all-time</text><text class="all" x="${x}" y="${y + 38}">favourite</text>` : w.map((s, i) => `<text x="${x}" y="${y + (i - (w.length - 1) / 2) * 16 + 5}">${esc(s)}</text>`).join('')}${f ? `<g transform="translate(${top ? x : x + q} ${top ? y - 34 : y - q}) scale(${top ? 1.5 : 1})">${top ? '' : '<circle r="11" fill="#170d2b"/>'}<path class="st" d="M0-7.500 2.200-2.600 7.500-2.100 3.500 1.400 4.700 6.600 0 3.800-4.700 6.600-3.500 1.400-7.500-2.100-2.200-2.600z"/></g>` : ''}</g></a>`; }).join('')}</svg>
+    ${hasMini ? `<div class="mini"><svg viewBox="0 0 ${PV.w} ${PV.h}" role="group" aria-label="A few titles from the explorer">${PV.b.map(([n, id, g, r, x, y, k, f]) => { const w = lines(n, f ? k : k - 5), top = f === 2, q = k * .72; return `<a href="explorer/#${id}" aria-label="${esc(n)}${top ? '' : '.'} ${top ? 'My all-time favourite' : f ? 'One of my favourites' : 'Try next'}"><g class="pb g${g}${top ? ' top' : ''}">${top ? `<circle class="halo" cx="${x}" cy="${y}" r="${k + 5}"/>` : f ? '' : `<circle class="ring" cx="${x}" cy="${y}" r="${k}"/>`}<circle class="fill" cx="${x}" cy="${y}" r="${f ? k : k - 5}"/>${top ? `<text class="big" x="${x}" y="${y + 1}">${esc(n)} </text><text class="all" x="${x}" y="${y + 21}">My all-time </text><text class="all" x="${x}" y="${y + 38}">favourite</text>` : w.map((s, i) => `<text x="${x}" y="${y + (i - (w.length - 1) / 2) * 16 + 5}">${esc(s)} </text>`).join('')}${f ? `<g transform="translate(${top ? x : x + q} ${top ? y - 34 : y - q}) scale(${top ? 1.5 : 1})">${top ? '' : '<circle r="11" fill="#170d2b"/>'}<path class="st" d="M0-7.500 2.200-2.600 7.500-2.100 3.500 1.400 4.700 6.600 0 3.800-4.700 6.600-3.500 1.400-7.500-2.100-2.200-2.600z"/></g>` : ''}</g></a>`; }).join('')}</svg>
       <p class="how"><span><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><path class="st" d="M0-7.500 2.200-2.600 7.500-2.100 3.500 1.400 4.700 6.600 0 3.800-4.700 6.600-3.500 1.400-7.500-2.100-2.200-2.600z"/></svg>My favourites</span> <span><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle class="ring" r="6"/></svg>What the explorer and I would try next</span></p></div>` : ''}</article>` : '') +
   `<div class="more">${PR.filter(p => p !== main).map(p => p.status === 'soon'
     ? `<article class="pcard soon"><div class="stage">${esc(p.stage)}</div><h3>${esc(p.name)}</h3><p>${esc(p.what)}</p></article>`
@@ -359,7 +363,7 @@ function mission(id) {
   if (done.includes(id)) return; done.push(id); try { localStorage.setItem('missions', done.join(',')); } catch (e) {}
   showGoals(); objective(); const all = done.length === GOALS.length;
   toast(all ? 'All missions complete' : 'Mission complete', all ? 'Look up' : done.length === 4 ? `${DOG} earned his shades` : GOALS.find(g => g[0] === id)[2]);
-  if (done.length === 4 || all) { cool = 5; happyT = 5; } if (all) { show = 4.5; setTimeout(() => { if (window.PARTY) window.PARTY.open(); }, 1900); }
+  if (done.length === 4 || all) { cool = 5; happyT = 5; } if (all) { show = 4.5; need('party'); setTimeout(() => need('party').then(() => window.PARTY.open(), () => {}), 1900); }
 }
 let show = 0, showT = 0;
 /* panels: one open at a time, closed by the cross, Escape or a click outside */
@@ -368,7 +372,7 @@ function openPanel(id) { for (const p of ['mpanel', 'vpanel', 'fmpanel']) { $(p)
 for (const p of ['mpanel', 'vpanel', 'fmpanel']) $(p).querySelector('.x').addEventListener('click', () => openPanel(''));
 $('mbtn').addEventListener('click', () => openPanel(openP === 'mpanel' ? '' : 'mpanel'));
 document.addEventListener('pointerdown', e => { if (openP && !e.target.closest('.mpanel,.util')) openPanel(''); });
-$('encore').addEventListener('click', () => { openPanel(''); window.PARTY.open(); });
+$('encore').addEventListener('click', () => { openPanel(''); need('party').then(() => window.PARTY.open(), late); });
 $('mreset').addEventListener('click', () => { done = []; gems = []; dug = false; try { localStorage.removeItem('missions'); localStorage.removeItem('gems'); } catch (e) {} showGoals(); showGems(); });
 
 /* hidden gems: only a riddle until found */
@@ -564,13 +568,16 @@ function playMode(v) {
 /* what to try next, in the corner */
 let objI = 0; function objective() { const left = GOALS.filter(g => !done.includes(g[0])), gl = GEMS.filter(g => !gems.includes(g[0])); const o = left.length ? ['Try this', left[objI % left.length][1]] : gl.length ? ['Hidden gem', gl[objI % gl.length][1]] : ['All done', 'The camp is yours']; $('obj').children[0].textContent = o[0]; $('obj').children[1].textContent = o[1]; $('obj').children[2].firstChild.style.width = Math.round(100 * (done.length + gems.length) / (GOALS.length + GEMS.length)) + '%'; }
 $('obj').addEventListener('click', () => { objI++; objective(); });
-$('goplay').addEventListener('click', () => playMode(true)); $('gocosy').addEventListener('click', () => { openPanel(''); window.COSY.open(); });
+$('goplay').addEventListener('click', () => playMode(true)); $('gocosy').addEventListener('click', () => { openPanel(''); need('cosy').then(() => window.COSY.open(), late); });
 $('vbtn').addEventListener('click', () => { if (root.classList.contains('play')) playMode(false); else openPanel(openP === 'vpanel' ? '' : 'vpanel'); });
 let wasFull = false; document.addEventListener('fullscreenchange', () => { const f = !!document.fullscreenElement; if (wasFull && !f && !paused) playMode(false); wasFull = f; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !paused) { if (openP) openPanel(''); else if (GM.on) GM.close(); else playMode(false); } });
 /* cosy mode and the ride borrow the cast, and the camp rests meanwhile */
 let paused = false, inView = true;
 function setRun(v) { if (v && !running) { running = true; last = 0; if (ac) ac.resume(); requestAnimationFrame(loop); } else if (!v && running) { running = false; keys.l = keys.r = false; radio(false); if (ac) ac.suspend(); } }
+const got = {}, VER = ((document.currentScript || {}).src || '').split('?')[1];
+const fetchJs = n => got[n] = got[n] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = `assets/${n}.js${VER ? '?' + VER : ''}`; s.onload = ok; s.onerror = () => { delete got[n]; s.remove(); no(new Error(n)); }; document.head.append(s); });
+const need = n => n === 'cosy' ? fetchJs('cosy') : fetchJs('cosy').then(() => fetchJs(n)), late = () => toast('That did not load', 'Check your connection and try again');   // the ride and the surprise borrow the cast from cosy.js
 window.CAMP = {HIKER, DOG: DOGSVG, BIKE: BIKESVG, name: DOG, site: S, pause(v) { paused = v; if (v) { openPanel(''); if (bike.on) ride(false); } setRun(!v && inView); }};
 
 /* ---------- main loop ---------- */
@@ -702,6 +709,12 @@ const ro = new ResizeObserver(() => layout()); ro.observe(svg);
 const io = new IntersectionObserver(es => { inView = es[0].isIntersecting; setRun(inView && !paused); }); io.observe(box);
 layout(); requestAnimationFrame(loop);
 if (location.hash === '#play') playMode(true);
+
+/* ---------- the big extras load when someone asks for them ----------
+   Each one opens itself if its address is in the link, such as /#ride. */
+if (/^#(cosy|display|sleep)/.test(location.hash)) need('cosy'); else if (location.hash === '#ride') need('ride'); else if (location.hash === '#bravo') need('party');
+document.addEventListener('click', e => { if (!window.RIDE && e.target.closest?.('a[href="#ride"], [data-ride]')) { e.preventDefault(); need('ride').then(() => window.RIDE.open(), late); } });
+for (const ev of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(ev, e => { const t = e.target.closest?.('a[href="#ride"], [data-ride], #gocosy, #vbtn'); if (t) need(t.id === 'gocosy' ? 'cosy' : 'ride').catch(() => {}); }, {passive: true});
 const greeting = () => { let seen = false; try { seen = !!localStorage.getItem('met'); localStorage.setItem('met', '1'); } catch (e) {} const h = new Date().getHours(); return line(h < 5 && Math.random() < .6 ? 'late' : seen ? 'back' : 'hello') || QUIPS[0]; };
 setTimeout(() => { if (bub.hidden && !drag) { say(hk, greeting()); waveT = 2; greetCd = 12; } }, 900);
 })();

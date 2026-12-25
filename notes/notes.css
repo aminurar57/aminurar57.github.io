@@ -1,0 +1,15 @@
+/* © 2026 Aminur (github.com/aminurar57). All rights reserved. See LICENSE. */
+/* notes.css: long reading, one column */
+.note{max-width:740px;margin:0 auto;padding:clamp(36px,6vw,76px) var(--pad) 90px;font-size:19px;line-height:1.65}
+.note h1{font:800 clamp(36px,5.500vw,60px)/1.04 var(--sans);letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance}
+.note .when{color:var(--sub);font-size:17px;margin-bottom:34px}
+.note h2{font-size:clamp(25px,3vw,31px);margin:46px 0 12px}
+.note p,.note li{max-width:none}.note ul{display:grid;gap:14px;margin:0 0 18px;padding-left:22px;list-style:disc}.note li::marker{color:var(--pk)}
+.note figure{margin:30px 0 34px;background:var(--card);border-radius:20px;padding:24px 24px 18px}.note figure svg{display:block;width:100%;height:auto;overflow:visible;font:700 18px var(--sans);fill:var(--ink)}
+.note figcaption{margin-top:14px;font-size:16px;line-height:1.5;color:var(--sub)}
+.note .bar{fill:#9d86d8}.note .hot{fill:var(--pk)}.note .v{font-weight:800}.note .s{font-size:15px;font-weight:500;fill:var(--sub)}.note .ref{stroke:var(--sub);stroke-width:2;stroke-dasharray:4 6;fill:none}.note .ax{stroke:var(--line);stroke-width:2}.note .ln{fill:none;stroke:var(--pk);stroke-width:4;stroke-linejoin:round}
+.note table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-variant-numeric:tabular-nums}.note th,.note td{text-align:left;padding:10px 0;border-bottom:2px solid var(--line)}.note th{font-size:16px;color:var(--sub)}
+.note .next{margin-top:44px;padding-top:24px;border-top:2px solid var(--line);font-weight:700}
+
+.note .by{color:var(--sub);font-size:16px}
+@media(max-width:560px){.note{font-size:18px}.note figure{padding:18px 14px 14px;margin-inline:-6px}.note figure svg{font-size:23px}.note .s{font-size:20px}}

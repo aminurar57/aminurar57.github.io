@@ -256,6 +256,7 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 
 .life div{background:var(--card);border-radius:20px;overflow:hidden}
 .life svg{display:block;width:100%;aspect-ratio:16/10}
 .life h3{margin:16px 20px 4px}
+.life p a{display:inline-block;padding:5px 0}
 .life p{color:var(--sub);font-size:16px;margin:0 20px 20px}
 
 /* contact */

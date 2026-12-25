@@ -23,13 +23,16 @@ Common edits:
 | Hide the bubble preview | delete the `mini: "bubbles"` line; `explorer/model/5_preview.py` picks the titles |
 | Move a skill on the route | change its month in `learning`; it sits under the `roadmap` stage that month falls in |
 | Add a new project | replace one of the `status: "soon"` placeholder blocks in `projects` |
+| Add a note of your own | copy a folder in `notes/`, change the words, and add a line to `notes` with `url: "notes/your-folder/"` |
 | Add a LinkedIn post | copy a line in `notes`, paste it at the top, and set `date`, `title`, `url` |
 | Add an email | set `links.email` (optional; it's visible to spam bots) |
 | Update skills | edit `toolkit` (in use) or `learning` (`[skill, "Mon YYYY"]`) |
 
 **Before every commit:** public or synthetic data only, and nothing from work beyond the job title.
 
-**If the page goes blank after an edit,** a comma or quote is probably missing in `content.js`. Open the browser console (F12) to see the line number, or revert the last commit on GitHub (History → … → Revert).
+**If you see "The camp is being tidied up" after an edit,** a comma or quote is missing in `content.js`. GitHub checks every change and emails you when something is wrong. The Actions tab names the line. Fix it there, or revert the last commit (History → … → Revert).
+
+To run the same check yourself: `node tools/check.mjs`.
 
 ## Controls and modes
 
@@ -56,7 +59,7 @@ loud/             the music visualizer: sound.js listens, scenes.js draws, loud.
 assets/site.css   design
 assets/fonts/     Hanken Grotesk and DM Mono, self-hosted (SIL Open Font License, see OFL.txt)
 favicon.svg       tab icon
-og.png            link preview image (1200×630)
+og.jpg            link preview image (1200×630)
 404.html          "page not found" page
 .nojekyll         tells GitHub Pages to serve the files as they are
 ```

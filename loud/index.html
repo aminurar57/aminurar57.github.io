@@ -10,17 +10,22 @@
 <meta property="og:title" content="Loud Colours">
 <meta property="og:description" content="A full-screen music visualizer that hears the beat.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://aminurar57.github.io/loud/">
+<link rel="canonical" href="https://aminurar57.github.io/loud/">
 <meta property="og:image" content="https://aminurar57.github.io/loud/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0618">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="loud.css?v=21">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="loud.css?v=22">
 </head>
 <body>
+<main>
 <canvas id="cv" aria-label="Moving colours that follow the music" role="img"></canvas>
 <div id="dog" aria-hidden="true"></div>
 
-<main class="start" id="start">
+<div class="start" id="start">
   <div class="card">
     <a class="back" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
     <h1>Loud Colours</h1>
@@ -35,7 +40,7 @@
     <label class="calmrow"><input type="checkbox" id="calm0"><span><b>Calm mode.</b> This has fast motion and pulsing light. If that can affect you, turn this on, or give it a miss.</span></label>
     <p class="fine">The sound is only used to draw the picture. It stays in your browser and is never sent anywhere.</p>
   </div>
-</main>
+</div>
 <input type="file" id="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.flac,.ogg,.wav" multiple hidden>
 
 <div class="top ui" id="top" hidden>
@@ -70,14 +75,16 @@
   <label class="ck"><input type="checkbox" id="c-dog"><span>Grumpy listens too</span></label>
   <label class="ck"><input type="checkbox" id="c-calm"><span>Calm mode</span></label>
   <div class="two"><button type="button" class="tb" id="shot">Save a picture</button><button type="button" class="tb" id="rec">Record 15 seconds</button></div>
+  <button type="button" class="tb wide" id="share">Copy a link to this look</button>
   <p class="fine" id="msg" role="status"></p>
   <h2>Music</h2><div class="chips" id="src"></div>
   <p class="keys"><kbd>←</kbd><kbd>→</kbd> scene <kbd>R</kbd> surprise me <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p>
 </aside>
 <div class="drop" id="drop" hidden><b>Drop your songs</b></div>
-<script src="grumpy.js?v=21"></script>
-<script src="sound.js?v=21"></script>
-<script src="scenes.js?v=21"></script>
-<script src="loud.js?v=21"></script>
+</main>
+<script src="grumpy.js?v=22"></script>
+<script src="sound.js?v=22"></script>
+<script src="scenes.js?v=22"></script>
+<script src="loud.js?v=22"></script>
 </body>
 </html>

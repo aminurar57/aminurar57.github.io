@@ -20,9 +20,17 @@ const WT = T.map(weight);
 let mode = 'near', kind = 'both', focus = 0, only = -1, hover = -1, W = 0, H = 0, dpr = 1;
 const fits = i => (kind === 'both' || (kind === 'series') === !!T[i][KIND]);
 
+/* The matches come in parts of 230 titles, and each part loads when it's first needed. */
+const PART = D.part, NEAR = {}, asked = {}, VER = ((document.currentScript || {}).src || '').split('?')[1], lists = i => { const p = NEAR[Math.floor(i / PART)]; return p && p[0][i % PART]; };
+let failed = false, soon = 0;
+window.FXN = (k, p) => { NEAR[k] = p; clearTimeout(soon); soon = setTimeout(arrived, 0); };
+function need(ids) { let all = true; for (const i of ids) { const k = Math.floor(i / PART); if (NEAR[k]) continue; all = false; if (asked[k]) continue; asked[k] = 1; const s = document.createElement('script'); s.src = `near/${k}.js${VER ? '?' + VER : ''}`; s.onerror = () => { asked[k] = 0; failed = true; if (mode !== 'map') panel(); }; document.head.append(s); } return all; }
+function arrived() { failed = false; if (mode === 'fav' ? need([...STARS, ...HEARTS]) : need([focus])) { if (!fresh) return; fresh = false; layout(); panel(true); } }
+let fresh = false;
 function neighbours(i, k = 14) {
-  const pack = a => { const o = []; for (let j = 0; j < a.length; j += 3) o.push({i: a[j], s: a[j+1], w: D.why[a[j+2]]}); return o; };
-  const f = pack(D.n[i][0]), s = pack(D.n[i][1]);
+  const both = lists(i); if (!both) { fresh = true; need([i]); return []; }
+  const W2 = NEAR[Math.floor(i / PART)][1], pack = a => { const o = []; for (let j = 0; j < a.length; j += 3) o.push({i: a[j], s: a[j+1], w: W2[a[j+2]]}); return o; };
+  const f = pack(both[0]), s = pack(both[1]);
   if (kind === 'film') return f; if (kind === 'series') return s;
   // "Both" always keeps a few of the other kind, or series would rarely appear next to a film
   const own = T[i][KIND] ? s : f, other = T[i][KIND] ? f : s;
@@ -95,7 +103,7 @@ function layoutFav() {
   const all = [...new Set([...STARS, ...HEARTS])].filter(fits).sort((a, b) => WT[b] - WT[a]), keep = new Set(all), raw = i => 34 + 30 * WT[i], u = clamp(Math.sqrt(.5 * W * H / Math.max(1, all.reduce((s, i) => s + 3.1416 * raw(i) ** 2, 0))), .5, Math.min(W, H) * .2 / 64), asp = clamp(W / H, .7, 1.9);
   for (const [i, b] of near) if (!keep.has(i)) b.out = true;
   all.forEach((i, k) => { const a = k * 2.39996, d = 78 * u * Math.sqrt(k), tx = W / 2 + Math.cos(a) * d * Math.sqrt(asp), ty = H / 2 + Math.sin(a) * d / Math.sqrt(asp); let b = near.get(i); if (!b) { b = {i, x: W / 2 + (tx - W / 2) * .2, y: H / 2 + (ty - H / 2) * .2, vx: 0, vy: 0, r: 2, a: 0}; near.set(i, b); } Object.assign(b, {tx, ty, R: raw(i) * u, out: false}); });
-  links = []; const src = HEARTS.size ? HEARTS : STARS, sum = new Map(); for (const i of src) for (const a of D.n[i]) for (let j = 0; j < a.length; j += 3) if (!STARS.has(a[j]) && !HEARTS.has(a[j]) && fits(a[j])) { const o = sum.get(a[j]) || {i: a[j], s: 0, from: [i, 0]}; o.s += a[j+1] + 6; if (a[j+1] > o.from[1]) o.from = [i, a[j+1]]; sum.set(a[j], o); }
+  links = []; const src = HEARTS.size ? HEARTS : STARS, sum = new Map(); if (!need([...STARS, ...HEARTS])) fresh = true; for (const i of src) for (const a of lists(i) || []) for (let j = 0; j < a.length; j += 3) if (!STARS.has(a[j]) && !HEARTS.has(a[j]) && fits(a[j])) { const o = sum.get(a[j]) || {i: a[j], s: 0, from: [i, 0]}; o.s += a[j+1] + 6; if (a[j+1] > o.from[1]) o.from = [i, a[j+1]]; sum.set(a[j], o); }
   taste = [...sum.values()].sort((a, b) => b.s - a.s).slice(0, 10); wake(260);
 }
 function stepNear() {
@@ -202,7 +210,7 @@ function panelFav() {
   if (mine.length) list("Aminur's", mine, i => row(i, ''));
   p.replaceChildren(...out); p.scrollTop = 0;
 }
-function panel() {
+function panel(keep) {
   if (mode === 'fav') { panelFav(); return; }
   const t = T[focus], p = $('panel'), top = el('h2', '', t[TITLE]), out = [top, el('p', '', t[ABOUT] ? t[ABOUT][0].toUpperCase() + t[ABOUT].slice(1) : `${t[YEAR]} ${kindName(t)}`)];
   const s = el('div', 'score'); if (t[RATE] != null) s.append(el('b', '', t[RATE].toFixed(1)), el('span', '', 'out of 10. From ' + D.sources[t[SRC]])); else s.append(el('span', '', `No openly licensed rating, so its bubble shows how widely known it is: more than ${t[FAME]}% of the ${t[KIND] ? 'series' : 'films'} here.`)); out.push(s);
@@ -214,7 +222,7 @@ function panel() {
   out.push(el('h3', '', kind === 'series' ? 'Closest series' : kind === 'film' ? 'Closest films' : 'Closest films and series'));
   const ul = el('ol', 'nb'); for (const n of links) { const x = T[n.i], li = el('li'), q = el('button'); q.type = 'button'; q.dataset.i = n.i; q.append(el('i', 'g' + x[GROUP]), el('b', '', x[TITLE]), el('em', x[RATE] == null ? 'no' : '', x[RATE] == null ? String(x[YEAR]) : x[RATE].toFixed(1)), el('small', '', `${STARS.has(n.i) ? '★ ' : ''}${HEARTS.has(n.i) ? '♥ ' : ''}${kind === 'both' ? (x[KIND] ? 'Series. ' : 'Film. ') : ''}${n.w}`));
     q.addEventListener('mouseenter', () => { if (mode === 'near') setHover(n.i); }); q.addEventListener('mouseleave', () => setHover(-1)); q.addEventListener('focus', () => { if (mode === 'near') setHover(n.i); }); q.addEventListener('blur', () => setHover(-1)); q.addEventListener('click', () => open(n.i)); li.append(q); ul.append(li); }
-  out.push(ul); const kf = p.contains(document.activeElement); p.replaceChildren(...out); p.scrollTop = 0; if (kf) p.focus({preventScroll: true});
+  if (!lists(focus)) out.push(el('p', '', failed ? "The matches didn't load. Check your connection and try again." : 'Finding the closest matches…')); out.push(ul); const kf = p.contains(document.activeElement); p.replaceChildren(...out); if (!keep) p.scrollTop = 0; if (kf) p.focus({preventScroll: true});
 }
 function open(i, push = true) {
   if (mode === 'fav') { view('near', i, push); return; }
@@ -268,5 +276,7 @@ const byHash = () => { const i = T.findIndex(t => '#' + t[ID] === location.hash)
 addEventListener('popstate', () => { if (location.hash === '#favourites') { view('fav', null, false); return; } const i = byHash(); if (i >= 0) open(i, false); else if (!location.hash) open(first, false); });
 const first = Math.max(0, T.findIndex(t => t[TITLE] === 'Interstellar'));
 open(byHash() >= 0 ? byHash() : first, false); if (location.hash === '#favourites') view('fav', null, false);
+/* once the first picture is up, fetch the rest quietly so every tap is instant */
+if (!(navigator.connection && navigator.connection.saveData)) { let k = 0; const next = () => { if (k * PART < N) { need([k++ * PART]); setTimeout(next, 260); } }; addEventListener('load', () => setTimeout(next, 2500)); }
 window.__fx = {get near() { return near; }, get shown() { return shown; }, get state() { return {mode, kind, focus, hover, title: T[focus][TITLE]}; }};
 })();

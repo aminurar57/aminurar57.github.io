@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Similarity search is simple. Good recommendations aren’t. | Aminur</title>
+<meta name="description" content="I built a film explorer that finds the closest matches to anything you search. Here is how I checked whether they were any good.">
+<meta property="og:title" content="Similarity search is simple. Good recommendations aren’t.">
+<meta property="og:description" content="I built a film explorer that finds the closest matches to anything you search. Here is how I checked whether they were any good.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aminurar57.github.io/notes/recommendations/">
+<link rel="canonical" href="https://aminurar57.github.io/notes/recommendations/">
+<meta property="og:image" content="https://aminurar57.github.io/explorer/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3a1f63">
+<script src="../../assets/theme.js?v=22"></script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="stylesheet" href="../../assets/site.css?v=22">
+<link rel="stylesheet" href="../../notes/notes.css?v=22">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Similarity search is simple. Good recommendations aren’t.","description":"I built a film explorer that finds the closest matches to anything you search. Here is how I checked whether they were any good.","datePublished":"2026-12-25","url":"https://aminurar57.github.io/notes/recommendations/","author":{"@type":"Person","name":"Aminur","url":"https://aminurar57.github.io/"}}</script>
+</head>
+<body>
+<header class="nav"><div class="in"><a class="me" href="../../index.html#notes">Aminur</a></div></header>
+<main class="note">
+<h1>Similarity search is simple. Good recommendations aren’t.</h1>
+<p class="when">December 2026</p>
+<p>You love a film. What should you watch next? My <a href="../../explorer/">Film and Series Explorer</a> answers that with bubbles: search one of 4,594 titles, and its closest matches gather around it.</p>
+<p>Finding similar films turned out to be the easy half.</p>
+<h2>The easy half</h2>
+<p>Each title becomes lists of numbers, one list for each kind of clue: story, people, genre and setting. A word counts for more when few films share it. That’s TF-IDF. Then I measure the angle between two lists, which is cosine similarity. A small angle means the films have a lot in common.</p>
+<p>Both ideas are decades old, and scikit-learn does the maths in a few lines. The results looked great. That was the problem. Anything looks clever when you search for your own favourites.</p>
+<h2>The harder half: is it any good?</h2>
+<p>So I tested it against MovieLens, a public set of ratings from hundreds of real viewers. If someone liked a film, how often did they also like the 12 films I’d suggest next to it? I tuned on one half of the test films and kept the other 515 aside until the end.</p>
+<figure><svg viewBox="0 0 660 340" role="img" aria-labelledby="f1"><path class="ref" d="M382 0V308"/><text x="0" y="26">Most popular films</text><rect class="bar" x="190" y="8" width="104" height="26" rx="6"/><text class="v" x="304" y="27">0.54×</text><text x="0" y="70">Random films</text><rect class="bar" x="190" y="52" width="192" height="26" rx="6"/><text class="v" x="392" y="71">1.00×</text><text x="0" y="114">Story text only</text><rect class="bar" x="190" y="96" width="275" height="26" rx="6"/><text class="v" x="475" y="115">1.43×</text><text x="0" y="158">Same genres</text><rect class="bar" x="190" y="140" width="296" height="26" rx="6"/><text class="v" x="496" y="159">1.54×</text><text x="0" y="202">Same people</text><rect class="bar" x="190" y="184" width="334" height="26" rx="6"/><text class="v" x="534" y="203">1.74×</text><text x="0" y="246">This site</text><rect class="hot" x="190" y="228" width="371" height="26" rx="6"/><text class="v" x="571" y="247">1.93×</text><text x="0" y="290">Blend of all</text><rect class="bar" x="190" y="272" width="390" height="26" rx="6"/><text class="v" x="590" y="291">2.03×</text><text class="s" x="382" y="332" text-anchor="middle">1.00× is a random pick</text></svg><figcaption id="f1">How much more often people who liked a film also liked its 12 suggestions, compared with random films. Tested on 515 films.</figcaption></figure>
+<p>Three things stood out.</p>
+<ul>
+<li><strong>Popular isn’t personal.</strong> Suggesting the most popular films did worse than random, at 0.54 times. On this measure, a film that nearly everyone likes says little about you.</li>
+<li><strong>People beat plot.</strong> Sharing a director or cast (1.74) told me more than sharing a story (1.43).</li>
+<li><strong>The best score wasn’t the best list.</strong> The full blend reached 2.03, but it filled up with sequels and one director’s back catalogue. I capped both at four. The score dropped to 1.93, and the lists got more interesting. I kept the cap.</li>
+</ul>
+<h2>Where it still goes wrong</h2>
+<p>Search <em>3 Idiots</em> and you may meet <em>Naagin</em>, a series about a shape-shifting snake. The stated reason: both are romances. True, and no help at all. The model compares what titles are about. It can’t feel tone.</p>
+<p>Series are also untested, because MovieLens has almost none. Those matches rest on my judgement, and the explorer says so.</p>
+<h2>What I took from it</h2>
+<p>The model was the quick part. The test is what told me whether it worked.</p>
+<p class="next"><a href="../../explorer/">Try the explorer</a> and tell me the worst match you find. The <a href="https://github.com/aminurar57/aminurar57.github.io/tree/main/explorer">code and full results</a> are on GitHub.</p>
+<p class="by">Built with Claude as my coding partner.</p>
+</main>
+</body>
+</html>

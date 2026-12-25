@@ -167,7 +167,7 @@ window.SITE = {
       learned: "Turning sound into numbers with the Fourier transform, finding a beat and its tempo in live audio, and drawing on the graphics card.",
       stack: ["JavaScript", "WebGL", "Web Audio", "Signal processing"],
       img: "loud/card.jpg",     // a still from the project; delete this line to hide it
-      repo: "https://github.com/aminurar57/aminurar57.github.io/tree/main/loud", demo: "loud/", post: ""
+      repo: "https://github.com/aminurar57/aminurar57.github.io/tree/main/loud", demo: "loud/", post: "notes/beat/"
     },
     {
       stage: "Summit push",
@@ -249,8 +249,9 @@ window.SITE = {
      Newest first. url: a LinkedIn post, a blog, anything.
      Notes with url "" are listed under "In the works", without a date. */
   notes: [
+    { date: "2026-12", title: "How a web page hears a beat", url: "notes/beat/" },
+    { date: "2026-12", title: "Similarity search is simple. Good recommendations aren't.", url: "notes/recommendations/" },
     { date: "2027-01", title: "What ML courses never teach", url: "" },
-    { date: "2026-12", title: "Similarity search is simple. Good recommendations aren't.", url: "" },
     { date: "2026-12", title: "A model that is 99.8% accurate and still useless", url: "" },
     { date: "2026-11", title: "Why I'm learning machine learning in public", url: "" }
   ],

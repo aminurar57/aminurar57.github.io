@@ -103,7 +103,16 @@ for i, t in enumerate(T):
     r, src = R[i]
     rows.append([t["title"], t["year"], int(kind[i]), group(t), r, src, int(rank[i]), int(P[i, 0]), int(P[i, 1]), t.get("about", ""),
                  t.get("wiki", "").rsplit("/wiki/", 1)[-1], list(dict.fromkeys(short(l) for _, l in t.get("genre", []) if l not in HIDE and "lgbt" not in l.lower()))[:3], t["id"]])
-data = {"groups": [g for g, _ in GROUPS], "sources": SOURCES, "t": rows, "n": N, "why": list(reasons), "results": json.load(open(HERE / "results.json"))}
+# data.js holds what every visit needs. The matches go into near/, 230 titles to a file, and load when someone opens a title
+PART = 230
+reasons = list(reasons)
+(HERE.parent / "near").mkdir(exist_ok=True)
+for old in (HERE.parent / "near").glob("*.js"): old.unlink()
+for k in range(0, n, PART):
+    words, rows_ = {}, []
+    for pair in N[k:k + PART]: rows_.append([[v if m % 3 < 2 else words.setdefault(reasons[v], len(words)) for m, v in enumerate(lst)] for lst in pair])
+    (HERE.parent / "near" / f"{k // PART}.js").write_text(f"FXN({k // PART}," + json.dumps([rows_, list(words)], ensure_ascii=False, separators=(",", ":")) + ");\n")
+data = {"groups": [g for g, _ in GROUPS], "sources": SOURCES, "part": PART, "t": rows, "results": json.load(open(HERE / "results.json"))}
 (HERE.parent / "data.js").write_text("window.FX=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print("titles", n, "| rated films", sum(r is not None and not k for (r, _), k in zip(R, kind)), "of", int((~kind).sum()),
       "| rated series", sum(r is not None and bool(k) for (r, _), k in zip(R, kind)), "of", int(kind.sum()), "| reasons", len(reasons))
