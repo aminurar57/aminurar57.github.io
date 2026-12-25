@@ -14,11 +14,11 @@
 <link rel="canonical" href="https://aminurar57.github.io/drive/">
 <meta property="og:image" content="https://aminurar57.github.io/drive/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#130c26">
+<meta name="theme-color" content="#0e1621">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="drive.css?v=27">
+<link rel="stylesheet" href="drive.css?v=28">
 </head>
 <body class="pre">
 <canvas id="c" tabindex="-1" aria-label="The road ahead" role="img"></canvas>
@@ -26,11 +26,12 @@
 
 <main class="start" id="start">
   <a class="back" id="back" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
-  <h1>Loud Miles</h1>
-  <p class="lead">A road with no end, and Loud Colours on the dashboard.</p>
-  <div class="go"><button type="button" class="big" id="drive" disabled>Loading the road</button><button type="button" class="big alt" id="ride" disabled>Let the car drive</button></div>
-  <div class="quick" id="quick" role="group" aria-label="Where to"></div>
-  <label class="calm"><input type="checkbox" id="calm0"><span><b>Calm mode.</b> Softens the pulsing lights. Use it if flashing can affect you.</span></label>
+  <div class="name"><h1>Loud Miles</h1>
+  <p class="lead">An endless road, with your music on the dashboard.</p></div>
+  <div class="stops" id="quick" role="group" aria-label="Where to"></div>
+  <p class="note" id="note"></p>
+  <div class="go"><button type="button" class="big" id="drive" disabled>Loading the road</button><button type="button" class="big alt" id="ride" disabled>Let the car drive</button>
+  <label class="calm"><input type="checkbox" id="calm0"><span>Calm mode<small>Softer lights. Use it if flashing can affect you.</small></span></label></div>
   <p class="err" id="err" role="alert"></p>
 </main>
 
@@ -41,6 +42,9 @@
   <button type="button" class="big alt" id="s-menu">Loud Miles start page</button>
   <a class="big dark" id="s-home" href="../index.html#projects">Back to Aminur's site</a>
 </div></div>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<div class="place" id="place" aria-hidden="true"><b></b><span></span></div>
+<div class="fps" id="fps" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <section class="hud" id="hud" hidden aria-label="Driving">
   <div class="speed"><b id="spd">0</b><span id="unit">km/h</span></div>
@@ -66,19 +70,19 @@
 <input type="file" id="pic" accept="image/*" hidden>
 <div class="help" id="help" hidden></div>
 
-<script src="vendor/three.min.js?v=27"></script>
-<script src="../loud/sound.js?v=27"></script>
-<script src="../loud/scenes.js?v=27"></script>
-<script src="../loud/moods.js?v=27"></script>
-<script src="../loud/words.js?v=27"></script>
-<script src="js/loud-engine.js?v=27"></script>
-<script src="js/road.js?v=27"></script>
-<script src="js/world.js?v=27"></script>
-<script src="js/cars.js?v=27"></script>
-<script src="js/drive.js?v=27"></script>
-<script src="js/fx.js?v=27"></script>
-<script src="js/screen.js?v=27"></script>
-<script src="js/noise.js?v=27"></script>
-<script src="js/main.js?v=27"></script>
+<script src="vendor/three.min.js?v=28"></script>
+<script src="../loud/sound.js?v=28"></script>
+<script src="../loud/scenes.js?v=28"></script>
+<script src="../loud/moods.js?v=28"></script>
+<script src="../loud/words.js?v=28"></script>
+<script src="js/loud-engine.js?v=28"></script>
+<script src="js/road.js?v=28"></script>
+<script src="js/world.js?v=28"></script>
+<script src="js/cars.js?v=28"></script>
+<script src="js/drive.js?v=28"></script>
+<script src="js/fx.js?v=28"></script>
+<script src="js/screen.js?v=28"></script>
+<script src="js/noise.js?v=28"></script>
+<script src="js/main.js?v=28"></script>
 </body>
 </html>
