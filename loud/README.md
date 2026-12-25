@@ -80,11 +80,13 @@ A flash check keeps the big changes of light under three a second in Party. In C
 
 ## Bougainvillea
 
-One branch, one sun, still water. Pick sunset, sunrise, day or moonlight, or let a slow day pass. The weather can be clear, cloudy, misty, rainy, snowy or breezy. A link like `/loud/#scene=bougainvillea&time=sunrise&weather=mist` opens it ready.
+A branch in flower over still water, one soft branch behind it, a few blossoms by the lens, and hills far away. Pick sunset, sunrise, day or moonlight, or let a slow day pass. The weather can be clear, cloudy, misty, rainy, snowy or breezy. A link like `/loud/#scene=bougainvillea&time=sunrise&weather=mist` opens it ready.
 
 The music touches it lightly: the glow round the sun breathes with the bass, the water glints with the high notes, each note of the tune warms a few petals and leaves one small ring on the water, the branch nods with the beat, and now and then one petal lets go on the first beat of a bar.
 
-The branch was modelled and rendered in Blender by a script (`tools/bougainvillea.py`), once in the light of the sky and once with a low sun behind it. `garden.js` mixes the two in the colours of the hour. The clouds were simulated in three dimensions (`tools/clouds.c`) and are lit by the same sun, and each small wave mirrors the piece of sky it leans towards.
+Move the pointer and the picture leans a little, near things more than far ones. Touch the flowers and a petal or two let go. Touch the water and it answers with a ring.
+
+The flowers were modelled and rendered in Blender by a script (`tools/bougainvillea.py`): three papery bracts to a bloom, each with its own veins, crumple and shade, once in the light of the sky and once with a low sun behind them. `garden.js` mixes the two in the colours of the hour, and mirrors the branch in the water. The clouds were simulated in three dimensions (`tools/clouds.c`) and are lit by the same sun, and each small wave mirrors the piece of sky it leans towards.
 
 ## Limits
 
