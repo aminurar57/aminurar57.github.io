@@ -175,6 +175,16 @@ window.SITE = {
       repo: "https://github.com/aminurar57/aminurar57.github.io/tree/main/loud", demo: "loud/", post: "notes/beat/"
     },
     {
+      stage: "The long way round",
+      status: "live",
+      name: "Loud Miles",
+      what: "An endless 3D drive with Loud Colours on the dashboard. The car's screen really works, the roadside lights follow the beat, and the autopilot tells you why it does what it does. Pick from six places and five cars, one of them far too fast. Grumpy rides on the dashboard.",
+      learned: "How drivers keep their distance in traffic, how a car steers itself along a path, why tyres let go, and testing it all on hundreds of simulated kilometres.",
+      stack: ["JavaScript", "three.js", "WebGL", "Simulation"],
+      img: "drive/card.jpg",
+      repo: "https://github.com/aminurar57/aminurar57.github.io/tree/main/drive", demo: "drive/", post: ""
+    },
+    {
       stage: "Summit push",
       status: "soon",
       name: "Coming in 2027",

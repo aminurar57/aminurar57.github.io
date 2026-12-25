@@ -3,7 +3,7 @@
 (() => {
 'use strict';
 if (!window.SITE) {   // content.js has a typing mistake, so say hello anyway
-  document.getElementById('main').innerHTML = '<section class="light"><div class="in"><h1>Aminur</h1><p class="sub">The camp is being tidied up. It should be back shortly.</p><p><a class="btn solid" href="https://www.linkedin.com/in/aminurar57/">LinkedIn</a> <a class="btn" href="explorer/">Film and Series Explorer</a> <a class="btn" href="loud/">Loud Colours</a></p></div></section>'; document.getElementById('nav').hidden = true;
+  document.getElementById('main').innerHTML = '<section class="light"><div class="in"><h1>Aminur</h1><p class="sub">The camp is being tidied up. It should be back shortly.</p><p><a class="btn solid" href="https://www.linkedin.com/in/aminurar57/">LinkedIn</a> <a class="btn" href="explorer/">Film and Series Explorer</a> <a class="btn" href="loud/">Loud Colours</a> <a class="btn" href="drive/">Loud Miles</a></p></div></section>'; document.getElementById('nav').hidden = true;
   console.error('content.js did not load. The line above this one shows where the mistake is: usually a missing comma or quote.'); return;
 }
 const S = window.SITE;

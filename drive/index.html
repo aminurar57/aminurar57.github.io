@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Loud Miles by Aminur</title>
+<meta name="description" content="An endless drive with a working car screen, traffic, an autopilot that explains itself, and lights that follow the music.">
+<meta property="og:title" content="Loud Miles">
+<meta property="og:description" content="An endless 3D drive, with a music visualizer on the dashboard and lights that follow the beat.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aminurar57.github.io/drive/">
+<link rel="canonical" href="https://aminurar57.github.io/drive/">
+<meta property="og:image" content="https://aminurar57.github.io/drive/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#130c26">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="drive.css?v=26">
+</head>
+<body class="pre">
+<canvas id="c" tabindex="-1" aria-label="The road ahead" role="img"></canvas>
+<div id="fade" aria-hidden="true"></div>
+
+<main class="start" id="start">
+  <a class="back" id="back" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
+  <h1>Loud Miles</h1>
+  <p class="lead">A road with no end, and Loud Colours on the dashboard.</p>
+  <div class="go"><button type="button" class="big" id="drive" disabled>Loading the road</button><button type="button" class="big alt" id="ride" disabled>Let the car drive</button></div>
+  <div class="quick" id="quick" role="group" aria-label="Where to"></div>
+  <label class="calm"><input type="checkbox" id="calm0"><span><b>Calm mode.</b> Softens the pulsing lights. Use it if flashing can affect you.</span></label>
+  <p class="err" id="err" role="alert"></p>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<section class="hud" id="hud" hidden aria-label="Driving">
+  <div class="speed"><b id="spd">0</b><span id="unit">km/h</span></div>
+  <div class="why"><button type="button" id="apb" aria-pressed="false">Autopilot</button><span id="why"></span></div>
+</section>
+<nav class="dock" id="dock" hidden aria-label="Controls">
+  <button type="button" id="b-view" aria-label="Change view"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><span>View</span></button>
+  <button type="button" id="b-screen" aria-label="Look at the car screen"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM9 21h6M7 14v-3M10.300 14V8M13.700 14v-4M17 14v-2"/></svg><span>Screen</span></button>
+  <button type="button" id="b-play" aria-label="Play or pause the music"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span>Music</span></button>
+  <button type="button" id="b-photo" aria-label="Save a picture"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="8.500" r="1.300"/></svg><span>Photo</span></button>
+  <button type="button" id="b-opt" aria-expanded="false" aria-controls="sheet" aria-label="Garage and settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Garage</span></button>
+  <button type="button" id="b-full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full</span></button>
+</nav>
+<div class="pads" id="pads" hidden>
+  <div class="l"><button type="button" data-k="left" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-k="right" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="r"><button type="button" data-k="down">Brake</button><button type="button" data-k="up" class="gas">Go</button></div>
+</div>
+<aside class="sheet" id="sheet" hidden aria-label="Garage and settings">
+  <header><div class="tabs" id="tabs" role="tablist"></div><button type="button" id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="body" id="body"></div>
+</aside>
+<input type="file" id="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.flac,.ogg,.wav,.lrc" multiple hidden>
+<input type="file" id="pic" accept="image/*" hidden>
+<div class="help" id="help" hidden></div>
+
+<script src="vendor/three.min.js?v=26"></script>
+<script src="../loud/sound.js?v=26"></script>
+<script src="../loud/scenes.js?v=26"></script>
+<script src="../loud/moods.js?v=26"></script>
+<script src="../loud/words.js?v=26"></script>
+<script src="js/loud-engine.js?v=26"></script>
+<script src="js/road.js?v=26"></script>
+<script src="js/world.js?v=26"></script>
+<script src="js/cars.js?v=26"></script>
+<script src="js/drive.js?v=26"></script>
+<script src="js/fx.js?v=26"></script>
+<script src="js/screen.js?v=26"></script>
+<script src="js/noise.js?v=26"></script>
+<script src="js/main.js?v=26"></script>
+</body>
+</html>
