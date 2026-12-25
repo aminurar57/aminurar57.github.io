@@ -78,5 +78,5 @@ input[type=text],textarea{width:100%;min-height:46px;border:2px solid #7d6ba8;bo
 /* the Bougainvillea theme */
 .way.rose{width:100%;margin-top:8px;background:#b50f6b;color:#fff}.way.rose span{color:#ffe3f0}.way.rose:hover{background:#cb1a7c}.way.rose[aria-pressed=true]{background:#ffd9ea;color:#4a0a30}.way.rose[aria-pressed=true] span{color:#6d1c4a}
 #skybox>h2:first-child{margin-top:4px}#skybox .say{margin:12px 0 0}
-.blooms button::before{content:"";display:inline-block;width:14px;height:14px;margin:0 8px -1px 0;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:var(--b)}.b0{--b:#e3168a}.b1{--b:#ff5a4e}.b2{--b:#fbeef2}.b3{--b:#ffab1f}.b4{--b:#a04be0}.b5{--b:linear-gradient(90deg,#f0258f 50%,#ffb52e 50%)}.blooms [aria-pressed=true].b2{--b:#e6bccb}
+.still #dog,.still .gx{display:none}
 @media(max-width:700px){.dock.sky>b{width:21vw}.dock.sky #skyb{width:40px}}

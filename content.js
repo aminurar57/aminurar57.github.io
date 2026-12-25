@@ -168,7 +168,7 @@ window.SITE = {
       stage: "The climb",
       status: "live",
       name: "Loud Colours",
-      what: "Remember media players that danced to your songs? This one fills the whole screen. It listens through the mic, to a browser tab or to your own files, finds the beat, guesses the mood, and draws one of 38 scenes around it, from laser shows to a lakeside swing under bougainvillea, with sunrise, sunset and every kind of weather. It plays YouTube links too, and your words can dance along. Grumpy brings headphones.",
+      what: "Remember media players that danced to your songs? This one fills the whole screen. It listens through the mic, to a browser tab or to your own files, finds the beat, guesses the mood, and draws one of 36 scenes around it, from laser shows to a bougainvillea branch over still water at sunset. It plays YouTube links too, and your words can dance along. Grumpy brings headphones.",
       learned: "Turning sound into numbers with the Fourier transform, finding a beat and its tempo in live audio, and drawing on the graphics card.",
       stack: ["JavaScript", "WebGL", "Web Audio", "Signal processing"],
       img: "loud/card.jpg",     // a still from the project; delete this line to hide it

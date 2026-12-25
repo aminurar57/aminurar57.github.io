@@ -1,0 +1,142 @@
+# © 2026 Aminur (github.com/aminurar57). All rights reserved. See LICENSE.
+# bougainvillea.py: models the branch in the Bougainvillea theme and renders its two pictures with Blender. The site doesn't need it to run.
+# pip install bpy numpy scipy pillow opencv-python-headless, then, in an empty folder:
+#   python3 bougainvillea.py res=2048 spp=128 out=B seed=21
+#   python3 bougainvillea.py kind=petal res=2048 spp=96 out=P seed=21
+#   python3 bougainvillea.py pack        (writes the two .webp files; copy them to loud/)
+import os, sys
+HERE=os.getcwd()
+if sys.argv[1:]==['pack']:
+    import numpy as np, cv2
+    from PIL import Image
+    for k,name in(('amb','sky'),('sun','sun')):
+        a=np.load(f'{HERE}/B_{k}.npy'); q=np.load(f'{HERE}/P_{k}.npy'); C=np.zeros((2048,2048,4),'f'); C[:1761]=cv2.resize(a,(2048,1761)); C[1776:2032]=q; C=C.clip(0,1); im=(np.concatenate([np.sqrt(C[...,:3]),C[...,3:]],2)*255+.5).astype('uint8')
+        Image.fromarray(im if k=='amb' else im[...,:3]).save(f'{HERE}/bougainvillea-{name}.webp',quality=88,method=6,exact=True)
+    sys.exit()
+import numpy as np
+from scipy.spatial import cKDTree
+from scipy.ndimage import gaussian_filter
+from PIL import Image
+def veins(N,seed,nv,cells,ang,tert):
+    r=np.random.default_rng(seed); y,x=np.mgrid[0:N,0:N]/(N-1.); y=1-y   # y: base 0 to tip 1, x: -1..1
+    s=(x-.5)*2
+    wob=gaussian_filter(r.normal(size=(N,N)),N/18); wob/=np.abs(wob).max(); wob2=gaussian_filter(r.normal(size=(N,N)),N/30); wob2/=np.abs(wob2).max()
+    a=np.abs(s+.02*wob); mid=np.exp(-(a/(.018*(1.25-y)))**2)
+    f=(y-ang*a**.85*(1-.25*y))*nv+.35*wob+np.where(s>0,.5,0)
+    d=np.abs(f-np.round(f)); fade=np.clip(1-a*.55,0,1)*np.clip((1-y)*3+.2,0,1)
+    side=np.exp(-(d/(.055*(1.15-a*.6)))**2)*fade
+    P=r.uniform(-.05,1.05,(cells,2)); q=np.stack([(x+.018*wob2).ravel(),(y+.018*wob).ravel()],1); dd,_=cKDTree(P).query(q,k=2); e=(dd[:,1]-dd[:,0]).reshape(N,N)
+    net=np.exp(-(e/(.0042))**2)*tert
+    v=np.clip(np.maximum(np.maximum(mid,side*.85),net),0,1)
+    return gaussian_filter(v,1.1)
+Image.fromarray((veins(1024,3,7,900,.62,.42)*255).astype('uint8')).save(HERE+'/v_bract.png')
+Image.fromarray((veins(1024,8,8,1300,.45,.3)*255).astype('uint8')).save(HERE+'/v_leaf.png')
+import bpy, math, random, sys, numpy as np
+from mathutils import Vector, Matrix, Quaternion
+A=dict(a.split('=') for a in sys.argv[1:]); RES=int(A.get('res',900)); SPP=int(A.get('spp',48)); PASS=A.get('pass','both'); OUT=A.get('out','t'); KIND=A.get('kind','branch')
+random.seed(int(A.get('seed',11))); R=random.uniform
+bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
+def mat(name): m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; n.clear(); return m,n,l
+def img(p): i=bpy.data.images.load(HERE+'/'+p); i.colorspace_settings.name='Non-Color'; return i
+def petal_mat():
+    m,n,l=mat('bract'); out=n.new('ShaderNodeOutputMaterial'); uv=n.new('ShaderNodeUVMap'); t=n.new('ShaderNodeTexImage'); t.image=img('v_bract.png'); l.new(uv.outputs[0],t.inputs[0])
+    at=n.new('ShaderNodeAttribute'); at.attribute_name='tone'; sep=n.new('ShaderNodeSeparateColor'); l.new(at.outputs['Color'],sep.inputs[0])
+    # tone.r: hue between deep magenta and warm pink; tone.g: brightness; uv.y: paler throat
+    ra=n.new('ShaderNodeValToRGB'); e=ra.color_ramp.elements; e[0].color=(.60,.012,.24,1); e[1].color=(.90,.070,.30,1); l.new(sep.outputs[0],ra.inputs[0])
+    sx=n.new('ShaderNodeSeparateXYZ'); l.new(uv.outputs[0],sx.inputs[0]); th=n.new('ShaderNodeMapRange'); th.inputs[1].default_value=.0; th.inputs[2].default_value=.42; th.inputs[3].default_value=.55; th.inputs[4].default_value=0; l.new(sx.outputs[1],th.inputs[0])
+    mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; l.new(th.outputs[0],mx.inputs[0]); l.new(ra.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(.90,.30,.42,1)
+    vd=n.new('ShaderNodeMix'); vd.data_type='RGBA'; vd.blend_type='MULTIPLY'; k=n.new('ShaderNodeMath'); k.operation='MULTIPLY'; k.inputs[1].default_value=.75; l.new(t.outputs[0],k.inputs[0]); l.new(k.outputs[0],vd.inputs[0]); l.new(mx.outputs[2],vd.inputs[6]); vd.inputs[7].default_value=(.55,.18,.42,1)
+    bu=n.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.35; bu.inputs['Distance'].default_value=.012; l.new(t.outputs[0],bu.inputs['Height'])
+    df=n.new('ShaderNodeBsdfDiffuse'); tr=n.new('ShaderNodeBsdfTranslucent'); gl=n.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.42
+    for q in(df,tr): l.new(vd.outputs[2],q.inputs['Color']); l.new(bu.outputs[0],q.inputs['Normal'])
+    l.new(bu.outputs[0],gl.inputs['Normal']); a=n.new('ShaderNodeMixShader'); a.inputs[0].default_value=.72; l.new(df.outputs[0],a.inputs[1]); l.new(tr.outputs[0],a.inputs[2]); b=n.new('ShaderNodeMixShader'); b.inputs[0].default_value=.035; l.new(a.outputs[0],b.inputs[1]); l.new(gl.outputs[0],b.inputs[2]); l.new(b.outputs[0],out.inputs[0]); return m
+def leaf_mat():
+    m,n,l=mat('leaf'); out=n.new('ShaderNodeOutputMaterial'); uv=n.new('ShaderNodeUVMap'); t=n.new('ShaderNodeTexImage'); t.image=img('v_leaf.png'); l.new(uv.outputs[0],t.inputs[0]); at=n.new('ShaderNodeAttribute'); at.attribute_name='tone'; sep=n.new('ShaderNodeSeparateColor'); l.new(at.outputs['Color'],sep.inputs[0])
+    ra=n.new('ShaderNodeValToRGB'); e=ra.color_ramp.elements; e[0].color=(.035,.095,.022,1); e[1].color=(.115,.20,.035,1); l.new(sep.outputs[0],ra.inputs[0]); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; k=n.new('ShaderNodeMath'); k.operation='MULTIPLY'; k.inputs[1].default_value=.6; l.new(t.outputs[0],k.inputs[0]); l.new(k.outputs[0],mx.inputs[0]); l.new(ra.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(.20,.30,.09,1)
+    bu=n.new('ShaderNodeBump'); bu.invert=True; bu.inputs['Strength'].default_value=.4; bu.inputs['Distance'].default_value=.012; l.new(t.outputs[0],bu.inputs['Height']); df=n.new('ShaderNodeBsdfDiffuse'); tr=n.new('ShaderNodeBsdfTranslucent'); gl=n.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.33
+    for q in(df,tr): l.new(mx.outputs[2],q.inputs['Color']); l.new(bu.outputs[0],q.inputs['Normal'])
+    l.new(bu.outputs[0],gl.inputs['Normal']); a=n.new('ShaderNodeMixShader'); a.inputs[0].default_value=.42; l.new(df.outputs[0],a.inputs[1]); l.new(tr.outputs[0],a.inputs[2]); b=n.new('ShaderNodeMixShader'); b.inputs[0].default_value=.06; l.new(a.outputs[0],b.inputs[1]); l.new(gl.outputs[0],b.inputs[2]); l.new(b.outputs[0],out.inputs[0]); return m
+def plain(name,c,tr=.0,rough=.7):
+    m,n,l=mat(name); out=n.new('ShaderNodeOutputMaterial'); df=n.new('ShaderNodeBsdfDiffuse'); df.inputs[0].default_value=(*c,1); t=n.new('ShaderNodeBsdfTranslucent'); t.inputs[0].default_value=(*c,1); a=n.new('ShaderNodeMixShader'); a.inputs[0].default_value=tr; l.new(df.outputs[0],a.inputs[1]); l.new(t.outputs[0],a.inputs[2]); l.new(a.outputs[0],out.inputs[0]); return m
+MB,ML,MS,MT,MF=petal_mat(),leaf_mat(),plain('stem',(.105,.052,.032)),plain('tube',(.62,.20,.24),.3),plain('star',(.95,.86,.62),.35); MG=plain('green',(.16,.13,.05))
+MATS=[MB,ML,MS,MT,MF,MG]
+V=[];F=[];UV=[];TN=[];MI=[]
+def patch(M,L,W,mi,cup,curl,rip,shape,tone,nu=14,nv=22):
+    """a petal or a leaf: y runs from base to tip, z is the inner face"""
+    b=len(V); p1,p2=R(0,6.28),R(0,6.28); pk=shape[0]/(shape[0]+shape[1]); mxw=pk**shape[0]*(1-pk)**shape[1]; asy=R(-.06,.06); tw=R(-.25,.25)
+    for j in range(nv+1):
+        t=j/nv; tt=min(max(t,.0015),.9985); w=W*(tt**shape[0]*(1-tt)**shape[1])/mxw
+        for i in range(nu+1):
+            s=i/nu*2-1; x=s*w*(1+asy*s); y=L*(t-.05*(abs(s)**1.7)*(1-t)*(1 if mi==0 else .5))
+            z=curl*L*math.sin(math.pi*.5*t)**2+cup*w*(abs(s)**1.6)+rip*L*(abs(s)**2.2)*(math.sin(t*8.5+p1+s*1.2)+.6*math.sin(t*15+p2-s))*math.sin(math.pi*min(1,t*1.1))-.06*w*math.exp(-(s*7)**2)
+            z+=tw*s*w*t; V.append(M@Vector((x,y,z))); UV.append((s*w/W*.5+.5,t)); TN.append(tone)
+    n=nu+1
+    for j in range(nv):
+        for i in range(nu): F.append((b+j*n+i,b+j*n+i+1,b+(j+1)*n+i+1,b+(j+1)*n+i)); MI.append(mi)
+def tube(pts,rad,mi,k=8,tone=(.5,.5,.5)):
+    b=len(V); up=Vector((.13,.31,.94)).normalized()
+    for i,p in enumerate(pts):
+        d=(pts[min(i+1,len(pts)-1)]-pts[max(i-1,0)]).normalized(); a=d.cross(up).normalized(); c=d.cross(a)
+        for q in range(k): th=q/k*2*math.pi; V.append(p+(a*math.cos(th)+c*math.sin(th))*rad(i/(len(pts)-1))); UV.append((q/k,i/len(pts))); TN.append(tone)
+    for i in range(len(pts)-1):
+        for q in range(k): F.append((b+i*k+q,b+i*k+(q+1)%k,b+(i+1)*k+(q+1)%k,b+(i+1)*k+q)); MI.append(mi)
+def frame(ax,roll=None):
+    ax=ax.normalized(); h=Vector((0,0,1)) if abs(ax.z)<.9 else Vector((1,0,0)); x=h.cross(ax).normalized(); z=x.cross(ax).normalized(); m=Matrix((x,ax,z)).transposed(); return m@Matrix.Rotation(R(0,6.28) if roll is None else roll,3,'Y')
+def basis(y,z):   # columns: x, y (length), z (inner face)
+    y=y.normalized(); z=(z-y*z.dot(y)).normalized(); x=y.cross(z); return Matrix((x,y,z)).transposed()
+def floret(p,ax,size,young=0):
+    m=frame(ax); op=math.radians(R(30,52)-16*young); hue=min(1,max(0,HUE+R(-.28,.28)))
+    for k in range(3):
+        th=k*2.0944+R(-.16,.16); rad=m@Vector((math.cos(th),0,math.sin(th))); a=m@Vector((0,1,0)); o=op+R(-.13,.13); y=a*math.cos(o)+rad*math.sin(o); inn=-rad*math.cos(o)+a*math.sin(o); L=size*R(.92,1.1)
+        M=Matrix.Translation(p+rad*size*.035)@basis(y,inn).to_4x4(); patch(M,L,L*R(.34,.41),0,R(.10,.32),-R(.02,.24),R(.016,.040),(.56,.80),(min(1,max(0,hue+R(-.12,.12))),R(0,1),0))
+    for k in range(3):   # the true flowers: a slim tube with a cream star
+        th=k*2.0944+.3; rad=m@Vector((math.cos(th),0,math.sin(th))); a=m@Vector((0,1,0)); d=(a+rad*R(.12,.34)).normalized(); l=size*R(.42,.58); q=p+rad*size*.05; pts=[q+d*l*i/5+rad*size*.02*math.sin(i/5*3) for i in range(6)]; tube(pts,lambda t:size*(.016+.012*t),3)
+        if R(0,1)<.72:
+            e=pts[-1]; f=frame(d); c=len(V); V.append(e+d*size*.004); UV.append((.5,.5)); TN.append((.5,.5,.5)); rr=size*R(.062,.082)
+            for i in range(20): r2=rr*(1 if i%4 in(0,1) else .74 if i%4==3 else .74); th2=i/20*6.283; V.append(e+f@Vector((math.cos(th2)*r2,size*.014,math.sin(th2)*r2))); UV.append((.5,.5)); TN.append((.5,.5,.5))
+            for i in range(20): F.append((c,c+1+i,c+1+(i+1)%20)); MI.append(4)
+def leaf(p,ax,size,face):
+    ax=ax.normalized(); st=p+ax*size*.22; tube([p,p+ax*size*.12+Vector((0,-.004,0)),st],lambda t:.007,5,6); M=Matrix.Translation(st)@basis(ax,face).to_4x4(); patch(M,size,size*R(.27,.33),1,R(.10,.34),-R(.05,.24),R(.004,.014),(.62,.86),(R(0,1),R(0,1),0))
+def bez(P,n):
+    P=[Vector(p) for p in P]; out=[]
+    for i in range(len(P)-1):
+        p0=P[max(i-1,0)];p1=P[i];p2=P[i+1];p3=P[min(i+2,len(P)-1)]
+        for k in range(n): t=k/n; out.append(.5*((2*p1)+(p2-p0)*t+(2*p0-5*p1+4*p2-p3)*t*t+(3*p1-p0-3*p2+p3)*t**3))
+    return out+[P[-1]]
+CAM=Vector((0,0,1)); HUE=.45
+def cluster(p,d,n,size,spread=1.):
+    """a spray of florets at the end of a short twig, facing out, down a little and towards us"""
+    for i in range(n):
+        a=Vector((R(-1,1),R(-1,1),R(-.35,1))).normalized(); ax=(d*.55*spread+a*.95+Vector((0,-.18,.30))).normalized(); q=p+ax*size*R(.18,.62)*(1 if n>1 else .3); tube([p,p+(q-p)*.5+Vector((0,-.012,0)),q],lambda t:.0075,5,6); floret(q,ax,size*R(.86,1.1),1 if R(0,1)<.14 else 0)
+def cane(P,r0,t0,nodes,sz,leaves,tipn,lng=(.16,.46)):
+    # a long arching cane: leafy near its base, flowering more and more towards the tip, which bends under the weight
+    global HUE
+    main=bez(P,16); N=len(main)-1; at=lambda t:main[min(N,int(t*N))]; dr=lambda t:(main[min(N,int(t*N)+1)]-main[max(0,int(t*N)-1)]).normalized(); tube(main,lambda t:(r0*(1-t)**.9+.006)*(1+.12*math.sin(t*61)+.08*math.sin(t*143+1)),2,10)
+    for k in range(nodes):
+        t=t0+(1-t0)*max(0,(k+R(-.25,.25))/nodes)**.85; t=min(max(t,t0),.99); d=dr(t); a=k*2.4+R(-.5,.5); sd=Vector((-d.y,d.x,0))*math.cos(a)+Vector((0,0,1))*math.sin(a)*.8; L=R(*lng)*(1.15-.5*t); o=at(t); m1=o+(d*.45+sd*.9)*L*.55; m2=o+(d*.8+sd*.95)*L+Vector((0,-.22*L-.03,0)); tw=bez([o,m1,m2],7); tube(tw,lambda u:.010*(1-u*.5),2,7); HUE=R(.2,.8); n=random.choice([2,3,3,4]); cluster(tw[-1],(tw[-1]-tw[-3]).normalized(),n,sz*R(.82,1.08),1.1)
+        if R(0,1)<.45: cluster(tw[len(tw)//2],sd,1,sz*R(.7,.9))
+        if R(0,1)<leaves: leaf(o,d*.5+sd*-.8+Vector((0,-.1,R(-.2,.4))),R(.22,.36),CAM*R(.3,1)+Vector((R(-.7,.7),R(.1,.9),0)))
+    HUE=.6; cluster(main[-1],dr(1),tipn,sz*.86,1.5)
+    for k in range(int(5*leaves+2)): t=t0*R(.25,1.05); d=dr(t); s_=1 if k%2 else -1; leaf(at(t),d*R(.4,.9)+Vector((-d.y,d.x,0))*s_*R(.5,1)+Vector((0,-.2,R(-.4,.5))),R(.26,.44),CAM*R(.4,1)+Vector((R(-.7,.7),R(.1,.8),0)))
+if KIND=='branch':
+    cane([(4.6,2.12,-.6),(3.5,2.12,-.35),(2.5,2.0,-.15),(1.55,1.58,.02),(.72,.92,.12),(.12,.12,.12),(-.22,-.80,.05)],.030,.40,17,.255,.5,5)
+    cane([(5.2,1.75,-2.0),(4.2,1.72,-1.9),(3.2,1.55,-1.8),(2.45,1.12,-1.65),(1.95,.42,-1.5),(1.75,-.32,-1.4)],.026,.46,11,.25,.4,4)
+    frameW,cx,cy=4.4,.86,.62; asp=.86
+else:   # single petals, turning as they fall
+    frameW,cx,cy,asp=8.,0,0,.125
+    for i in range(8):
+        th=i/8*math.pi*2; M=Matrix.Translation(Vector((-3.5+i,0,0)))@Matrix.Rotation(.5+.35*math.sin(th),4,'Z')@Matrix.Rotation(th*.5+.35,4,'X')@Matrix.Rotation(.5*math.cos(th),4,'Y')@Matrix.Translation(Vector((0,-.36,0))); random.seed(5); patch(M,.74,.27,0,.28,-.16,.02,(.56,.80),(.5,.5,0))
+me=bpy.data.meshes.new('b'); me.from_pydata(V,[],F); u=me.uv_layers.new(name='UVMap'); li=np.empty(len(me.loops),'i'); me.loops.foreach_get('vertex_index',li); u.data.foreach_set('uv',np.array(UV,'f')[li].ravel()); c=me.color_attributes.new('tone','FLOAT_COLOR','POINT'); c.data.foreach_set('color',np.c_[np.array(TN,'f'),np.ones(len(TN),'f')].ravel())
+for m in MATS: me.materials.append(m)
+me.polygons.foreach_set('material_index',MI); me.polygons.foreach_set('use_smooth',[True]*len(F)); me.update(); ob=bpy.data.objects.new('b',me); S.collection.objects.link(ob); print('faces',len(F))
+cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); S.collection.objects.link(co); S.camera=co; D=7.; co.location=(cx,cy,D); cam.lens=36*D/frameW; cam.sensor_width=36
+if KIND=='branch': cam.dof.use_dof=True; cam.dof.focus_distance=D-.15; cam.dof.aperture_fstop=1.0/float(A.get('blur',5.))
+W=bpy.data.worlds.new('w'); S.world=W; W.use_nodes=True; wn=W.node_tree.nodes; wl=W.node_tree.links; bg=wn['Background'] if 'Background' in wn else wn.new('ShaderNodeBackground')
+tc=wn.new('ShaderNodeTexCoord'); sx=wn.new('ShaderNodeSeparateXYZ'); wl.new(tc.outputs['Generated'],sx.inputs[0]); mr=wn.new('ShaderNodeMapRange'); mr.inputs[1].default_value=-1; mr.inputs[2].default_value=1; mr.inputs[3].default_value=.10; mr.inputs[4].default_value=1.25; wl.new(sx.outputs[1],mr.inputs[0]); wl.new(mr.outputs[0],bg.inputs['Color'])
+sun=bpy.data.lights.new('s','SUN'); so=bpy.data.objects.new('s',sun); S.collection.objects.link(so); sun.angle=math.radians(5); sun.energy=5.2
+so.rotation_mode='QUATERNION'; so.rotation_quaternion=(-Vector((-.62,-.10,-.78))).to_track_quat('Z','Y') if 0 else Vector((-.52,-.02,-.86)).to_track_quat('Z','Y')   # the light comes from behind, low and to the left
+S.render.engine='CYCLES'; C=S.cycles; C.samples=SPP; C.use_denoising=True; C.denoiser='OPENIMAGEDENOISE'; C.max_bounces=6; C.diffuse_bounces=4; C.transmission_bounces=4; S.render.film_transparent=True; S.render.resolution_x=RES; S.render.resolution_y=round(RES*asp); S.view_settings.view_transform='Raw'; S.render.image_settings.file_format='OPEN_EXR'; S.render.image_settings.color_mode='RGBA'; S.render.image_settings.color_depth='32'
+for p in ('amb','sun'):
+    if PASS not in(p,'both'): continue
+    bg.inputs['Strength'].default_value=1. if p=='amb' else 0.; so.hide_render=p=='amb'; S.render.filepath=f'{HERE}/{OUT}_{p}.exr'; bpy.ops.render.render(write_still=True)
+    im=bpy.data.images.load(S.render.filepath); a=np.empty(len(im.pixels),'f'); im.pixels.foreach_get(a); np.save(f'{HERE}/{OUT}_{p}.npy',a.reshape(im.size[1],im.size[0],4)[::-1])
