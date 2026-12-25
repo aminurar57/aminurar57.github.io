@@ -24,8 +24,8 @@ const fits = i => (kind === 'both' || (kind === 'series') === !!T[i][KIND]);
 const PART = D.part, NEAR = {}, asked = {}, VER = ((document.currentScript || {}).src || '').split('?')[1], lists = i => { const p = NEAR[Math.floor(i / PART)]; return p && p[0][i % PART]; };
 let failed = false, soon = 0;
 window.FXN = (k, p) => { NEAR[k] = p; clearTimeout(soon); soon = setTimeout(arrived, 0); };
-function need(ids) { let all = true; for (const i of ids) { const k = Math.floor(i / PART); if (NEAR[k]) continue; all = false; if (asked[k]) continue; asked[k] = 1; const s = document.createElement('script'); s.src = `near/${k}.js${VER ? '?' + VER : ''}`; s.onerror = () => { asked[k] = 0; failed = true; if (mode !== 'map') panel(); }; document.head.append(s); } return all; }
-function arrived() { failed = false; if (mode === 'fav' ? need([...STARS, ...HEARTS]) : need([focus])) { if (!fresh) return; fresh = false; layout(); panel(true); } }
+function need(ids) { let all = true; for (const i of ids) { const k = Math.floor(i / PART); if (NEAR[k]) continue; all = false; if (asked[k]) continue; asked[k] = 1; const s = document.createElement('script'); s.src = `near/${k}.js${VER ? '?' + VER : ''}`; s.onerror = () => { asked[k] = 0; failed = true; window.SHELL?.ready(); if (mode !== 'map') panel(); }; document.head.append(s); } return all; }
+function arrived() { failed = false; if (mode === 'fav' ? need([...STARS, ...HEARTS]) : need([focus])) { if (fresh) { fresh = false; layout(); panel(true); } window.SHELL?.ready(); } }
 let fresh = false;
 function neighbours(i, k = 14) {
   const both = lists(i); if (!both) { fresh = true; need([i]); return []; }
@@ -48,7 +48,7 @@ const heart = i => { HEARTS.has(i) ? HEARTS.delete(i) : HEARTS.add(i); try { loc
 const CODES = {Q79784: 'PIVOT', Q23572: 'WINTER', Q8539: 'BAZINGA', Q229633: 'AAL IZ WELL', Q3438002: 'ROCKSTAR', Q13417189: 'GRAVITY'};   // cheats for the camp on the front page
 const FONT = '"Hanken",system-ui,sans-serif';
 let near = new Map(), links = [], cam = {x: 0, y: 0, z: .3}, goal = null, raf = 0, visible = true, idle = 0;
-const mapR = new Float32Array(N).fill(1), dx = new Float32Array(N), dy = new Float32Array(N);
+const mapR = new Float32Array(N).fill(1);
 
 function wrap(text, r, size) {            // break a title into lines that fit inside a circle
   g.font = `700 ${size}px ${FONT}`; const max = r * 1.62, out = []; let line = '';
@@ -265,7 +265,6 @@ const note = () => { $('keytext').textContent = (mode === 'fav' ? 'Gold star: my
 note();
 const nf = T.filter(t => !t[KIND]).length, ns = N - nf, rf = T.filter(t => !t[KIND] && t[RATE] != null).length, rs = T.filter(t => t[KIND] && t[RATE] != null).length, E = D.results, P = x => Math.round(100 * x);
 $('cnt').textContent = `${nf.toLocaleString('en')} films and ${ns.toLocaleString('en')} series from Wikidata.`;
-const best = E.table[E.table.length - 1], pop = E.table[1];
 $('evaltext').textContent = `I tested it on ${E.tested} films the tuning never saw, using ratings from 610 MovieLens users. If someone liked the first film, were they also likely to like the ${E.k} suggestions?`;
 $('evaltable').tBodies[0].append(...E.table.map((r, k) => { const tr = el('tr', k === E.table.length - 1 ? 'win' : ''); tr.append(el('td', '', r.name), el('td', '', r.lift.toFixed(2) + '×'), el('td', '', r.hits.toFixed(1) + '%')); return tr; }));
 $('evalnote').textContent = `1.00× is no better than random picks. The site shows at most four titles by one director or from one franchise. That costs a little accuracy and gives a more interesting list. The last column counts suggestions that are among the 50 films most often liked by the same people. Without being told about franchises, it still finds a sequel or spin-off in the first ${E.k} for ${E.franchise.film.found}% of the films that have one.`;

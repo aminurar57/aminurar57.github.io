@@ -18,18 +18,22 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="loud.css?v=37">
+<script src="../assets/shell.js?v=38"></script>
+<link rel="expect" href="#poster" blocking="render">
+<link rel="stylesheet" href="../assets/shell.css?v=38">
+<link rel="stylesheet" href="loud.css?v=38">
 </head>
 <body>
 <main>
-<canvas id="cv" aria-label="Moving colours that follow the music" role="img"></canvas>
+<canvas id="cv" aria-label="Moving colours that follow the music" role="img" data-stage="out"></canvas>
+<img class="poster" id="poster" src="card.jpg" alt="" data-stage="in">
 <div id="dog" aria-hidden="true"></div>
 
-<div class="start" id="start">
-  <a class="back" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
+<div class="start front" id="start">
+  <a class="back" data-home href="../#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
   <div class="hello">
     <h1>Loud Colours</h1>
-    <p class="lead" id="lead">Play something, and watch it.</p>
+    <p class="lead" id="lead">Play something, and watch it.</p><div class="ld" id="ld" data-say="Bringing the lights in|Painting the first scene"></div>
     <form id="tform" class="tform" hidden><div class="line"><input type="text" id="tlink" inputmode="url" placeholder="Paste a YouTube link" aria-label="YouTube or YouTube Music link" autocomplete="off" spellcheck="false"><button type="submit" class="tb go">Play</button></div><div class="chips" id="tlist" hidden></div><p class="say" id="tnote">Songs and playlists work, from YouTube Music too. Your browser will ask to share this tab. That's how the picture hears the song, so keep "Also allow tab audio" on.</p></form>
     <div id="lform" class="tform" hidden><div class="ears">
       <button type="button" id="wall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2.500"/><path d="M8.500 20h7M9 12.500v-3M12 13.500v-5M15 12v-2.500"/></svg><b>Any app on this computer</b><span>Spotify, VLC, a game. Pick Entire screen, then turn on system audio.</span></button>
@@ -38,13 +42,13 @@
       <p class="say" id="lnote" hidden></p></div>
     <p class="err" id="err" role="alert"></p>
   </div>
-  <div class="four" id="four" role="group" aria-label="Where the music comes from">
+  <div class="four" id="four" data-early role="group" aria-label="Where the music comes from">
     <button type="button" id="wtune"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z" class="f"/></svg><b>Play a tune</b></button>
     <button type="button" id="wtube" aria-expanded="false" aria-controls="tform"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="4"/><path d="M10.500 9.500v5l4-2.500z" class="f"/></svg><b>YouTube</b></button>
     <button type="button" id="wfile"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><b>Your song</b></button>
     <button type="button" id="wear" aria-expanded="false" aria-controls="lform"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 14v-1.500a7.500 7.500 0 0 1 15 0V14"/><rect x="3" y="13.500" width="4.500" height="7" rx="2.200"/><rect x="16.500" y="13.500" width="4.500" height="7" rx="2.200"/></svg><b>Listen in</b></button>
   </div>
-  <div class="foot"><button type="button" class="lk" id="wflower" aria-pressed="false">Bougainvillea</button><button type="button" class="lk" id="wnat">Nature sounds</button>
+  <div class="foot" data-early><button type="button" class="lk" id="wflower" aria-pressed="false">Bougainvillea</button><button type="button" class="lk" id="wnat">Nature sounds</button>
     <label class="calmrow"><input type="checkbox" role="switch" id="calm0"><span>Calm mode</span></label>
     <p class="fine">Fast motion and pulsing light. If that can affect you, turn on Calm mode or skip this one. Your sound never leaves the browser.</p></div>
 </div>
@@ -99,14 +103,14 @@
 <button type="button" class="gx ui" id="gx" aria-label="Hide Grumpy" hidden><svg class="gone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="11" r="2.200"/><circle cx="9.700" cy="7" r="2.200"/><circle cx="14.300" cy="7" r="2.200"/><circle cx="18.500" cy="11" r="2.200"/></svg></button>
 <div class="drop" id="drop" hidden><b>Drop your songs</b></div>
 </main>
-<script src="../content.js?v=37"></script>
-<script src="grumpy.js?v=37"></script>
-<script src="sound.js?v=37"></script>
-<script src="garden.js?v=37"></script>
-<script src="scenes.js?v=37"></script>
-<script src="moods.js?v=37"></script>
-<script src="words.js?v=37"></script>
-<script src="youtube.js?v=37"></script>
-<script src="loud.js?v=37"></script>
+<script defer src="../content.js?v=38"></script>
+<script defer src="grumpy.js?v=38"></script>
+<script defer src="sound.js?v=38"></script>
+<script defer src="garden.js?v=38"></script>
+<script defer data-kb="42" src="scenes.js?v=38"></script>
+<script defer src="moods.js?v=38"></script>
+<script defer src="words.js?v=38"></script>
+<script defer src="youtube.js?v=38"></script>
+<script defer src="loud.js?v=38"></script>
 </body>
 </html>

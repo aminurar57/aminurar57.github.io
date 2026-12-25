@@ -32,6 +32,8 @@ for (const f of files.filter(f => /\.html$/.test(f))) {
   const h = read(f), dir = dirname(f); if (!h.includes('Content-Security-Policy')) fail(`${f}: the security policy line is missing`);
   if (/<script(?![^>]*(src=|ld\+json))[^>]*>/.test(h) || /\sstyle="/.test(h)) fail(`${f}: scripts and styles must live in their own files, or the security policy blocks them`);
   for (const m of h.matchAll(/(?:src|href)="([^"]+)"/g)) { const u = m[1]; if (/^(https?:|mailto:|data:|#)/.test(u)) continue; const v = /\?v=(\d+)/.exec(u); if (v) versions.add(v[1]); const p = u.split(/[?#]/)[0], q = p.startsWith('/') ? p.slice(1) : join(dir, p); if (p && !there(p.endsWith('/') ? q.replace(/\/?$/, '/') : q)) fail(`${f}: ${u} isn't here`); }
+  for (const x of ['shell.js', 'shell.css']) if (!h.includes(`assets/${x}`)) fail(`${f}: it doesn't load assets/${x}, which every page shares`);
+  for (const m of h.matchAll(/rel="expect" href="#([^"]+)"/g)) if (!h.includes(`id="${m[1]}"`)) fail(`${f}: it waits for #${m[1]}, which isn't on the page`);
   const ids = [...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]), twice = ids.filter((x, i) => ids.indexOf(x) !== i); if (twice.length) fail(`${f}: these ids appear twice: ${twice.join(', ')}`);
 }
 if (versions.size > 1) fail(`pages ask for different versions of the files: v=${[...versions].join(', v=')}`);

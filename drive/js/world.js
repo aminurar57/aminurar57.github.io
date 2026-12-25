@@ -126,7 +126,7 @@ function signTex(kind, a, b) { const k = document.createElement('canvas'); k.wid
   const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }
 
 /* ---------- building a strip ---------- */
-const OFF = [0, 3, 6, 8.5, 11, 14, 18, 23, 29, 37, 47, 60, 78, 100, 130, 170, 225, 300, 400, 540, 740, 1000], COL = [...OFF.slice(1).reverse().map(v => -v), ...OFF], NC = COL.length, chunks = new Map(), RD = 66; let world = W[0], quality = 1, dens = 1;
+const OFF = [0, 3, 6, 8.5, 11, 14, 18, 23, 29, 37, 47, 60, 78, 100, 130, 170, 225, 300, 400, 540, 740, 1000], COL = [...OFF.slice(1).reverse().map(v => -v), ...OFF], NC = COL.length, chunks = new Map(); let world = W[0], quality = 1, dens = 1;
 const mat4 = new T.Matrix4(), q4 = new T.Quaternion(), v3 = new T.Vector3(), s3 = new T.Vector3(), eu = new T.Euler(), tint = new T.Color();
 function inst(g, m, list, shadow, parent) { if (!list.length) return null; const k = new T.InstancedMesh(g, m, list.length); list.forEach((e, i) => { mat4.compose(v3.set(e.x, e.y, e.z), q4.setFromEuler(eu.set(e.rx || 0, e.ry || 0, 0)), s3.set(e.s, e.sy || e.s, e.s)); k.setMatrixAt(i, mat4); if (e.c) k.setColorAt(i, tint.set(e.c)); }); k.castShadow = shadow; k.receiveShadow = false; k.computeBoundingSphere(); parent.add(k); return k; }
 /* everything that repeats (trees, grass, posts, lamps) lives in one crowd per kind, drawn in one go.

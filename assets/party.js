@@ -5,7 +5,7 @@
 'use strict';
 const C = window.CAMP, R = window.CREW, S = C && C.site, W0 = S && S.surprise; if (!C || !R || !W0) return;
 const {HIK, DOG, BIKE, play, joint, calm} = R, PUP = C.name, L = S.links || {}, $ = id => document.getElementById(id), box = $('party'), cv = $('pcv'), g = cv.getContext('2d'), bd = $('pbadge');
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), TAU = Math.PI * 2, ease = u => u * u * (3 - 2 * u), fill = s => String(s).replaceAll('{dog}', PUP);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), TAU = Math.PI * 2, fill = s => String(s).replaceAll('{dog}', PUP);
 let on = false, t = 0, last = 0, raf = 0, W = 0, H = 0, bits = [], fly = [], boom = 0, back = null, FONT = 'sans-serif', shown = false, ac = null;
 const COL = ['#ffd166', '#ff4f8b', '#22e0d6', '#fff4e2', '#ff8a1f', '#b9a8ff'];
 

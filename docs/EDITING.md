@@ -52,8 +52,13 @@ To run the same check yourself: `node tools/check.mjs`.
 ```
 index.html        page shell and meta tags (for LinkedIn and Google previews)
 content.js        ← ALL your content. Edit this.
-assets/app.js     renders the page and runs the mountain scene
-assets/theme.js   day / night, remembered per visitor
+assets/shell.js   shared by every page, runs first: day or night, moving from page to page, the loading line
+assets/shell.css  shared by every page: the typeface, page transitions, Grumpy running while things load
+assets/grumpy-run.svg  that Grumpy
+assets/kit.js     small helpers, and the words at the top of the home page
+assets/page.js    the rest of the home page: content.js becomes sections, plus the menu and day/night
+assets/cast.js    the drawings: hiker, Grumpy, bike
+assets/camp.js    the playable camp: input, physics, missions, radio
 assets/engine.js  the motorbike's sound, made in the browser (no audio files)
 assets/cosy.js    Cosy mode
 assets/ride.js    the endless ride
@@ -62,10 +67,23 @@ assets/preview.js the bubble preview in the projects section
 explorer/         the film and series explorer: page, data and Python model
 loud/             the music visualizer: sound.js listens, scenes.js draws, garden.js is the Bougainvillea scene (its pictures come from tools/bougainvillea.py and tools/clouds.c), moods.js matches songs to looks, words.js does the lettering, youtube.js is the player, loud.js runs the page, grumpy.js is the dog, thumbs.jpg holds the gallery pictures in the same order as scenes.js
 drive/            Loud Miles, the endless drive. It borrows sound.js, garden.js, scenes.js, moods.js and words.js from loud/, so after changing those, open /drive/ and check the car's screen
-assets/site.css   design
+assets/site.css   design of the home page, notes and explorer
+assets/extras.css design of Cosy mode, the ride and the surprise (loads with them)
 assets/fonts/     Hanken Grotesk and DM Mono, self-hosted (SIL Open Font License, see OFL.txt)
 favicon.svg       tab icon
 og.jpg            link preview image (1200×630)
 404.html          "page not found" page
 .nojekyll         tells GitHub Pages to serve the files as they are
 ```
+
+## How the pages hang together
+
+Every page loads `assets/shell.js` and `assets/shell.css` first. A new page joins in with a few attributes:
+
+- `data-go="loud/"` on a card: it grows into that page. `data-stage="in"` marks what it grows into, `data-stage="out"` what shrinks back into the card.
+- `data-home` on the link back: it goes back to exactly where the visitor was, if that's where they came from.
+- `<div class="ld" id="ld" data-say="While downloading|While starting">`: Grumpy's loading line. Scripts need `defer`, and big ones `data-kb` (their size once compressed), so the percentage is true. The page calls `SHELL.ready()` when it can be used, and `SHELL.say(words, share)` before a slow step.
+- `data-early` round some buttons: a press before the page is ready is kept and carried out.
+- `SHELL.wait(words, true)` covers the screen for something that loads later; without `true` it's a small note. Finish with `.done()` or `.fail(words, again)`.
+
+Anything that opens or closes uses `hidden`. The style sheets ease it in and out, so scripts only set `hidden`.

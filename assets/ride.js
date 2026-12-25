@@ -6,7 +6,7 @@
 (() => {
 'use strict';
 const C = window.CAMP, R = window.CREW; if (!C || !R || !C.site.ride) return;
-const {HIK, DOG, BIKE, HEAD, puppet, play, joint, light, mixC, rgb, hex, noise1, pine, calm} = R, STORY = C.site.ride, PUP = C.name;
+const {HIK, DOG, BIKE, puppet, play, joint, light, mixC, rgb, hex, noise1, pine, calm} = R, STORY = C.site.ride, PUP = C.name;
 const $ = id => document.getElementById(id), box = $('ride'), cv = $('rcv'), g = cv.getContext('2d');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, ease = u => u * u * (3 - 2 * u), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], TAU = Math.PI * 2;
 const near = (k, dt) => 1 - Math.exp(-k * dt), hash = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -63,11 +63,11 @@ function grow() { while (road.length * DX < me.x + 5200) direct(); const to = Ma
 /* ---------- riding ---------- */
 const me = {x: 420, y: 0, vx: 0, vy: 0, a: 0, air: 0, rot: 0, t: 0, wheel: 0, wt: 0, hurt: 0, safe: 0, boost: 0, spin: 0, ta: 0, squash: 0, duck: 0, joy: 0};
 const key = {gas: 0, brake: 0, jump: 0, wheel: 0};
-let on = false, mode = 'title', easy = false, T = 0, warm = 100, got = 0, combo = 0, comboT = 0, legN = 0, start0 = 0, stats = {}, shake = 0, slow = 0, stall = null, tipT = 0;
+let on = false, mode = 'title', easy = false, T = 0, warm = 100, got = 0, combo = 0, comboT = 0, start0 = 0, stats = {}, shake = 0, stall = null;
 let best = {m: 0, stamps: 0, all: 0}; try { Object.assign(best, JSON.parse(localStorage.getItem('ride') || '{}')); } catch (e) {} const save = () => { try { localStorage.setItem('ride', JSON.stringify(best)); } catch (e) {} };
 const dist = () => Math.max(0, Math.round((me.x - start0) / M));
 function gain(n, text) { got += n; warm = Math.min(100, warm + n * .7); if (text) { combo++; comboT = 3.2; if (combo > 1) { n = Math.min(combo, 6); got += n; text += `  ×${combo}`; } shout(text); gen.skill = Math.min(.5, gen.skill + .02); snd.win(combo); } }
-function reset(n) { legN = n; Object.assign(me, {x: 420, y: 0, vx: 0, vy: 0, a: 0, air: 0, rot: 0, wheel: 0, wt: 0, hurt: 0, safe: 0, boost: 0, ta: 0, spin: 0}); newRoad(n); me.y = at(me.x); start0 = me.x; warm = 100; got = 0; combo = 0; stall = null; stats = {flips: 0}; bits.length = 0; shouts.length = 0; cam.x = me.x; cam.y = me.y; P = null; }
+function reset(n) { Object.assign(me, {x: 420, y: 0, vx: 0, vy: 0, a: 0, air: 0, rot: 0, wheel: 0, wt: 0, hurt: 0, safe: 0, boost: 0, ta: 0, spin: 0}); newRoad(n); me.y = at(me.x); start0 = me.x; warm = 100; got = 0; combo = 0; stall = null; stats = {flips: 0}; bits.length = 0; shouts.length = 0; cam.x = me.x; cam.y = me.y; P = null; }
 function leap() { if (mode !== 'ride' || me.hurt > 0) return; if (me.air < .09 && !me.jumped) { me.jumped = 1; me.air = .1; me.vy = Math.min(me.vy, 0) - 640; me.y -= 6; me.rot = 0; me.wheel = 0; snd.hop(); puff(me.x - 40, me.y, 5); } }
 function crash(why) { if (me.hurt > 0 || me.safe > 0) return; me.hurt = 1.35; me.vy = -430; me.vx = Math.max(180, me.vx * .45); me.air = .1; me.wheel = 0; combo = 0; shake = 1; if (!easy) warm -= 11; gen.skill = Math.max(-.25, gen.skill - .12); snd.crash(); for (let i = 0; i < 12; i++) puff(me.x + rnd(-40, 40), me.y - rnd(0, 40), 1); talk(pick(STORY.crash), 'me'); }
 function physics(dt) {
@@ -144,7 +144,7 @@ function sky() {
   if (night > .02) { g.globalAlpha = night; const x = W * .76, y = H * .22; glow(x, y, 260, .4, [190, 205, 255]); ball('#fff3dc', x, y, 50); ball('rgba(214,204,200,.5)', x - 14, y - 8, 9); ball('rgba(214,204,200,.5)', x + 14, y + 14, 13); g.globalAlpha = 1; }
   if (w.aurora > .02 && night > .1) { g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 3; k++) for (let x = 0; x < W; x += 14) { const y = H * (.16 + k * .07) + noise1(T * .16 + x * .0035, k * 3) * 60, l = 120 + 50 * noise1(T * .3 + x * .01, k); const q2 = g.createLinearGradient(0, y - l, 0, y + 30); q2.addColorStop(0, 'rgba(120,90,255,0)'); q2.addColorStop(.7, `rgba(80,240,190,${.13 * w.aurora * night})`); q2.addColorStop(1, 'rgba(80,240,190,0)'); g.fillStyle = q2; g.fillRect(x, y - l, 14.500, l + 30); } g.globalCompositeOperation = 'source-over'; }
 }
-function hills(k, base, amp, par, c, lift) { const n = R.RIDGE[k].a, len = n.length - 1, wv = 2600, off = cam.x * par; const X0 = Math.floor(off / wv) * wv; g.fillStyle = c; g.beginPath(); g.moveTo(-10, H + 10); const st = wv / len; for (let x = -((off % wv) + wv) % wv; x < W + st * 2; x += st) { const i = Math.round((x + off) / st), m = ((i % len) + len) % len, wd = Math.min(1, m / 10, (len - m) / 10), v = lerp(.3, n[m], ease(wd)); if (x > -st * 2) g.lineTo(x, base - v * amp + lift); } g.lineTo(W + 10, H + 10); g.fill(); }
+function hills(k, base, amp, par, c, lift) { const n = R.RIDGE[k].a, len = n.length - 1, wv = 2600, off = cam.x * par; g.fillStyle = c; g.beginPath(); g.moveTo(-10, H + 10); const st = wv / len; for (let x = -((off % wv) + wv) % wv; x < W + st * 2; x += st) { const i = Math.round((x + off) / st), m = ((i % len) + len) % len, wd = Math.min(1, m / 10, (len - m) / 10), v = lerp(.3, n[m], ease(wd)); if (x > -st * 2) g.lineTo(x, base - v * amp + lift); } g.lineTo(W + 10, H + 10); g.fill(); }
 function backdrop() {
   sky(); const lift = clamp(-cam.y * .02, -30, 30) * 0, hz = H * .63; if (ev) passing(hz);
   const haze = mixC(col.far, P[3], .34), n = 1 - P[7]; hills(0, hz + 40, H * .44, .05, rgb(mixC(haze, P[4], .35 + n * .3)), lift);

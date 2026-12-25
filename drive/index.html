@@ -18,19 +18,23 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="drive.css?v=37">
+<script src="../assets/shell.js?v=38"></script>
+<link rel="expect" href="#poster" blocking="render">
+<link rel="stylesheet" href="../assets/shell.css?v=38">
+<link rel="stylesheet" href="drive.css?v=38">
 </head>
 <body class="pre">
-<canvas id="c" tabindex="-1" aria-label="The road ahead" role="img"></canvas>
+<canvas id="c" data-stage="out" tabindex="-1" aria-label="The road ahead" role="img"></canvas>
 <div id="fade" aria-hidden="true"></div>
+<img class="poster" id="poster" src="card.jpg" alt="" data-stage="in">
 
-<main class="start" id="start">
-  <a class="back" id="back" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
+<main class="start front" id="start">
+  <a class="back" id="back" data-home href="../#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
   <div class="name"><h1>Loud Miles</h1>
   <p class="lead">An endless road, with your music on the dashboard.</p></div>
-  <div class="stops" id="quick" role="group" aria-label="Where to"></div>
-  <p class="note" id="note"></p>
-  <div class="go"><button type="button" class="big" id="drive" disabled>Loading the road</button><button type="button" class="big alt" id="ride" disabled>Let the car drive</button><button type="button" class="big alt ico" id="sleep0" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M19.700 14.300A8.100 8.100 0 1 1 9.700 4.300a6.500 6.500 0 0 0 10 10z"/><path d="M19.700 14.300A8.100 8.100 0 1 1 9.700 4.300a6.500 6.500 0 0 0 10 10z"/><path d="M17.300 3.500v3.400M15.600 5.200H19"/></svg>Sleep ride</button>
+  <div class="where"><div class="ld" id="ld" data-say="Bringing the road|Laying the road"></div><div class="stops" id="quick" role="group" aria-label="Where to"></div>
+  <p class="note" id="note"></p></div>
+  <div class="go" data-early><button type="button" class="big" id="drive">Drive</button><button type="button" class="big alt" id="ride">Let the car drive</button><button type="button" class="big alt ico" id="sleep0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M19.700 14.300A8.100 8.100 0 1 1 9.700 4.300a6.500 6.500 0 0 0 10 10z"/><path d="M19.700 14.300A8.100 8.100 0 1 1 9.700 4.300a6.500 6.500 0 0 0 10 10z"/><path d="M17.300 3.500v3.400M15.600 5.200H19"/></svg>Sleep ride</button>
   <label class="calm"><input type="checkbox" id="calm0"><span>Calm mode<small>Softer lights. Use it if flashing can affect you.</small></span></label></div>
   <p class="err" id="err" role="alert"></p>
 </main>
@@ -40,7 +44,7 @@
   <h2 id="stoph">Paused</h2><p id="stopp"></p>
   <button type="button" class="big" id="s-go">Keep driving</button>
   <button type="button" class="big alt" id="s-menu">Loud Miles start page</button>
-  <a class="big dark" id="s-home" href="../index.html#projects">Back to Aminur's site</a>
+  <a class="big dark" id="s-home" data-home href="../#projects">Back to Aminur's site</a>
 </div></div>
 <div class="vig" id="vig" aria-hidden="true"></div>
 <div class="dim" id="dim" aria-hidden="true"></div>
@@ -75,21 +79,21 @@
 <input type="file" id="pic" accept="image/*" hidden>
 <div class="help" id="help" hidden></div>
 
-<script src="vendor/three.min.js?v=37"></script>
-<script src="../loud/sound.js?v=37"></script>
-<script src="../loud/garden.js?v=37"></script>
-<script src="../loud/scenes.js?v=37"></script>
-<script src="../loud/moods.js?v=37"></script>
-<script src="../loud/words.js?v=37"></script>
-<script src="js/loud-engine.js?v=37"></script>
-<script src="js/road.js?v=37"></script>
-<script src="js/world.js?v=37"></script>
-<script src="js/cars.js?v=37"></script>
-<script src="js/drive.js?v=37"></script>
-<script src="js/fx.js?v=37"></script>
-<script src="js/screen.js?v=37"></script>
-<script src="js/noise.js?v=37"></script>
-<script src="js/score.js?v=37"></script>
-<script src="js/main.js?v=37"></script>
+<script defer data-kb="168" src="vendor/three.min.js?v=38"></script>
+<script defer src="../loud/sound.js?v=38"></script>
+<script defer src="../loud/garden.js?v=38"></script>
+<script defer data-kb="42" src="../loud/scenes.js?v=38"></script>
+<script defer src="../loud/moods.js?v=38"></script>
+<script defer src="../loud/words.js?v=38"></script>
+<script defer src="js/loud-engine.js?v=38"></script>
+<script defer src="js/road.js?v=38"></script>
+<script defer data-kb="22" src="js/world.js?v=38"></script>
+<script defer data-kb="22" src="js/cars.js?v=38"></script>
+<script defer src="js/drive.js?v=38"></script>
+<script defer src="js/fx.js?v=38"></script>
+<script defer src="js/screen.js?v=38"></script>
+<script defer src="js/noise.js?v=38"></script>
+<script defer src="js/score.js?v=38"></script>
+<script defer data-kb="22" src="js/main.js?v=38"></script>
 </body>
 </html>

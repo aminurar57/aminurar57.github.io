@@ -5,7 +5,7 @@ window.SCREEN = (() => {
 'use strict';
 const R = window.ROAD, D = window.DRIVE, L = window.LOUDCAR, S = window.SOUND, W = 1152, H = 648, RAIL = 104;
 const cv = document.createElement('canvas'), cl = document.createElement('canvas'); cv.width = W; cv.height = H; cl.width = 512; cl.height = 192; const x = cv.getContext('2d', {alpha: false}), y = cl.getContext('2d', {alpha: false});
-const INK = '#fff', DIM = '#a9b8ca', BG = '#0d1520', CARD = '#182231', DARK = '#0f1824', TEAL = '#4fd1c5', RED = '#ff6b6b';
+const INK = '#fff', DIM = '#a9b8ca', BG = '#0d1520', DARK = '#0f1824', TEAL = '#4fd1c5', RED = '#ff6b6b';
 let GOLD = '#f6cfa8', app = 'loud', zones = [], calm = 0, picking = false, api = {}, drag = null, t = 0, flash = 0, toast = '';
 const APPS = [['loud', 'Loud'], ['map', 'Map'], ['pilot', 'Pilot'], ['car', 'Car'], ['trip', 'Trip']];
 const font = (s, w = 700) => { x.font = `${w} ${s}px Hanken, system-ui, sans-serif`; }, txt = (s, a, b, sz, c = INK, w = 700, al = 'left', mx) => { font(sz, w); x.fillStyle = c; x.textAlign = al; x.textBaseline = 'middle'; mx ? x.fillText(s, a, b, mx) : x.fillText(s, a, b); }, rr = (a, b, w, h, r, c) => { x.beginPath(); x.roundRect(a, b, w, h, r); if (c) { x.fillStyle = c; x.fill(); } };

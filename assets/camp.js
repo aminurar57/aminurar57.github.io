@@ -1,122 +1,13 @@
 /* © 2026 Aminur (github.com/aminurar57). All rights reserved. See LICENSE. */
-/* app.js — renders the page from content.js and runs the camp. You shouldn't need to edit this. */
+/* camp.js: the playable camp. Input, physics, missions, the radio and everything that moves in the scene. */
 (() => {
 'use strict';
-if (!window.SITE) {   // content.js has a typing mistake, so say hello anyway
-  document.getElementById('main').innerHTML = '<section class="light"><div class="in"><h1>Aminur</h1><p class="sub">The camp is being tidied up. It should be back shortly.</p><p><a class="btn solid" href="https://www.linkedin.com/in/aminurar57/">LinkedIn</a> <a class="btn" href="explorer/">Film and Series Explorer</a> <a class="btn" href="loud/">Loud Colours</a> <a class="btn" href="drive/">Loud Miles</a></p></div></section>'; document.getElementById('nav').hidden = true;
-  console.error('content.js did not load. The line above this one shows where the mistake is: usually a missing comma or quote.'); return;
-}
-const S = window.SITE;
-const L = S.links || {};
-const $ = id => document.getElementById(id);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Only web, mail, in-page or relative links. Blocks javascript: and friends.
-const url = u => { u = String(u || '').trim(); if (!u) return '';
-  if (/^(https?:\/\/|mailto:|#)/i.test(u)) return u;
-  if (!/^[a-z][a-z0-9+.-]*:/i.test(u) && !u.startsWith('//')) return u; return ''; };
-const tgt = u => /^https?:/i.test(u) ? ' target="_blank" rel="noopener noreferrer"' : '';
-const btn = (label, u, cls = 'btn') => { u = url(u); return u ? `<a class="${cls}" href="${esc(u)}"${tgt(u)}>${esc(label)}</a>` : ''; };
-const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const ym = d => { const m = /^(\d{4})-(\d{2})/.exec(d || ''); return m ? `${MON[+m[2]-1]} ${m[1]}` : esc(d); };
-const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
-const txt = (id, t) => { const el = $(id); if (el && t) el.textContent = t; };
-
-/* ---------- content ---------- */
-txt('headline', S.headline); txt('role', S.role); txt('intro', S.intro); txt('me', S.name);
-set('herobtns', `<a class="btn solid" href="#projects">See my projects</a>${btn('LinkedIn', L.linkedin)}${btn('GitHub', L.github)}`);
-
-const STAT = {live:'Live', building:'Building', planned:'Planned', soon:'Coming soon'};
-const links = p => { const h = btn('Try it', p.demo, 'btn go') + btn('How it works', p.post) + btn('Code', p.repo); return h ? `<div class="btns">${h}</div>` : ''; };
-const tags = p => (p.stack || []).length ? `<ul class="tags">${p.stack.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
-const PV = window.PREVIEW;
-const PR = S.projects || [], main = PR.find(p => p.status !== 'soon');
-const lines = (n, k) => { const o = []; for (const w of n.split(' ')) { const l = o.length - 1; if (l >= 0 && (o[l] + ' ' + w).length * 7.9 < k * 1.8) o[l] += ' ' + w; else o.push(w); } return o; };
-const hasMini = main && main.mini === 'bubbles' && PV;
-const stage = p => { const s = STAT[p.status] ? p.status : 'planned'; return `<div class="stage"><b class="${s}">${STAT[s]}</b>${esc(p.stage)}</div>`; };
-set('proj', (main ? `<article class="feat${hasMini ? '' : ' solo'}"><div class="ftext">${stage(main)}<h3>${esc(main.name)}</h3><p>${esc(main.what)}</p>
-    ${main.learned ? `<p><strong>What I'm learning:</strong> ${esc(main.learned)}</p>` : ''}${tags(main)}${links(main)}</div>
-    ${hasMini ? `<div class="mini"><svg viewBox="0 0 ${PV.w} ${PV.h}" role="group" aria-label="A few titles from the explorer">${PV.b.map(([n, id, g, r, x, y, k, f]) => { const w = lines(n, f ? k : k - 5), top = f === 2, q = k * .72; return `<a href="explorer/#${id}" aria-label="${esc(n)}${top ? '' : '.'} ${top ? 'My all-time favourite' : f ? 'One of my favourites' : 'Try next'}"><g class="pb g${g}${top ? ' top' : ''}">${top ? `<circle class="halo" cx="${x}" cy="${y}" r="${k + 5}"/>` : f ? '' : `<circle class="ring" cx="${x}" cy="${y}" r="${k}"/>`}<circle class="fill" cx="${x}" cy="${y}" r="${f ? k : k - 5}"/>${top ? `<text class="big" x="${x}" y="${y + 1}">${esc(n)} </text><text class="all" x="${x}" y="${y + 21}">My all-time </text><text class="all" x="${x}" y="${y + 38}">favourite</text>` : w.map((s, i) => `<text x="${x}" y="${y + (i - (w.length - 1) / 2) * 16 + 5}">${esc(s)} </text>`).join('')}${f ? `<g transform="translate(${top ? x : x + q} ${top ? y - 34 : y - q}) scale(${top ? 1.5 : 1})">${top ? '' : '<circle r="11" fill="#170d2b"/>'}<path class="st" d="M0-7.500 2.200-2.600 7.500-2.100 3.500 1.400 4.700 6.600 0 3.800-4.700 6.600-3.500 1.400-7.500-2.100-2.200-2.600z"/></g>` : ''}</g></a>`; }).join('')}</svg>
-      <p class="how"><span><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><path class="st" d="M0-7.500 2.200-2.600 7.500-2.100 3.500 1.400 4.700 6.600 0 3.800-4.700 6.600-3.500 1.400-7.500-2.100-2.200-2.600z"/></svg>My favourites</span> <span><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle class="ring" r="6"/></svg>What the explorer and I would try next</span></p></div>` : ''}</article>` : '') +
-  `<div class="more">${PR.filter(p => p !== main).map(p => p.status === 'soon'
-    ? `<article class="pcard soon"><div class="stage">${esc(p.stage)}</div><h3>${esc(p.name)}</h3><p>${esc(p.what)}</p></article>`
-    : `<article class="pcard">${p.img ? `<a class="pimg" href="${url(p.demo)}" tabindex="-1" aria-hidden="true"><img src="${url(p.img)}" alt="" loading="lazy" width="1000" height="460"></a>` : ''}${stage(p)}<h3>${esc(p.name)}</h3><p>${esc(p.what)}</p>${tags(p)}${links(p)}</article>`).join('')}</div>`);
-set('aboutp', (S.about || []).map(p => `<p>${esc(p)}</p>`).join(''));
-// results such as 20%, 200+ and 150,000+ are emphasised automatically
-const nums = s => esc(s).replace(/\d[\d,]*(?:%|\+)/g, '<b>$&</b>');
-set('xp', (S.experience || []).map(x => `<li class="x"><div><h3>${esc(x.role)}</h3><div class="org">${esc(x.org)}</div><div class="when">${esc(x.when)}</div></div>
-  ${(x.points || []).length ? `<ul>${x.points.map(p => `<li>${nums(p)}</li>`).join('')}</ul>` : ''}</li>`).join(''));
-set('kit', (S.toolkit || []).map(t => `<li>${esc(t)}</li>`).join(''));
-set('edu', (S.education || []).map(([q, s, y]) => `<li><b>${esc(s)}</b><time>${esc(y)}</time><span>${esc(q)}</span></li>`).join(''));
-if (!(S.education || []).length) $('edubox').hidden = true;
-
-const NT = S.notes || [], out = NT.filter(n => url(n.url)), wip = NT.filter(n => !url(n.url));
-if (!NT.length) $('notes').hidden = true;
-set('notelist', (out.length ? `<div class="posts">${out.map(n => `<a href="${esc(url(n.url))}"${tgt(url(n.url))}><time>${ym(n.date)}</time><span>${esc(n.title)}</span><em>Read</em></a>`).join('')}</div>` : '') +
-  (wip.length ? `<p class="sub">${out.length ? 'In the works:' : "In the works. I'll link each one here when it's published."}</p><ul class="drafts">${wip.map(n => `<li>${esc(n.title)}</li>`).join('')}</ul>` : ''));
-
-const ART = {
-  mountains: '<rect width="160" height="100" fill="#f4d9c0"/><circle cx="118" cy="30" r="12" fill="#e8602c"/><path d="M0 100V70L42 26 74 62 98 40 160 86V100z" fill="#7f9ea8"/><path d="M42 26 29 40l8 2 6-4 6 6 6-3z" fill="#fff"/><path d="M0 100V84L50 66 96 90 160 74V100z" fill="#2c4650"/>',
-  riding: '<rect width="160" height="100" fill="#c9d9c4"/><path d="M0 84H160V100H0z" fill="#2c4650"/><g fill="none" stroke="#16262c" stroke-width="5"><circle cx="50" cy="70" r="15"/><circle cx="114" cy="70" r="15"/></g><path d="M114 70 101 36H92M50 70 66 56 88 72 104 48" fill="none" stroke="#16262c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 60h20l3 13H72z" fill="#55686f"/><path d="M72 50q14-12 32-3l-5 9H76z" fill="#e8602c"/><path d="M42 50q14-5 32 0l-3 7H50z" fill="#3a2a20"/><circle cx="106" cy="44" r="5" fill="#f2b33d"/><path d="M34 77h34" stroke="#8a9aa0" stroke-width="4" stroke-linecap="round"/>',
-  games: '<rect width="160" height="100" fill="#bfd3e0"/><path d="M50 32h60c16 0 24 14 27 32 2 13-11 18-19 9l-8-9H50l-8 9c-8 9-21 4-19-9 3-18 11-32 27-32z" fill="#16262c"/><path d="M52 41v16M44 49h16" stroke="#e9f0f2" stroke-width="5" stroke-linecap="round"/><circle cx="104" cy="54" r="4.500" fill="#e8602c"/><circle cx="114" cy="45" r="4.500" fill="#f2b33d"/><path d="M75 47h10" stroke="#7f9ea8" stroke-width="4" stroke-linecap="round"/>',
-  f1: '<rect width="160" height="100" fill="#3b2a6b"/><path d="M0 74H160V100H0z" fill="#1a1030"/><g fill="#fff"><path d="M0 74h16v6H0zM32 74h16v6H32zM64 74h16v6H64zM96 74h16v6H96zM128 74h16v6h-16z"/></g><g transform="translate(80 73)"><path d="M-54-6h20l8-9h18l6-7h10l4 8 28 5 16 4v4h-110z" fill="#ff4f8b"/><path d="M-56-22h16v5h-9l3 12h-7zM50-3h16v-4H48z" fill="#22e0d6"/><path d="M-6-20q6-7 12 0z" fill="#ffd166"/><circle cx="-34" cy="-4" r="9.500" fill="#0c0716"/><circle cx="36" cy="-4" r="9.500" fill="#0c0716"/><circle cx="-34" cy="-4" r="3.500" fill="#ffd166"/><circle cx="36" cy="-4" r="3.500" fill="#ffd166"/></g><g fill="#ff2a3c"><circle cx="48" cy="22" r="6"/><circle cx="64" cy="22" r="6"/><circle cx="80" cy="22" r="6"/><circle cx="96" cy="22" r="6"/><circle cx="112" cy="22" r="6"/></g>',
-  films: '<rect width="160" height="100" fill="#5a2b62"/><circle cx="52" cy="54" r="25" fill="#ffd166"/><circle cx="96" cy="36" r="18" fill="#22e0d6"/><circle cx="110" cy="70" r="21" fill="#ff4f8b"/><circle cx="136" cy="42" r="11" fill="#c5ee6a"/><circle cx="22" cy="26" r="12" fill="#bd9bff"/><path d="M52 66l-10-10a6 6 0 0 1 10-7 6 6 0 0 1 10 7z" fill="#3a1f33"/>',
-  reading: '<rect width="160" height="100" fill="#3b2a5e"/><circle cx="122" cy="26" r="13" fill="#ffe9a8"/><path d="M80 44c-14-9-32-9-46-4v42c14-5 32-5 46 4 14-9 32-9 46-4V40c-14-5-32-5-46 4z" fill="#fff4e2"/><path d="M80 44v42" stroke="#c98d6b" stroke-width="3"/><path d="M43 51c9-2 18-1 27 2M43 61c9-2 18-1 27 2M43 71c9-2 18-1 27 2" stroke="#a894c9" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M107 66l13 14" stroke="#ff4f8b" stroke-width="6" stroke-linecap="round"/><circle cx="98" cy="56" r="12.500" fill="#bfeef0" stroke="#ff4f8b" stroke-width="4.500"/><path d="M91 54c1-4 4-6 7-6" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/>'};
-set('lifelist', (S.life || []).map(x => `<div>${ART[x.icon] ? `<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[x.icon]}</svg>` : ''}<h3>${esc(x.title)}</h3><p>${esc(x.text)}${url(x.link) ? ` <a href="${esc(url(x.link))}">${esc(x.linkText || 'Take a look')}</a>` : ''}</p></div>`).join(''));
-set('contactbtns', `${btn('Connect on LinkedIn', L.linkedin, 'btn solid')}${btn('GitHub', L.github)}${L.email ? btn(L.email, 'mailto:' + L.email) : ''}`);
-txt('yr', `© ${new Date().getFullYear()} ${S.name || ''}. All rights reserved.`);
-
-/* ---------- the route: stages, skills and today's position on one climb ---------- */
-(() => { const R = S.roadmap || []; if (!R.length) { $('route').hidden = true; return; }
-  const D = t => new Date(t + 'T00:00:00').getTime(), day = 864e5;
-  const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
-  const fmt = t => { const d = new Date(t); return `${d.getDate()} ${MON[d.getMonth()]}`; };
-  const st = R.map(([name, s, e]) => ({name, s: D(s), e: D(e), skills: []}));
-  for (const [skill, when] of S.learning || []) { const m = /([A-Za-z]{3})[a-z]*\s+(\d{4})/.exec(when || ''); const mi = m ? MON.indexOf(m[1]) : -1;
-    const t = mi < 0 ? null : new Date(+m[2], mi, 15).getTime();
-    (t === null ? st[st.length-1] : st.find(x => t < x.e) || st[st.length-1]).skills.push(skill); }
-  let pos = 0; st.forEach((x, i) => { x.c = today >= x.e ? 'done' : today >= x.s ? 'now' : ''; if (x.c === 'done') pos = i + 1; if (x.c === 'now') pos = i + (today - x.s) / (x.e - x.s); });
-  const a = st[0].s, b = st[st.length-1].e, wk = Math.floor((today - a) / (7*day)) + 1, tot = Math.round((b - a) / (7*day));
-  txt('routesub', today < a ? `The climb starts on ${fmt(a)}.` : today >= b ? 'Plan complete. Next route coming up.' : `What I'm exploring in my own time, and roughly when.`);
-  set('stages', st.map(x => `<li class="${x.c}"${x.c === 'now' ? ' aria-current="step"' : ''}><h3>${esc(x.name)}</h3><div class="when">${fmt(x.s)} to ${fmt(x.e - day)}</div>${x.skills.length ? `<ul>${x.skills.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}</li>`).join(''));
-  const sv = $('trail'), N = st.length;
-  const draw = () => { const W = sv.clientWidth, H = sv.clientHeight; if (!W || !H) return;
-    const X = u => 10 + (W - 34) * u, Y = u => H - 22 - (H - 92) * Math.pow(u, 1.15) - Math.sin(u * Math.PI * N) * H * .045;
-    const line = (u0, u1) => { let o = ''; const k = Math.max(2, Math.ceil((u1 - u0) * 120)); for (let i = 0; i <= k; i++) { const u = u0 + (u1 - u0) * i / k; o += `${i ? 'L' : 'M'}${X(u).toFixed(1)} ${Y(u).toFixed(1)}`; } return o; };
-    const p = pos / N, px = X(p), py = Y(p);
-    let o = `<path class="t-hill" d="${line(0, 1)}L${X(1)} ${H}L${X(0)} ${H}Z"/><path class="t-path" d="${line(p, 1)}"/>${p > 0 ? `<path class="t-done" d="${line(0, p)}"/>` : ''}`;
-    for (let i = 0; i < N; i++) o += `<circle class="t-camp${pos >= i && today >= a ? ' ok' : ''}" cx="${X(i/N)}" cy="${Y(i/N)}" r="7"/>`;
-    const fx = X(1), fy = Y(1); o += `<path class="t-pole" d="M${fx} ${fy}V${fy-44}"/><path d="M${fx} ${fy-44}l-28 9 28 9z" fill="#ff4f8b"/>`;
-    if (today >= a && today < b) { const left = px > W - 130;
-      o += `<circle cx="${px}" cy="${py}" r="15" fill="#ff4f8b" fill-opacity=".25"/><circle cx="${px}" cy="${py}" r="8" fill="#ff4f8b" stroke="#fff" stroke-width="3"/><path class="t-pole" d="M${px} ${py-16}V${py-40}"/><text class="t-here" x="${left ? px + 6 : Math.max(0, px - 6)}" y="${py-50}" text-anchor="${left ? 'end' : 'start'}">You are here</text>`; }
-    sv.innerHTML = o; };
-  const tro = new ResizeObserver(draw); tro.observe(sv);
-})();
-
-/* ---------- navigation: menu, current section, progress, day and night ---------- */
-const root = document.documentElement, nav = $('nav'), burger = $('burger');
-const openMenu = v => { nav.classList.toggle('open', v); burger.setAttribute('aria-expanded', String(v)); };
-burger.addEventListener('click', () => openMenu(burger.getAttribute('aria-expanded') !== 'true'));
-$('menu').addEventListener('click', e => { if (e.target.closest('a')) openMenu(false); });
-document.addEventListener('click', e => { if (!nav.contains(e.target)) openMenu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { openMenu(false); burger.focus(); } });
-const items = [...document.querySelectorAll('#menu a')].map(a => [a, $(a.getAttribute('href').slice(1))]);
-for (const [a, s] of items) if (s.hidden) a.parentElement.hidden = true;
-let tick = false;
-const onScroll = () => { tick = false; const max = root.scrollHeight - innerHeight, y = scrollY;
-  $('prog').style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-  let cur = null; for (const it of items) if (!it[1].hidden && it[1].getBoundingClientRect().top < innerHeight * .4) cur = it; if (max > 0 && y >= max - 4) cur = items[items.length-1];
-  for (const it of items) it === cur ? it[0].setAttribute('aria-current', 'true') : it[0].removeAttribute('aria-current'); };
-addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive: true});
-addEventListener('resize', onScroll); onScroll();
-const meta = document.querySelector('meta[name=theme-color]');
-const setTheme = (t, save) => { root.dataset.theme = t; $('theme').setAttribute('aria-label', t === 'dark' ? 'Switch to day' : 'Switch to night'); if (meta) meta.content = t === 'dark' ? '#0d0b22' : '#3a1f63';
-  if (save) { try { localStorage.setItem('theme', t); } catch (e) {} } };
-setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
-const flip = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(t, true); say(hk, line(t === 'dark' ? 'night' : 'day')); };
-$('theme').addEventListener('click', flip);
+if (!window.PAGE) return;
+const {S, $, esc, url, root, reduce, setTheme, flip} = window.PAGE, {HIKER, DOGSVG, BIKESVG} = window.CAST;
+window.PAGE.onflip = t => say(hk, line(t === 'dark' ? 'night' : 'day'));
 
 /* ---------- the playable scene: Aminur, his dog, the camp and the fire ---------- */
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
 const svg = $('scene'), box = $('scenebox'), bub = $('bubble'), act = $('act');
 const NS = 'http://www.w3.org/2000/svg';
 const DOG = String(S.dog || 'Grumpy');
@@ -127,57 +18,6 @@ let W = 0, Hh = 0, sc = 1;
 let base = .79; const ground = x => Hh * (base + 0.04 * Math.sin(x / W * Math.PI * 2.2 + 0.4) + 0.022 * Math.sin(x / W * Math.PI * 5.4 + 1.9));
 const mk = (tag, attrs, html) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (html) el.innerHTML = html; return el; };
 
-/* limbs are drawn hanging from their joint, so each one only needs an angle */
-const leg = (id, a, b) => `<g id="${id}"><path d="M-7.500-3C-8 10-6.500 20-5.500 29H5.500C7.500 19 8.500 8 7.500-3z" fill="${a}"/><g id="${id}k"><path d="M-5.500-3C-6.500 8-4.500 16-4.500 21H4.500C5.500 14 6.500 6 5.500-3z" fill="${a}"/><path d="M-5.500 15H5.500V20C8 22 13 22.500 14 26.500V28H-6z" fill="${b}"/><path d="M-6 27.500H14.500V30.500H-6z" fill="#f6ead9"/><path d="M-5.500 15H5.500V18H-5.500z" fill="#f6ead9" opacity=".85"/></g></g>`;
-const arm = (id, a, b) => `<g id="${id}"><path d="M-5.500-3C-6.500 6-5.500 14-4.500 21H4.500C6 14 6.500 5 5.500-3z" fill="${a}"/><g id="${id}k"><path d="M-4.500-2C-5 6-4.500 11-3.800 15H3.800C5 10 5 4 4.500-2z" fill="${a}"/><path d="M-4.200 13.500H4.200V17H-4.200z" fill="${b}"/><path d="M-3.600 16.500C-4.500 22-2.500 25 .5 25S5 21 3.600 16.500z" fill="#c98a66"/></g></g>`;
-const HIKER = `<g id="hB">
-  ${arm('hA2', '#0b7f86', '#08656b')}${leg('hL2', '#2d2450', '#6d3524')}
-  <g id="hT">
-    <path d="M-13-98C-26-99-30-90-30-78V-66C-30-60-25-57-13-58z" fill="#ffb22e"/><path d="M-30-80C-30-90-25-99-13-98V-88C-20-88-28-86-30-80z" fill="#ff8c2e"/><path d="M-27-74H-15V-62H-24C-26-62-27-64-27-66z" fill="#e58a14"/><path d="M-32-101C-32-105-28-106-20-106S-9-105-9-101-13-96-20-96-32-97-32-101z" fill="#ff4f8b"/><path d="M-26-106V-96M-14-106V-96" stroke="#b31e5a" stroke-width="2"/>
-    <path d="M-12-98C-6-103 7-103 12-97 15-86 14-70 14-56 5-52-6-52-13-56-14-70-15-86-12-98z" fill="#12a7a9"/><path d="M2-101C9-101 12-99 12-97 15-86 14-70 14-56 11-55 8-54 5-53 7-68 7-86 2-101z" fill="#fff4e2"/><path d="M8-100C11-99 12-98 12-97 15-86 14-70 14-56L10-54.500C12-68 12-86 8-100z" fill="#0d8a90"/>
-    <path d="M-13-61C-5-57 6-57 14-61V-55C5-51-6-51-13-55z" fill="#0b7f86"/><path d="M-10-99C-6-90-6-76-9-60" stroke="#e58a14" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-1-78H4" stroke="#ff4f8b" stroke-width="3" stroke-linecap="round"/>
-  </g>
-  <g id="hH">
-    <path d="M-4-106H7V-95C4-92-2-92-4-96z" fill="#a96f4e"/>
-    <path d="M-10-118C-10-130-3-134 4-134 12-134 15-127 15-120L18-115C18.500-113.500 17-113 15.500-113L15-107C14-102 9-101 4-101-5-101-10-108-10-118z" fill="#cf9069"/>
-    <path d="M-10-117C-8-108-5-108-2-111L1-115C3-109 9-109 15.500-110L15-106C13-99 7-98.500 3-99-6-100-10-108-10-117z" fill="#38241d"/>
-    <path id="hM" d="M9-106.500Q12-105 14.500-107" stroke="#f4d5bf" stroke-width="1.700" fill="none" stroke-linecap="round"/>
-    <path d="M-4-118C-7-120-9-116-6-113-4-111-2-113-2-115z" fill="#bd7c57"/>
-    <g id="hE"><ellipse cx="6.500" cy="-117.500" rx="2.600" ry="3" fill="#fff"/><ellipse cx="13" cy="-117.500" rx="2" ry="3" fill="#fff"/><g id="hP"><circle cx="7" cy="-117.300" r="1.600" fill="#1d1230"/><circle cx="13.300" cy="-117.300" r="1.500" fill="#1d1230"/></g></g>
-    <path id="hW" d="M3.500-122.500Q6.500-124.500 9-122.500M11.500-122.500Q13.500-124 15.500-122.500" stroke="#38241d" stroke-width="1.900" fill="none" stroke-linecap="round"/>
-    <path d="M-12-121C-13-136-6-143 4-143S18-136 17-122C8-126-3-126-12-121z" fill="#ff4f8b"/><path d="M-13-119C-13-124-12-126-10-126.500 0-131 9-130.500 17-127.500 19-126.500 19-122 18-121 8-125-3-124-12-118z" fill="#d42e6c"/><circle cx="3" cy="-145" r="4.600" fill="#fff4e2"/>
-    <g id="hS"><path d="M-9-119L3-120.500" stroke="#140c26" stroke-width="2"/><path d="M2-122H10.500L10-116.500C9-113.500 4-113.500 3-116.500zM11.500-122H18.500L18-116.500C17-114 13-114 12-116.500z" fill="#140c26"/><path d="M3.500-121H7L4.500-117zM13-121H15.500L13.500-117.500z" fill="#ff8ab4" opacity=".85"/></g>
-  </g>
-  ${leg('hL1', '#3d3166', '#8a4630')}${arm('hA1', '#17bcbb', '#0b7f86')}
-</g>`;
-
-const dleg = (id, c, p) => `<g id="${id}"><path d="M-6-4C-7 4-5 10-4 14H4C6 9 7 3 6-4z" fill="${c}"/><g id="${id}k"><path d="M-3.800-2L-3.200 9H3.500L4-2z" fill="${c}"/><path d="M-3.800 6.500H3.600C6.500 7.500 7.500 9.500 7.300 12H-4z" fill="${p}"/></g></g>`;
-const DOGSVG = `<g id="dB">
-  <g id="dT"><path d="M2 3C-10 2-22-6-24-19-25-29-18-37-9-37-14-32-13-26-7-21-2-17 4-10 5-3z" fill="#3b2437"/><path d="M-24-19C-25-29-18-37-9-37-14-32-13-27-9-23-14-24-20-23-24-19z" fill="#fbeedd"/><path d="M-20-12C-14-10-8-5-4 0" stroke="#563650" stroke-width="2" fill="none" stroke-linecap="round"/></g>
-  ${dleg('dL3', '#2a1829', '#a8683a')}${dleg('dL4', '#2a1829', '#a8683a')}
-  <path d="M-31-36C-29-47-12-48 2-46 14-46 24-50 31-42 35-33 29-21 18-19 6-15-10-17-20-19-31-20-34-27-31-36z" fill="#3b2437"/><path d="M-26-42C-16-47-4-46 6-45 0-42-14-41-26-42z" fill="#563650"/><path d="M-18-19C-6-23 8-22 18-19 6-14-8-15-18-19z" fill="#c98148"/>
-  ${dleg('dL1', '#3b2437', '#d9925a')}${dleg('dL2', '#3b2437', '#d9925a')}
-  <path d="M20-47C30-50 38-44 37-35 36-27 32-23 27-20 26-23 24-23 22-20 20-28 18-38 20-47z" fill="#fbeedd"/>
-  <g id="dH">
-    <path d="M19-50C20-63 29-70 40-68 46-67 50-63 51-58L60-54C63-52 62-47 58-46L48-44C42-40 30-38 24-42 20-44 19-47 19-50z" fill="#3b2437"/><path d="M42-59C46-60 50-59 52-57.500L60-54C63-52 62-47 58-46L48-44C43-42 38-43 37-47 36-52 38-57 42-59z" fill="#d9925a"/><path d="M39-68C42-63 45-60 50-59L46-57C40-58 37-62 36-68z" fill="#fbeedd"/>
-    <path id="dG" d="M46-45C46-38 48-35 51-35S55-38 54-46z" fill="#ff6f91"/>
-    <path d="M44-46.500C49-44 55-45 59-47.500" stroke="#2a1829" stroke-width="1.600" fill="none" stroke-linecap="round"/><path d="M57-55.500C60-56.500 63.500-55 63-52 62.500-50 59-50 57.500-51.500 56-53 56-55 57-55.500z" fill="#160d1f"/>
-    <g id="dE"><ellipse cx="41" cy="-58" rx="3" ry="3.300" fill="#fff"/><g id="dP"><circle cx="41.500" cy="-57.800" r="2.200" fill="#1d1230"/><circle cx="42.300" cy="-58.700" r=".7" fill="#fff"/></g></g><path d="M37.500-63.500Q40.500-65 43-63.500" stroke="#d9925a" stroke-width="2.600" fill="none" stroke-linecap="round"/>
-    <g id="dS"><path d="M24-60L37-60" stroke="#140c26" stroke-width="2"/><path d="M36-62.500H47L46-56C45-53 39-53 37.500-56zM48.500-62H53L52-57C51-55.500 49.500-56 49-57z" fill="#140c26"/><path d="M38-61.500H42L39.500-57z" fill="#ff8ab4" opacity=".85"/></g>
-    <g id="dK"><path d="M36-51L68-55" stroke="#8a4b2f" stroke-width="5" stroke-linecap="round"/><path d="M60-54L64-60" stroke="#8a4b2f" stroke-width="3" stroke-linecap="round"/></g>
-    <g id="dR"><path d="M2-3C-7-3-12 6-10 17-9 22-4 22-1 18 4 12 8 5 7 0z" fill="#25131f"/></g>
-  </g>
-  <g id="dX" opacity="0"><path d="M27-65C28-76 36-82 46-84 44-78 45-72 45-67z" fill="#ff3b52" transform="rotate(-8 36 -68)"/><path d="M25-64Q35-71 47-67" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="46" cy="-82" r="4" fill="#fff"/></g>
-  <path d="M18-46C24-41 32-40 39-42L36-36C30-34 24-35 19-39z" fill="#12b8b5"/><path d="M27-38L36-37 33-25z" fill="#12b8b5"/><circle cx="31" cy="-34" r="1.500" fill="#fff"/>
-</g>`;
-
-/* a small touring bike, drawn facing right, standing on the ground */
-const wheel = id => `<g id="${id}"><circle r="14" fill="none" stroke="#120b20" stroke-width="5.500"/><circle r="10.500" fill="none" stroke="#c9bfe0" stroke-width="1.400"/><path d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7" stroke="#c9bfe0" stroke-width="1.100"/><circle r="3" fill="#c9bfe0"/></g>`;
-const BIKESVG = `<g class="nightonly beam" pointer-events="none"><path d="M40-37L190-62V8L40-31z" fill="url(#hl)"/></g>${wheel('w1')}${wheel('w2')}
-  <path d="M-29-14L-4-13 10-16M29-14L19-44" stroke="#c9bfe0" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-12-12L-38-9" stroke="#d99a66" stroke-width="5" stroke-linecap="round"/>
-  <path d="M-11-26H10L13-10H-9z" fill="#4a3d6e"/><path d="M-9-22H11M-8-18H12M-8-14H12" stroke="#c9bfe0" stroke-width="1.300"/><path d="M-43-24C-42-36-20-36-16-25L-19-24C-23-30-36-30-40-23z" fill="#d42e6c"/><path d="M15-22C17-33 40-33 43-21L40-20C36-27 22-28 18-21z" fill="#d42e6c"/>
-  <path d="M-8-38C-4-46 16-47 21-37 20-30 2-28-7-30z" fill="#ff4f8b"/><path d="M-4-39C2-44 12-44 17-39 10-38 2-37-4-39z" fill="#ff9dbf"/><path d="M-36-36C-28-41-14-41-6-36L-8-30C-18-31-28-31-35-32z" fill="#38241d"/>
-  <path d="M19-44L12-53H5" stroke="#c9bfe0" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="25" cy="-39" r="6" fill="#c9bfe0"/><circle cx="27" cy="-39" r="4" fill="#ffe9a8"/>`;
 
 /* warm light from the sun side: a thin lit edge on everything that stands in the scene */
 const defs = mk('defs', {}, `<filter id="rim" x="-15%" y="-15%" width="130%" height="130%"><feOffset in="SourceAlpha" dx="-2.200" dy="1.600" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood class="s-rim"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="r"/></feMerge></filter>
@@ -372,7 +212,7 @@ function openPanel(id) { for (const p of ['mpanel', 'vpanel', 'fmpanel']) { $(p)
 for (const p of ['mpanel', 'vpanel', 'fmpanel']) $(p).querySelector('.x').addEventListener('click', () => openPanel(''));
 $('mbtn').addEventListener('click', () => openPanel(openP === 'mpanel' ? '' : 'mpanel'));
 document.addEventListener('pointerdown', e => { if (openP && !e.target.closest('.mpanel,.util')) openPanel(''); });
-$('encore').addEventListener('click', () => { openPanel(''); need('party').then(() => window.PARTY.open(), late); });
+$('encore').addEventListener('click', () => { openPanel(''); enter('party', () => window.PARTY.open()); });
 $('mreset').addEventListener('click', () => { done = []; gems = []; dug = false; try { localStorage.removeItem('missions'); localStorage.removeItem('gems'); } catch (e) {} showGoals(); showGems(); });
 
 /* hidden gems: only a riddle until found */
@@ -568,16 +408,18 @@ function playMode(v) {
 /* what to try next, in the corner */
 let objI = 0; function objective() { const left = GOALS.filter(g => !done.includes(g[0])), gl = GEMS.filter(g => !gems.includes(g[0])); const o = left.length ? ['Try this', left[objI % left.length][1]] : gl.length ? ['Hidden gem', gl[objI % gl.length][1]] : ['All done', 'The camp is yours']; $('obj').children[0].textContent = o[0]; $('obj').children[1].textContent = o[1]; $('obj').children[2].firstChild.style.width = Math.round(100 * (done.length + gems.length) / (GOALS.length + GEMS.length)) + '%'; }
 $('obj').addEventListener('click', () => { objI++; objective(); });
-$('goplay').addEventListener('click', () => playMode(true)); $('gocosy').addEventListener('click', () => { openPanel(''); need('cosy').then(() => window.COSY.open(), late); });
+$('goplay').addEventListener('click', () => playMode(true)); $('gocosy').addEventListener('click', () => { openPanel(''); enter('cosy', () => window.COSY.open()); });
 $('vbtn').addEventListener('click', () => { if (root.classList.contains('play')) playMode(false); else openPanel(openP === 'vpanel' ? '' : 'vpanel'); });
 let wasFull = false; document.addEventListener('fullscreenchange', () => { const f = !!document.fullscreenElement; if (wasFull && !f && !paused) playMode(false); wasFull = f; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !paused) { if (openP) openPanel(''); else if (GM.on) GM.close(); else playMode(false); } });
 /* cosy mode and the ride borrow the cast, and the camp rests meanwhile */
 let paused = false, inView = true;
 function setRun(v) { if (v && !running) { running = true; last = 0; if (ac) ac.resume(); requestAnimationFrame(loop); } else if (!v && running) { running = false; keys.l = keys.r = false; radio(false); if (ac) ac.suspend(); } }
-const got = {}, VER = ((document.currentScript || {}).src || '').split('?')[1];
-const fetchJs = n => got[n] = got[n] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = `assets/${n}.js${VER ? '?' + VER : ''}`; s.onload = ok; s.onerror = () => { delete got[n]; s.remove(); no(new Error(n)); }; document.head.append(s); });
-const need = n => n === 'cosy' ? fetchJs('cosy') : fetchJs('cosy').then(() => fetchJs(n)), late = () => toast('That did not load', 'Check your connection and try again');   // the ride and the surprise borrow the cast from cosy.js
+/* the big extras load when someone asks. The ride and the surprise borrow the cast from cosy.js, and all three share extras.css */
+const got = {}, SH = window.SHELL, piece = (n, ...f) => got[n] = got[n] || SH.load(...f).catch(e => { delete got[n]; throw e; });
+const base1 = () => piece('cosy', 'assets/extras.css', 'assets/cosy.js'), need = n => n === 'cosy' ? base1() : base1().then(() => piece(n, `assets/${n}.js`));
+const WORDS = {cosy: 'Lighting the lamps', ride: 'Filling the flask with chai', party: 'Setting up the fireworks'};
+const enter = (n, open) => { const w = SH.wait(WORDS[n], true); return need(n).then(() => { open?.(); w.done(); }, () => w.fail('That didn’t load. Check your connection.', () => enter(n, open))); };
 window.CAMP = {HIKER, DOG: DOGSVG, BIKE: BIKESVG, name: DOG, site: S, pause(v) { paused = v; if (v) { openPanel(''); if (bike.on) ride(false); } setRun(!v && inView); }};
 
 /* ---------- main loop ---------- */
@@ -707,13 +549,12 @@ function step(now) {
 }
 const ro = new ResizeObserver(() => layout()); ro.observe(svg);
 const io = new IntersectionObserver(es => { inView = es[0].isIntersecting; setRun(inView && !paused); }); io.observe(box);
-layout(); requestAnimationFrame(loop);
+layout(); requestAnimationFrame(loop); requestAnimationFrame(() => SH.ready());
 if (location.hash === '#play') playMode(true);
 
-/* ---------- the big extras load when someone asks for them ----------
-   Each one opens itself if its address is in the link, such as /#ride. */
-if (/^#(cosy|display|sleep)/.test(location.hash)) need('cosy'); else if (location.hash === '#ride') need('ride'); else if (location.hash === '#bravo') need('party');
-document.addEventListener('click', e => { if (!window.RIDE && e.target.closest?.('a[href="#ride"], [data-ride]')) { e.preventDefault(); need('ride').then(() => window.RIDE.open(), late); } });
+/* each extra opens itself if its address is in the link, such as /#ride */
+{ const h = location.hash, n = /^#(cosy|display|sleep)/.test(h) ? 'cosy' : h === '#ride' ? 'ride' : h === '#bravo' ? 'party' : ''; if (n) enter(n); }
+document.addEventListener('click', e => { if (!window.RIDE && e.target.closest?.('a[href="#ride"], [data-ride]')) { e.preventDefault(); enter('ride', () => window.RIDE.open()); } });
 for (const ev of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(ev, e => { const t = e.target.closest?.('a[href="#ride"], [data-ride], #gocosy, #vbtn'); if (t) need(t.id === 'gocosy' ? 'cosy' : 'ride').catch(() => {}); }, {passive: true});
 const greeting = () => { let seen = false; try { seen = !!localStorage.getItem('met'); localStorage.setItem('met', '1'); } catch (e) {} const h = new Date().getHours(); return line(h < 5 && Math.random() < .6 ? 'late' : seen ? 'back' : 'hello') || QUIPS[0]; };
 setTimeout(() => { if (bub.hidden && !drag) { say(hk, greeting()); waveT = 2; greetCd = 12; } }, 900);

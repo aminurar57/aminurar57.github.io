@@ -1,6 +1,6 @@
 /* © 2026 Aminur (github.com/aminurar57). All rights reserved. See LICENSE. */
 /* cosy.js: a quiet evening at camp, for a spare monitor or for falling asleep to.
-   Drawn on one canvas, with sounds made in the browser. It borrows the hiker, the dog and the bike from app.js (window.CAMP). */
+   Drawn on one canvas, with sounds made in the browser. It borrows the hiker, the dog and the bike from camp.js (window.CAMP). */
 (() => {
 'use strict';
 const C = window.CAMP; if (!C) return;

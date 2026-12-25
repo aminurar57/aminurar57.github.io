@@ -15,17 +15,19 @@
 <meta property="og:image" content="https://aminurar57.github.io/explorer/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#150f28">
-<script src="../assets/theme.js?v=37"></script>
+<script src="../assets/shell.js?v=38"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="../assets/site.css?v=37">
-<link rel="stylesheet" href="explorer.css?v=37">
+<link rel="expect" href="#cv" blocking="render">
+<link rel="stylesheet" href="../assets/shell.css?v=38">
+<link rel="stylesheet" href="../assets/site.css?v=38">
+<link rel="stylesheet" href="explorer.css?v=38">
 </head>
 <body class="xp">
 <a class="skip" href="#panel">Skip to the list of similar titles</a>
 <header class="xbar"><div class="xin">
-  <a class="back" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
+  <a class="back" data-home href="../#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Aminur</a>
   <h1>Film and series explorer</h1>
   <a class="how" href="#about">How it works</a>
 </div></header>
@@ -41,7 +43,8 @@
     <button type="button" class="btn sm" id="dice">Surprise me</button>
   </section>
   <section class="xin stagewrap">
-    <div class="stagebox">
+    <div class="stagebox" data-stage="in out">
+      <div class="ld" id="ld" data-say="Fetching the films and series|Placing the bubbles"></div>
       <canvas id="cv" aria-hidden="true"></canvas>
       <div class="tip" id="tip" hidden></div>
       <div class="zoom" id="zoom" hidden><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0">Reset</button></div>
@@ -87,8 +90,8 @@
     </div>
   </section>
 </main>
-<script src="../content.js?v=37"></script>
-<script src="data.js?v=37"></script>
-<script src="explorer.js?v=37"></script>
+<script defer src="../content.js?v=38"></script>
+<script defer data-kb="230" src="data.js?v=38"></script>
+<script defer src="explorer.js?v=38"></script>
 </body>
 </html>
