@@ -25,7 +25,7 @@ It has limits, and they're written down: series are untested, because the rating
 
 ## How I work
 
-- **Build it, look at it, change it.** The site went through nine rounds. Flowers and butterflies went in and came out again.
+- **Build it, look at it, change it.** The site has been redrawn again and again. Flowers and butterflies went in and came out again.
 - **Test before trusting.** Half the test films were kept out of the tuning.
 - **Say what doesn't work.** Every project lists its limits.
 - **Keep it simple to look after.** All the site's text is in one file, with no build step and nothing to install.
