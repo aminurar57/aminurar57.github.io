@@ -18,7 +18,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="drive.css?v=26">
+<link rel="stylesheet" href="drive.css?v=27">
 </head>
 <body class="pre">
 <canvas id="c" tabindex="-1" aria-label="The road ahead" role="img"></canvas>
@@ -34,6 +34,13 @@
   <p class="err" id="err" role="alert"></p>
 </main>
 
+<button type="button" class="exit" id="exit" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Exit</span></button>
+<div class="stop" id="stop" role="dialog" aria-modal="true" aria-labelledby="stoph" hidden><div class="panel">
+  <h2 id="stoph">Paused</h2><p id="stopp"></p>
+  <button type="button" class="big" id="s-go">Keep driving</button>
+  <button type="button" class="big alt" id="s-menu">Loud Miles start page</button>
+  <a class="big dark" id="s-home" href="../index.html#projects">Back to Aminur's site</a>
+</div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <section class="hud" id="hud" hidden aria-label="Driving">
   <div class="speed"><b id="spd">0</b><span id="unit">km/h</span></div>
@@ -59,19 +66,19 @@
 <input type="file" id="pic" accept="image/*" hidden>
 <div class="help" id="help" hidden></div>
 
-<script src="vendor/three.min.js?v=26"></script>
-<script src="../loud/sound.js?v=26"></script>
-<script src="../loud/scenes.js?v=26"></script>
-<script src="../loud/moods.js?v=26"></script>
-<script src="../loud/words.js?v=26"></script>
-<script src="js/loud-engine.js?v=26"></script>
-<script src="js/road.js?v=26"></script>
-<script src="js/world.js?v=26"></script>
-<script src="js/cars.js?v=26"></script>
-<script src="js/drive.js?v=26"></script>
-<script src="js/fx.js?v=26"></script>
-<script src="js/screen.js?v=26"></script>
-<script src="js/noise.js?v=26"></script>
-<script src="js/main.js?v=26"></script>
+<script src="vendor/three.min.js?v=27"></script>
+<script src="../loud/sound.js?v=27"></script>
+<script src="../loud/scenes.js?v=27"></script>
+<script src="../loud/moods.js?v=27"></script>
+<script src="../loud/words.js?v=27"></script>
+<script src="js/loud-engine.js?v=27"></script>
+<script src="js/road.js?v=27"></script>
+<script src="js/world.js?v=27"></script>
+<script src="js/cars.js?v=27"></script>
+<script src="js/drive.js?v=27"></script>
+<script src="js/fx.js?v=27"></script>
+<script src="js/screen.js?v=27"></script>
+<script src="js/noise.js?v=27"></script>
+<script src="js/main.js?v=27"></script>
 </body>
 </html>
