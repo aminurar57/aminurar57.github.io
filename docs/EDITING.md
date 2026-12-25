@@ -49,6 +49,7 @@ assets/theme.js   day / night, remembered per visitor
 assets/engine.js  the motorbike's sound, made in the browser (no audio files)
 assets/cosy.js    Cosy mode
 assets/ride.js    the endless ride
+assets/party.js   the surprise after all 12 missions (preview it at /#bravo)
 assets/preview.js the bubble preview in the projects section
 explorer/         the film and series explorer: page, data and Python model
 assets/site.css   design

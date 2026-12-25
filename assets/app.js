@@ -351,15 +351,15 @@ const STAR = 'M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200
 let toastT = 0, toastOn = false, toastP = 0;
 const toast = (a, b, pr = 1) => { if ((toastOn && pr < toastP)) return; toastOn = true; toastP = pr; $('toast').innerHTML = `<b>${esc(a)}</b><span>${esc(b)}</span>`; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; toastOn = false; }, pr ? 2600 : 1500); };
 function showGoals() {
-  $('stars').innerHTML = `<svg viewBox="0 0 20 20" class="${done.length ? 'on' : ''}" aria-hidden="true"><path d="${STAR}"/></svg>${done.length}/${GOALS.length}`; $('mreset').hidden = !done.length;
+  $('stars').innerHTML = `<svg viewBox="0 0 20 20" class="${done.length ? 'on' : ''}" aria-hidden="true"><path d="${STAR}"/></svg>${done.length}/${GOALS.length}`; $('mreset').hidden = !done.length; $('encore').hidden = done.length < GOALS.length;
   $('goals').innerHTML = GOALS.map(g => `<li class="${done.includes(g[0]) ? 'on' : ''}">${esc(g[1])}</li>`).join('');
-  $('mcount').textContent = done.length < 4 ? `${4 - done.length} more and ${DOG} gets his shades.` : done.length < GOALS.length ? `${GOALS.length - done.length} more for a surprise in the sky.` : 'All done. You know this camp well.'; E.dS.setAttribute('opacity', done.length >= 4 ? 1 : 0);
+  $('mcount').textContent = done.length < 4 ? `${4 - done.length} more and ${DOG} gets his shades.` : done.length < GOALS.length ? `${GOALS.length - done.length} more for a surprise.` : 'All done. You know this camp well.'; E.dS.setAttribute('opacity', done.length >= 4 ? 1 : 0);
 }
 function mission(id) {
   if (done.includes(id)) return; done.push(id); try { localStorage.setItem('missions', done.join(',')); } catch (e) {}
   showGoals(); objective(); const all = done.length === GOALS.length;
   toast(all ? 'All missions complete' : 'Mission complete', all ? 'Look up' : done.length === 4 ? `${DOG} earned his shades` : GOALS.find(g => g[0] === id)[2]);
-  if (done.length === 4 || all) { cool = 5; happyT = 5; } if (all) show = 4.5;
+  if (done.length === 4 || all) { cool = 5; happyT = 5; } if (all) { show = 4.5; setTimeout(() => { if (window.PARTY) window.PARTY.open(); }, 1900); }
 }
 let show = 0, showT = 0;
 /* panels: one open at a time, closed by the cross, Escape or a click outside */
@@ -368,6 +368,7 @@ function openPanel(id) { for (const p of ['mpanel', 'vpanel', 'fmpanel']) { $(p)
 for (const p of ['mpanel', 'vpanel', 'fmpanel']) $(p).querySelector('.x').addEventListener('click', () => openPanel(''));
 $('mbtn').addEventListener('click', () => openPanel(openP === 'mpanel' ? '' : 'mpanel'));
 document.addEventListener('pointerdown', e => { if (openP && !e.target.closest('.mpanel,.util')) openPanel(''); });
+$('encore').addEventListener('click', () => { openPanel(''); window.PARTY.open(); });
 $('mreset').addEventListener('click', () => { done = []; gems = []; dug = false; try { localStorage.removeItem('missions'); localStorage.removeItem('gems'); } catch (e) {} showGoals(); showGems(); });
 
 /* hidden gems: only a riddle until found */

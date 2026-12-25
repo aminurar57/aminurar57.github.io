@@ -135,6 +135,7 @@ window.SITE = {
   links: {
     linkedin: "https://www.linkedin.com/in/aminurar57/",
     github:   "https://github.com/aminurar57",
+    whatsapp: "aminur.7",  // your WhatsApp username, without the @
     email:    ""           // optional, e.g. "you@example.com"
   },
 
@@ -252,6 +253,17 @@ window.SITE = {
     { date: "2026-12", title: "A model that is 99.8% accurate and still useless", url: "" },
     { date: "2026-11", title: "Why I'm learning machine learning in public", url: "" }
   ],
+
+  // The surprise for anyone who finishes all 12 missions. {dog} becomes your dog's name.
+  // {name} is what they typed, if they typed anything.
+  surprise: {
+    shout: "You did it!",
+    banner: "12 out of 12!",
+    badge: "Camp champion",
+    title: "You finished the whole camp",
+    text: "All 12 missions. {dog} is impressed, and that almost never happens. Put your name on the badge and send it to me. I'd love to know you made it.",
+    message: "Hi Aminur! {name}I finished all 12 missions at your camp. {dog} says hello."
+  },
 
   // The endless ride. "stalls" is the story: one tea stall for each stretch of road. Every line here is yours to change.
   // {dog} becomes your dog's name. In "chatter", "me" is you and "dog" is the dog.

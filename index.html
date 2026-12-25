@@ -14,11 +14,11 @@
 <meta property="og:image" content="https://aminurar57.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3a1f63">
-<script src="assets/theme.js?v=19"></script>
+<script src="assets/theme.js?v=20"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="artifact-thumbnail" href="og.png">
 <link rel="preload" href="assets/fonts/hanken-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=19">
+<link rel="stylesheet" href="assets/site.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +66,7 @@
       <div class="mpanel" id="fmpanel" hidden><button type="button" class="x" aria-label="Close">×</button><b class="h">Camp FM</b>
         <p id="fmnow" aria-live="polite"></p><div class="btns"><button type="button" class="btn sm" id="fmnext">Next station</button><button type="button" class="btn sm" id="fmstop">Turn off</button></div><a class="opt" id="recap" target="_blank" rel="noopener noreferrer" hidden><b></b><span>Opens in YouTube Music</span></a></div>
       <div class="mpanel" id="mpanel" hidden><button type="button" class="x" aria-label="Close">×</button><b class="h">Missions</b><ul id="goals"></ul><small id="mcount"></small>
+        <button type="button" class="opt" id="encore" hidden><b>Your surprise</b><span>Watch it again, or get your badge.</span></button>
         <button type="button" class="opt" id="golights"><b>Start lights</b><span id="lbest">Five red lights. How fast do you react?</span></button>
         <b class="h">Hidden gems <span id="gcount"></span></b><ul id="gems" class="gems"></ul>
         <form id="cheat"><label for="code">Enter a cheat</label><div><input id="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit" class="btn sm">Go</button></div><small id="cheatmsg" role="status"></small></form>
@@ -136,6 +137,18 @@
     <p class="rkeys"><kbd>Space</kbd> jump, hold to flip <kbd>S</kbd> wheelie <kbd>D</kbd> faster <kbd>A</kbd> brake <kbd>H</kbd> horn</p><p class="rkeys rtap">Tap to jump. Hold in the air to flip, let go to land.</p></div>
 </div>
 
+<div id="party" hidden>
+  <canvas id="pcv" aria-hidden="true"></canvas>
+  <div class="pcard2" id="pcard" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+    <button type="button" class="px" id="pclose" aria-label="Close">×</button>
+    <canvas id="pbadge" width="1080" height="1080" role="img" aria-label="Your camp badge, with the dog wearing a medal"></canvas>
+    <div class="pin"><h2 id="ptitle"></h2><p id="ptext"></p>
+      <label for="pname">Your name <span>(optional)</span></label><input id="pname" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+      <div class="pbtns"><a id="pwa" class="wa" target="_blank" rel="noopener noreferrer">Tell me on WhatsApp</a><a id="pli" class="li" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a><button type="button" id="psave">Save the badge</button></div>
+      <p class="pnote" id="pnote" role="status"></p></div>
+  </div>
+</div>
+
 <div id="cosy" hidden>
   <canvas id="ccv" aria-hidden="true"></canvas>
   <div class="cclock" id="cclock"><b id="ctime">0:00<span id="cap"></span></b><p id="cdate"></p></div>
@@ -153,11 +166,12 @@
   </div>
 </div>
 
-<script src="content.js?v=19"></script>
-<script src="assets/engine.js?v=19"></script>
-<script src="assets/preview.js?v=19"></script>
-<script src="assets/app.js?v=19"></script>
-<script src="assets/cosy.js?v=19"></script>
-<script src="assets/ride.js?v=19"></script>
+<script src="content.js?v=20"></script>
+<script src="assets/engine.js?v=20"></script>
+<script src="assets/preview.js?v=20"></script>
+<script src="assets/app.js?v=20"></script>
+<script src="assets/cosy.js?v=20"></script>
+<script src="assets/ride.js?v=20"></script>
+<script src="assets/party.js?v=20"></script>
 </body>
 </html>
