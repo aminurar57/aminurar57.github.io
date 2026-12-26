@@ -86,31 +86,36 @@ A flash check keeps the big changes of light under three a second in Party. In C
 - `scenes.js`: the scenes and colours
 - `garden.js`: the Bougainvillea scene: sky, water, weather and light
 - `bloom.js`: its plant, wind and falling petals, in 3D
+- `hush.js`: its sounds: water, wind, rain, birds and crickets, made by code
 - `thumbs.jpg`: the gallery pictures, six across, in the same order as `scenes.js`
 - `words.js`: the lettering
 - `youtube.js`: the player
 
 ## Bougainvillea
 
-A branch in flower over still water, another leaning over the lake further out, a few stones, an empty boat, and hills far away. Everything is a real shape in one space, measured in metres: the eye is a foot above the water, the branch hangs a metre away, the second one is at five metres and the boat at fifty. So near things slide past far ones, a petal gets smaller as it drifts away, and the lens blurs things by their true distance.
+A branch in flower over still water, another leaning over the lake further out, mossy stones with grass between them, lotus on their round leaves, fish under the surface, a dragonfly, an empty boat with a lantern, and hills far away. Everything is a real shape in one space, measured in metres: the eye is a foot above the water, the branch hangs a metre away, the second one is at five metres and the boat at fifty. So near things slide past far ones, a petal gets smaller as it drifts away, and the lens blurs things by their true distance.
 
-**What you can change** (the sun and cloud button, or the Garden tab): eight ready-made pictures, eight kinds of flower, four views, eight times of day (one follows your clock, one lets a slow day pass), six kinds of weather, and the phase of the moon. The boat, stones, birds, shooting stars, fireflies and lamps can each be there or not. Six sliders set the wind, falling petals, blossoms, soft focus, how far the eye wanders, and the ripples. "Link to this look" keeps all of it, for example `/loud/#scene=bougainvillea&time=moonlight&flowers=white&view=close-up`.
+**What you can change** (the sun and cloud button, or the Garden tab): twelve ready-made pictures, eight kinds of flower, six views (one of them a slow tour that drifts between the others), eight times of day (one follows your clock, one lets a slow day pass), six kinds of weather, and the phase of the moon. The boat, stones, birds, shooting stars, fireflies, lamps, lotus, fish, dragonfly, grass and far lights can each be there or not. Seven sliders set the wind, falling petals, blossoms, soft focus, how far the eye wanders, the ripples, and the garden's own sounds, which are off until you turn them up.
+
+**Grow a new branch** (the button under the flowers, or J): the old one draws back and another grows in its place, a different shape each time. "Link to this look" keeps its number, so whoever opens the link gets the same branch.
+
+**What changes by itself:** dew sits on the petals at dawn and drops of water in the rain. The lotus opens in the morning and closes at night. The boat's lantern and the lights on the far shore come on at dusk, and the Milky Way comes out when the moon is a thin crescent. Snow settles on the stones, the leaves and the flowers. "Link to this look" keeps all of this too, for example `/loud/#scene=bougainvillea&time=moonlight&flowers=white&view=close-up`.
 
 **What the music does:** it touches things lightly. The glow round the sun breathes with the bass, the water glints with the high notes, each note of the tune warms a few flowers and leaves one small ring on the water, the branch nods with the beat, and now and then one petal lets go on the first beat of a bar.
 
-**What you can touch:** move the pointer and the eye moves with it. Sweep through the branch and it swings. Tap the flowers and a petal or two let go. Tap the water and a ring spreads from that spot.
+**What you can touch:** move the pointer and the eye moves with it. Sweep through the branch and it swings. Tap the flowers and a petal or two let go. Tap the water, a ring spreads from that spot and the fish come to see what fell in.
 
 How it works (`bloom.js`, with the sky and water in `garden.js`):
 
-- **The plant** grows from a number, so it's always the same one: 316 flowers on the near branch, each three papery bracts round three slim tubes with cream stars. No pictures of flowers are downloaded. The veins and the crumple are drawn once by the graphics card.
+- **The plant** grows from a number, so the same number always gives the same branch: over 300 flowers on the near one, each three papery bracts round three slim tubes with cream stars. It grows as you watch: the cane first, then twigs and leaves, then buds that open one after another. No pictures of flowers are downloaded. The veins and the crumple are drawn once by the graphics card.
 - **The wind** comes in gusts. The gust that swings the branch is the same one you then see running out across the water.
 - **The branch** bends at every joint, each joint a spring that carries everything beyond it. Twigs swing from the branch and flowers from the twigs, each at its own pace.
-- **A falling petal** is a thin plate in the air: slow when it falls flat, quick when it falls edge on, and pushed hardest on the edge that leads, which is what makes it flutter and tip over. It lands, leaves a ring, floats, and goes under after half a minute. Later a new flower opens where it was.
+- **A falling petal** is a thin plate in the air: slow when it falls flat, quick when it falls edge on, and pushed hardest on the edge that leads, which is what makes it flutter and tip over. It lands, leaves a ring, floats, and goes under after half a minute. On a stone or a lotus leaf it stays until a gust takes it. Later a new flower opens where it was.
 - **The light** comes from the same sun you see. Petals glow when it shines through them and shade each other.
-- **The water** mirrors the plant, the stones and the boat in the right places, and each small wave mirrors the piece of sky it leans towards.
+- **The water** mirrors the plant, the stones and the boat in the right places, and each small wave mirrors the piece of sky it leans towards. Close by you can see through it, to the bed, the net of light on it, and the fish. Small ripples run out from the stones.
 - **The clouds** are a picture, simulated in three dimensions by `tools/clouds.c`.
 
-About 280,000 triangles a picture. A slow computer gets simpler petals and fewer pixels by itself.
+About 300,000 triangles a picture. A slow computer gets simpler petals and fewer pixels by itself.
 
 ## Limits
 
