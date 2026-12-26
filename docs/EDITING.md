@@ -65,8 +65,8 @@ assets/ride.js    the endless ride
 assets/party.js   the surprise after all 10 missions (preview it at /#bravo)
 assets/preview.js the bubble preview in the projects section
 explorer/         the film and series explorer: page, data and Python model
-loud/             the music visualizer: sound.js listens, scenes.js draws, garden.js is the Bougainvillea scene (its pictures come from tools/bougainvillea.py and tools/clouds.c), moods.js matches songs to looks, words.js does the lettering, youtube.js is the player, loud.js runs the page, grumpy.js is the dog, thumbs.jpg holds the gallery pictures in the same order as scenes.js
-drive/            Loud Miles, the endless drive. It borrows sound.js, garden.js, scenes.js, moods.js and words.js from loud/, so after changing those, open /drive/ and check the car's screen
+loud/             the music visualizer: sound.js listens, ear.js finds the beat in the background (ear-tap.js hands it the sound, ear-net.js is what it has learned), scenes.js draws, garden.js is the Bougainvillea scene (its pictures come from tools/bougainvillea.py and tools/clouds.c), moods.js matches songs to looks, words.js does the lettering, youtube.js is the player, loud.js runs the page, grumpy.js is the dog, thumbs.jpg holds the gallery pictures in the same order as scenes.js
+drive/            Loud Miles, the endless drive. It borrows sound.js, ear.js, garden.js, scenes.js, moods.js and words.js from loud/, so after changing those, open /drive/ and check the car's screen
 assets/site.css   design of the home page, notes and explorer
 assets/extras.css design of Cosy mode, the ride and the surprise (loads with them)
 assets/fonts/     Hanken Grotesk and DM Mono, self-hosted (SIL Open Font License, see OFL.txt)

@@ -57,7 +57,7 @@ function mood(i) { if (i >= 0 && MD.list[i].party) O.party = true; O.mood = i; f
 /* called every frame, even when the screen is out of sight, because the road and the lights listen too */
 function step(dt) {
   const on = !!S.kind() && !S.isPaused(); if (on) S.listen(dt, 1); else pretend(dt);
-  time += dt; SC.tick(dt, S, easy()); { const v = .32 + .22 * O.speed / 100; flow += dt * (v + (O.speed / 100 - v) * Math.max(0, M.party)) * (.55 + M.vol * 1.1 + (easy() ? 0 : M.kick * .55 * O.punch / 100)) * (1 - M.tense * .35); } fade = Math.min(1, fade + dt * (easy() ? .3 : 1.1)); colours(dt); if (inGarden()) GD.step(dt, M, O); for (let i = 2; i < 12; i += 3) rip[i] += dt;
+  time += dt; SC.tick(dt, S, easy(), SC.list[O.scene].name); { const v = .32 + .22 * O.speed / 100; flow += dt * (v + (O.speed / 100 - v) * Math.max(0, M.party)) * (.55 + M.vol * 1.1 + (easy() ? 0 : M.kick * .55 * O.punch / 100)) * (1 - M.tense * .35); } fade = Math.min(1, fade + dt * (easy() ? .3 : 1.1)); colours(dt); if (inGarden()) GD.step(dt, M, O); for (let i = 2; i < 12; i += 3) rip[i] += dt;
   if (on && S.drops !== seen) { seen = S.drops; dropAt = time; if (!easy() && O.auto && swapT > 14) shuffle(false); }
   if (on && O.auto && !S.quiet) { swapT += dt; const n = S.beats - lastSwap, stays = O.auto * (easy() ? 3 : 1); if (S.hit && (S.locked ? n >= stays - 2 && S.down : n >= stays) || swapT > stays * 1.5) shuffle(false); }
   if (O.mood === -3 || O.mood === -1 && on && !S.nature) feel(dt); wordStep(dt);
