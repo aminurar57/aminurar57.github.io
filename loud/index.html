@@ -18,10 +18,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<script src="../assets/shell.js?v=41"></script>
+<script src="../assets/shell.js?v=42"></script>
 <link rel="expect" href="#poster" blocking="render">
-<link rel="stylesheet" href="../assets/shell.css?v=41">
-<link rel="stylesheet" href="loud.css?v=41">
+<link rel="stylesheet" href="../assets/shell.css?v=42">
+<link rel="stylesheet" href="loud.css?v=42">
 </head>
 <body>
 <main>
@@ -66,7 +66,7 @@
   <div class="pick"><button type="button" class="ib" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button type="button" class="sc" id="sceneb" title="All scenes"><b id="scene" aria-live="polite"></b></button>
   <button type="button" class="ib" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="acts"><button type="button" class="ib" id="skyb" aria-label="Time of day and weather" title="Time of day and weather" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8.500" r="3.200"/><path d="M8.500 1.800v1M1.800 8.500h1M3.800 3.800l.7.700M13.200 3.800l-.7.700M3.800 13.200l.7-.7"/><path d="M9.500 20h8a3.700 3.700 0 0 0 .5-7.350 5 5 0 0 0-9.300 1.250A3.100 3.100 0 0 0 9.500 20z"/></svg></button>
+  <div class="acts"><button type="button" class="ib" id="skyb" aria-label="Garden options" title="Garden options" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8.500" r="3.200"/><path d="M8.500 1.800v1M1.800 8.500h1M3.800 3.800l.7.700M13.200 3.800l-.7.700M3.800 13.200l.7-.7"/><path d="M9.500 20h8a3.700 3.700 0 0 0 .5-7.350 5 5 0 0 0-9.300 1.250A3.100 3.100 0 0 0 9.500 20z"/></svg></button>
   <button type="button" class="vb" id="vibe" title="Calm or Party (V)">Calm</button>
   <button type="button" class="ib" id="fav" aria-pressed="false" aria-label="Favourite" title="Favourite (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5.500 15.500 3.500 12 3.500 8.900A4.400 4.400 0 0 1 12 7.300a4.400 4.400 0 0 1 8.500 1.600c0 3.100-2 6.600-8.500 11.100z"/></svg></button>
   <button type="button" class="ib" id="stay" aria-pressed="false" aria-label="Stay on this scene" title="Stay on this scene (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.500h6l-1 6 3.500 3.500v1.500h-11V13L10 9.500z"/><path d="M12 14.500v6"/></svg></button>
@@ -82,7 +82,10 @@
     <h2>Move to a new scene</h2><div class="chips" id="autos"></div><label class="ck"><span>Jump when the beat drops</span><input type="checkbox" role="switch" id="c-drops"></label>
     <h2>Sleep timer</h2><div class="chips" id="sleeps"></div>
     <h2>Company</h2><label class="ck"><span>Grumpy listens too</span><input type="checkbox" role="switch" id="c-dog"></label></div>
-  <div id="t-look" role="tabpanel" aria-label="Look"><div id="skybox" hidden><h2>Time of day</h2><div class="chips" id="times"></div><h2>Weather</h2><div class="chips" id="weathers"></div></div><h2>Colours</h2><div class="pals" id="pals"></div><div class="own" id="own" hidden><input type="color" aria-label="Darkest colour"><input type="color" aria-label="Second colour"><input type="color" aria-label="Third colour"><input type="color" aria-label="Brightest colour"></div>
+  <div id="t-look" role="tabpanel" aria-label="Look"><div id="skybox" hidden><h2>Ready-made</h2><div class="chips" id="glooks"></div><h2>Flowers</h2><div class="blooms" id="gcols"></div><h2>View</h2><div class="chips" id="gviews"></div><h2>Time of day</h2><div class="chips" id="times"></div><h2>Weather</h2><div class="chips" id="weathers"></div>
+    <h2>Also there</h2><div class="chips" id="gwiths"></div><h2>Moon</h2><div class="chips" id="gmoons"></div>
+    <h2>By hand</h2><label class="sl">Wind<input type="range" id="s-gwind" min="0" max="100"></label><label class="sl">Falling petals<input type="range" id="s-gfall" min="0" max="100"></label><label class="sl">Blossoms<input type="range" id="s-gfull" min="8" max="100"></label><label class="sl">Soft focus<input type="range" id="s-gblur" min="0" max="100"></label><label class="sl">Wandering eye<input type="range" id="s-gdrift" min="0" max="100"></label><label class="sl">Ripples<input type="range" id="s-gwater" min="0" max="100"></label></div>
+    <div id="colbox"><h2>Colours</h2><div class="pals" id="pals"></div><div class="own" id="own" hidden><input type="color" aria-label="Darkest colour"><input type="color" aria-label="Second colour"><input type="color" aria-label="Third colour"><input type="color" aria-label="Brightest colour"></div></div>
     <h2>Finish</h2><div class="chips" id="fins"></div><h2>On top</h2><div class="chips" id="layers"></div><h2>Mirrors</h2><div class="chips" id="mirrors"></div>
     <details><summary>Fine tuning</summary><label class="sl">Speed<input type="range" id="s-speed" min="20" max="250"></label><label class="sl">Glow<input type="range" id="s-glow" min="0" max="200"></label><label class="sl">Trails<input type="range" id="s-trail" min="0" max="96"></label><label class="sl">Colour split<input type="range" id="s-split" min="0" max="200"></label></details>
     <h2>Save or share</h2><div class="chips"><button type="button" id="shot">Picture</button><button type="button" id="rec">15-second clip</button><button type="button" id="share">Link to this look</button></div></div>
@@ -99,19 +102,20 @@
     <h2>Timing</h2><p class="say">Bluetooth speakers often play late. Slide right to run the picture early.</p><input type="range" id="s-nudge" min="-250" max="250" step="5" aria-label="Timing"><p class="say" id="nudgen"></p>
     <h2>Strength</h2><label class="sl">Beat punch<input type="range" id="s-punch" min="0" max="180"></label><label class="sl">Sensitivity<input type="range" id="s-sense" min="40" max="220"></label></details></div>
   <p class="say" id="msg" role="status"></p>
-  <details class="keys"><summary>Keyboard</summary><p><kbd>←</kbd><kbd>→</kbd> scene <kbd>V</kbd> calm or party <kbd>R</kbd> surprise me <kbd>H</kbd> favourite <kbd>S</kbd> stay <kbd>↑</kbd><kbd>↓</kbd> volume <kbd>T</kbd> tap the beat <kbd>W</kbd> words <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>N</kbd> finish <kbd>L</kbd> on top <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>D</kbd> time and <kbd>E</kbd> weather in Bougainvillea <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p></details>
+  <details class="keys"><summary>Keyboard</summary><p><kbd>←</kbd><kbd>→</kbd> scene <kbd>V</kbd> calm or party <kbd>R</kbd> surprise me <kbd>H</kbd> favourite <kbd>S</kbd> stay <kbd>↑</kbd><kbd>↓</kbd> volume <kbd>T</kbd> tap the beat <kbd>W</kbd> words <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>N</kbd> finish <kbd>L</kbd> on top <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>D</kbd> time, <kbd>E</kbd> weather, <kbd>B</kbd> flowers and <kbd>A</kbd> view in Bougainvillea <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p></details>
 </aside>
 <button type="button" class="gx ui" id="gx" aria-label="Hide Grumpy" hidden><svg class="gone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="11" r="2.200"/><circle cx="9.700" cy="7" r="2.200"/><circle cx="14.300" cy="7" r="2.200"/><circle cx="18.500" cy="11" r="2.200"/></svg></button>
 <div class="drop" id="drop" hidden><b>Drop your songs</b></div>
 </main>
-<script defer src="../content.js?v=41"></script>
-<script defer src="grumpy.js?v=41"></script>
-<script defer src="sound.js?v=41"></script>
-<script defer src="garden.js?v=41"></script>
-<script defer data-kb="42" src="scenes.js?v=41"></script>
-<script defer src="moods.js?v=41"></script>
-<script defer src="words.js?v=41"></script>
-<script defer src="youtube.js?v=41"></script>
-<script defer src="loud.js?v=41"></script>
+<script defer src="../content.js?v=42"></script>
+<script defer src="grumpy.js?v=42"></script>
+<script defer src="sound.js?v=42"></script>
+<script defer data-kb="24" src="bloom.js?v=42"></script>
+<script defer src="garden.js?v=42"></script>
+<script defer data-kb="42" src="scenes.js?v=42"></script>
+<script defer src="moods.js?v=42"></script>
+<script defer src="words.js?v=42"></script>
+<script defer src="youtube.js?v=42"></script>
+<script defer src="loud.js?v=42"></script>
 </body>
 </html>

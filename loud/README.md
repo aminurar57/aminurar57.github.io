@@ -84,20 +84,33 @@ A flash check keeps the big changes of light under three a second in Party. In C
 
 - `moods.js`: what each mood looks like
 - `scenes.js`: the scenes and colours
-- `garden.js`: the Bougainvillea scene
+- `garden.js`: the Bougainvillea scene: sky, water, weather and light
+- `bloom.js`: its plant, wind and falling petals, in 3D
 - `thumbs.jpg`: the gallery pictures, six across, in the same order as `scenes.js`
 - `words.js`: the lettering
 - `youtube.js`: the player
 
 ## Bougainvillea
 
-A branch in flower over still water, one soft branch behind it, a few blossoms by the lens, and hills far away. Pick sunset, sunrise, day or moonlight, or let a slow day pass. The weather can be clear, cloudy, misty, rainy, snowy or breezy. A link like `/loud/#scene=bougainvillea&time=sunrise&weather=mist` opens it ready.
+A branch in flower over still water, another leaning over the lake further out, a few stones, an empty boat, and hills far away. Everything is a real shape in one space, measured in metres: the eye is a foot above the water, the branch hangs a metre away, the second one is at five metres and the boat at fifty. So near things slide past far ones, a petal gets smaller as it drifts away, and the lens blurs things by their true distance.
 
-The music touches it lightly: the glow round the sun breathes with the bass, the water glints with the high notes, each note of the tune warms a few petals and leaves one small ring on the water, the branch nods with the beat, and now and then one petal lets go on the first beat of a bar.
+**What you can change** (the sun and cloud button, or the Garden tab): eight ready-made pictures, eight kinds of flower, four views, eight times of day (one follows your clock, one lets a slow day pass), six kinds of weather, and the phase of the moon. The boat, stones, birds, shooting stars, fireflies and lamps can each be there or not. Six sliders set the wind, falling petals, blossoms, soft focus, how far the eye wanders, and the ripples. "Link to this look" keeps all of it, for example `/loud/#scene=bougainvillea&time=moonlight&flowers=white&view=close-up`.
 
-Move the pointer and the picture leans a little, near things more than far ones. Touch the flowers and a petal or two let go. Touch the water and it answers with a ring.
+**What the music does:** it touches things lightly. The glow round the sun breathes with the bass, the water glints with the high notes, each note of the tune warms a few flowers and leaves one small ring on the water, the branch nods with the beat, and now and then one petal lets go on the first beat of a bar.
 
-The flowers were modelled and rendered in Blender by a script (`tools/bougainvillea.py`): three papery bracts to a bloom, each with its own veins, crumple and shade, once in the light of the sky and once with a low sun behind them. `garden.js` mixes the two in the colours of the hour, and mirrors the branch in the water. The clouds were simulated in three dimensions (`tools/clouds.c`) and are lit by the same sun, and each small wave mirrors the piece of sky it leans towards.
+**What you can touch:** move the pointer and the eye moves with it. Sweep through the branch and it swings. Tap the flowers and a petal or two let go. Tap the water and a ring spreads from that spot.
+
+How it works (`bloom.js`, with the sky and water in `garden.js`):
+
+- **The plant** grows from a number, so it's always the same one: 316 flowers on the near branch, each three papery bracts round three slim tubes with cream stars. No pictures of flowers are downloaded. The veins and the crumple are drawn once by the graphics card.
+- **The wind** comes in gusts. The gust that swings the branch is the same one you then see running out across the water.
+- **The branch** bends at every joint, each joint a spring that carries everything beyond it. Twigs swing from the branch and flowers from the twigs, each at its own pace.
+- **A falling petal** is a thin plate in the air: slow when it falls flat, quick when it falls edge on, and pushed hardest on the edge that leads, which is what makes it flutter and tip over. It lands, leaves a ring, floats, and goes under after half a minute. Later a new flower opens where it was.
+- **The light** comes from the same sun you see. Petals glow when it shines through them and shade each other.
+- **The water** mirrors the plant, the stones and the boat in the right places, and each small wave mirrors the piece of sky it leans towards.
+- **The clouds** are a picture, simulated in three dimensions by `tools/clouds.c`.
+
+About 280,000 triangles a picture. A slow computer gets simpler petals and fewer pixels by itself.
 
 ## Limits
 

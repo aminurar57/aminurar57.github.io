@@ -22,7 +22,8 @@ Common edits:
 | Change the playlist on the radio | edit `recap` |
 | Offer a playlist in Loud Colours | add `{ name, url }` to `loudPlaylists` (public or unlisted) |
 | Change what a mood looks like | edit `loud/moods.js` |
-| Change Bougainvillea's times or weather | edit `TIMES`, `KEYS` (the sky colours) and `WEATHER` in `loud/garden.js` |
+| Change Bougainvillea's choices | edit the lists at the top of `loud/garden.js`: `TIMES`, `WEATHER`, `FLOWERS`, `VIEWS`, `EXTRAS`, `LOOKS` (the ready-made ones), and `KEYS` for the sky colours. Add new ones at the end |
+| Change the plant itself | edit `PLANTS` in `loud/bloom.js`: where each branch grows, how many flowers it carries and how stiff it is |
 | Hide the bubble preview | delete the `mini: "bubbles"` line; `explorer/model/5_preview.py` picks the titles |
 | Move a skill on the route | change its month in `learning`; it sits under the `roadmap` stage that month falls in |
 | Add a new project | replace one of the `status: "soon"` placeholder blocks in `projects` |
@@ -65,8 +66,8 @@ assets/ride.js    the endless ride
 assets/party.js   the surprise after all 10 missions (preview it at /#bravo)
 assets/preview.js the bubble preview in the projects section
 explorer/         the film and series explorer: page, data and Python model
-loud/             the music visualizer: sound.js listens, ear.js finds the beat in the background (ear-tap.js hands it the sound, ear-net.js is what it has learned), scenes.js draws, garden.js is the Bougainvillea scene (its pictures come from tools/bougainvillea.py and tools/clouds.c), moods.js matches songs to looks, words.js does the lettering, youtube.js is the player, loud.js runs the page, grumpy.js is the dog, thumbs.jpg holds the gallery pictures in the same order as scenes.js
-drive/            Loud Miles, the endless drive. It borrows sound.js, ear.js, garden.js, scenes.js, moods.js and words.js from loud/, so after changing those, open /drive/ and check the car's screen
+loud/             the music visualizer: sound.js listens, ear.js finds the beat in the background (ear-tap.js hands it the sound, ear-net.js is what it has learned), scenes.js draws, garden.js is the Bougainvillea scene and bloom.js its plant, in 3D (only the clouds are a picture, made by tools/clouds.c and tools/clouds.py), moods.js matches songs to looks, words.js does the lettering, youtube.js is the player, loud.js runs the page, grumpy.js is the dog, thumbs.jpg holds the gallery pictures in the same order as scenes.js
+drive/            Loud Miles, the endless drive. It borrows sound.js, ear.js, bloom.js, garden.js, scenes.js, moods.js and words.js from loud/, so after changing those, open /drive/ and check the car's screen
 assets/site.css   design of the home page, notes and explorer
 assets/extras.css design of Cosy mode, the ride and the surprise (loads with them)
 assets/fonts/     Hanken Grotesk and DM Mono, self-hosted (SIL Open Font License, see OFL.txt)
