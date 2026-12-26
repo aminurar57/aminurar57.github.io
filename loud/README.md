@@ -18,23 +18,25 @@ A full-screen music visualizer that runs in the browser. **[Turn it up](https://
 
 1. A Fourier transform splits the sound into 256 bands, spaced the way we hear pitch.
 2. An automatic volume control keeps a quiet phone and a loud speaker looking alike.
-3. The beat is found by `ear.js`, which runs in the background on the sound's own clock, so a slow picture can't make it miss anything. A small network ([BeatNet](https://github.com/mjhydri/BeatNet)) says how much each moment feels like a beat, or the first beat of a bar. A tracker then follows every tempo from 55 to 214 and every place in the bar at once, in three and in four, and keeps the story that fits best.
+3. The beat is found by `ear.js`, which runs in the background on the sound's own clock, so a slow picture can't make it miss anything. Three small networks ([BeatNet](https://github.com/mjhydri/BeatNet)) say how much each moment feels like a beat, or the first beat of a bar. A tracker then follows every tempo from 55 to 214 and every place in the bar at once, in three and in four, and keeps the story that fits best. For the first beat it also listens for new chords, new bass notes and heavy drums. A song file is heard from start to end while its first seconds play, so after that every beat is known, even when the tempo moves.
 4. Three fast ears listen for kick, snare and hats 200 times a second.
 5. A beat can be seen coming, so the picture is timed to the moment you hear it. It waits for a slow Bluetooth speaker by itself, as far as the browser reports the delay, and starts a touch early to make up for the screen.
 6. When the bass goes missing for a while and comes back, that's the drop.
 7. Tempo, drumminess and brightness give a rough guess at the mood.
 8. The note that jumps out of the tune is followed as it moves. Low notes land on the left, high ones on the right.
 
-Measured on 41 one-minute clips (real songs, made-up ones with known beats, and some replayed as if through a microphone in a room):
+Measured on 76 clips of about a minute: real songs, made-up ones with known beats (some that speed up, slow down or wander), and some replayed as if through a microphone in a room.
 
-| | Before | Now |
-| --- | --- | --- |
-| Beats right, at 60 pictures a second | 75% | 91% |
-| Beats right on a slow computer, at 22 | 48% | 91% |
-| Within 30 thousandths of a second | 24% | 78% |
-| First beat of the bar | 28% | 62% |
+| | First version | Listening live | Your own song file |
+| --- | --- | --- | --- |
+| Beats right, at 60 pictures a second | 72% | 92% | 94% |
+| Beats right on a slow computer, at 22 | 47% | 90% | |
+| Within 30 thousandths of a second | 22% | 82% | 91% |
+| First beat of the bar | 25% | 71% | 76% |
 
-Right means within 70 thousandths of a second, the usual limit in beat research, and half or double the tempo counts as right. For the real songs the answers come from another program, madmom, not from a person. The network is about 420 KB and only loads when music starts. A browser without AudioWorklet uses the older, simpler way.
+Right means within 70 thousandths of a second, the usual limit in beat research, and half or double the tempo counts as right. For the real songs the answers come from another program, madmom, not from a person; three of them were half a bar out and were put right by hand. The clues for the first beat were learned from 50 of these clips, so a new song may do a little worse.
+
+The first network (about 270 KB) is fetched while the start page is up, and two more like it once music plays, unless the browser asks to save data or the computer is slow. A browser without AudioWorklet uses the older, simpler way. Checked in Chromium, Firefox and WebKit, the engine in Safari.
 
 ## What you can change
 
@@ -120,8 +122,8 @@ About 300,000 triangles a picture. A slow computer gets simpler petals and fewer
 ## Limits
 
 - The mood is a guess from the sound. It can't hear words or feelings, and it has only been checked on these five tunes.
-- Music without a clear beat, or with a tempo that comes and goes, can still confuse it, and it can settle on half or double. The first beat of the bar is the hardest part. It needs three to ten seconds to be sure of a new song. Tap along, or pick Half or Double.
+- Music without drums can still confuse it, and it can settle on half or double the tempo. The first beat of the bar is the hardest part: about three songs in ten are off by a beat or two. It usually finds the beat of a new song in two to five seconds. Tap along, or pick Half or Double.
 - Signing in to YouTube Music isn't possible: Google offers no way for other sites to do that. Some songs can't be played outside YouTube, because their owners said so.
 - In Party the pulse is capped at three a second, but it still flashes and moves fast. Stay in Calm if flashing light affects you, and skip it altogether if you are very sensitive.
 
-Lettering fonts are under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)). The network in `ear-net.js` is BeatNet by Mojtaba Heydari, Frank Cwitkowitz and Zhiyao Duan (CC BY 4.0), rounded to 8 bits. Everything else © 2026 Aminur. All rights reserved. See [LICENSE](../LICENSE).
+Lettering fonts are under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)). The networks in `ear-net.js`, `ear-net2.js` and `ear-net3.js` are BeatNet by Mojtaba Heydari, Frank Cwitkowitz and Zhiyao Duan (CC BY 4.0), rounded to 31 steps. Everything else © 2026 Aminur. All rights reserved. See [LICENSE](../LICENSE).

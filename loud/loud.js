@@ -64,7 +64,7 @@ const title = s => { let t = String(s).replace(/^(Built-in tune|Nature sound): /
 function wordUniforms(u, k) { const f = (n, v) => { if (u[n]) gl.uniform1f(u[n], v); }, since = S.beats - cardBeat; f('Wo', wfade); f('Wm', O.move); f('Ws', O.fill); f('Wz', O.size / 100); f('Wy', SPOTS[O.spot][1]); f('Wn', Math.max(1, wn)); f('Wk', O.move === 8 ? (since + S.phase) * 3 : O.calm ? 0 : S.beats % 2); f('Wt', clockT % 1000); f('Wg', ((since + S.phase) / 4) % 1); f('WK', O.calm ? k * .5 : k); f('Wl', wl); if (u.X) { bind(4, wtx); gl.uniform1i(u.X, 4); } if (u.Lx) { bind(5, ltx); gl.uniform1i(u.Lx, 5); } if (u.U) { bind(1, aud); gl.uniform1i(u.U, 1); } }
 
 /* ---------- one frame ---------- */
-let on = false, clockT = 0, flow = 0, fade = 1, last = 0, hush = 0, demoB = 0, lastSwap = 0, swapT = 0, slow = 0, fast = 0, warmF = 0, dropAt = -9, dropsSeen = 0; const rip = [[0, 0, 9], [0, 0, 9], [0, 0, 9], [0, 0, 9]]; let ri = 0;
+let on = false, clockT = 0, flow = 0, fade = 1, last = 0, hush = 0, demoB = 0, lastSwap = 0, swapT = 0, slow = 0, fast = 0, pace = .016, warmF = 0, dropAt = -9, dropsSeen = 0; const rip = [[0, 0, 9], [0, 0, 9], [0, 0, 9], [0, 0, 9]]; let ri = 0;
 const RIFF = [0, 3, 5, 7, 5, 3, 7, 10, 12, 10, 7, 5, 3, 5, 0, 2]; let demoN = 0;
 function pretend(dt) {
   const b = 60 / 104, old = demoB; demoB += dt; const n = Math.floor(demoB / b), h = Math.floor(demoB / b * 2), x4 = n % 4, bar32 = n % 32; S.phase = demoB / b % 1; S.bar = x4; S.hit = n !== Math.floor(old / b); S.locked = true; S.quiet = false;
@@ -91,7 +91,7 @@ function draw(dt) {
 let shown1 = false;   // the first picture is up: the page can say it's ready
 function frame(now) {
   requestAnimationFrame(frame); const raw = (now - last) / 1000; if (raw < 1 / 72) return; last = now; const dt = Math.min(.12, raw); if (!gl || gl.isContextLost()) return;
-  step(dt); draw(dt); if (!shown1) { shown1 = true; window.SHELL?.ready(); } if (O.dog) G.move(dt, M, O.calm); if (raw < .2) { warmF++; if (warmF > 40) { slow = slow * .96 + (raw > .026 ? .04 : 0); fast = fast * .99 + (raw < .0185 ? .01 : 0); if (slow > .6 && q > .42) { q = sharp[O.scene] = Math.max(.42, q * .82); slow = 0; fast = 0; warmF = 0; } else if (fast > .97 && q < 1) { q = sharp[O.scene] = Math.min(1, q * 1.08); fast = 0; warmF = 0; } } }   // fewer pixels on slower machines
+  step(dt); draw(dt); if (!shown1) { shown1 = true; window.SHELL?.ready(); } if (O.dog) G.move(dt, M, O.calm); if (raw < .2) { warmF++; if (warmF > 40) { slow = slow * .96 + (raw > .026 ? .04 : 0); pace += (raw - pace) * .06; fast = fast * .99 + (raw < .0185 ? .01 : 0); if (slow > .6 && q > .42) { q = sharp[O.scene] = Math.max(.42, q * Math.max(.55, Math.min(.85, Math.sqrt(.022 / pace)))); slow = 0; fast = 0; warmF = 0; } else if (fast > .97 && q < 1) { q = sharp[O.scene] = Math.min(1, q * 1.08); fast = 0; warmF = 0; } } }   // fewer pixels on slower machines, and in one step where it can
   mark(dt); if (sleepAt) nod(); if (on) label();
 }
 /* the mark: four bars in the picture's four colours. Low, low-middle, high-middle and high sound; four dots when it's quiet. */

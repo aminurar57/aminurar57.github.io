@@ -67,7 +67,7 @@ assets/ride.js    the endless ride
 assets/party.js   the surprise after all 10 missions (preview it at /#bravo)
 assets/preview.js the bubble preview in the projects section
 explorer/         the film and series explorer: page, data and Python model
-loud/             the music visualizer: sound.js listens, ear.js finds the beat in the background (ear-tap.js hands it the sound, ear-net.js is what it has learned), scenes.js draws, garden.js is the Bougainvillea scene, bloom.js its plant, in 3D, and hush.js its sounds (only the clouds are a picture, made by tools/clouds.c and tools/clouds.py), moods.js matches songs to looks, words.js does the lettering, youtube.js is the player, loud.js runs the page, grumpy.js is the dog, thumbs.jpg holds the gallery pictures in the same order as scenes.js
+loud/             the music visualizer: sound.js listens, ear.js finds the beat in the background (ear-tap.js hands it the sound, ear-net.js, ear-net2.js and ear-net3.js are what it has learned), scenes.js draws, garden.js is the Bougainvillea scene, bloom.js its plant, in 3D, and hush.js its sounds (only the clouds are a picture, made by tools/clouds.c and tools/clouds.py), moods.js matches songs to looks, words.js does the lettering, youtube.js is the player, loud.js runs the page, grumpy.js is the dog, thumbs.jpg holds the gallery pictures in the same order as scenes.js
 drive/            Loud Miles, the endless drive. It borrows sound.js, ear.js, bloom.js, garden.js, scenes.js, moods.js and words.js from loud/, so after changing those, open /drive/ and check the car's screen
 assets/site.css   design of the home page, notes and explorer
 assets/extras.css design of Cosy mode, the ride and the surprise (loads with them)

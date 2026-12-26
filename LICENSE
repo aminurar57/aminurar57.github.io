@@ -20,8 +20,8 @@ The work is provided as it is, without warranty of any kind.
 
 Material from others, not covered by the terms above:
 
-  - BeatNet model weights (loud/ear-net.js), Mojtaba Heydari, Frank Cwitkowitz
-    and Zhiyao Duan: CC BY 4.0. Rounded to 8 bits and repacked here.
+  - BeatNet model weights (loud/ear-net.js, ear-net2.js, ear-net3.js), Mojtaba Heydari, Frank Cwitkowitz
+    and Zhiyao Duan: CC BY 4.0. Rounded and repacked here.
   - Hanken Grotesk and DM Mono (assets/fonts): SIL Open Font License 1.1.
     See assets/fonts/OFL.txt.
   - Titles, people, genres and ratings (explorer): Wikidata, CC0.
