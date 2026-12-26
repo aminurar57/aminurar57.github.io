@@ -24,7 +24,7 @@ const ST = 14, IN = 20;   // numbers for one point, and for one flower
 function sheet({L, W, cup, curl, rip, a, b, leaf}) {
   const pk = a / (a + b), top = pk ** a * (1 - pk) ** b, asy = R(-.1, .1), tw = R(-.4, .4) * (leaf ? .5 : 1), bend = R(-.16, .16), p1 = R(0, TAU), p2 = R(0, TAU), sd = R(0, 200);
   return (s, t) => {
-    const q = clamp(t, .0015, .9985), w = W * q ** a * (1 - q) ** b / top * (1 + (leaf ? .03 : .07) * noise(t * 4.2, sd, .5)), k = Math.abs(s), x = s * w * (1 + asy * s) + bend * L * t * t * .5, y = L * (t - .05 * k ** 1.7 * (1 - t) * (leaf ? .5 : 1));
+    const q = clamp(t, .0015, .9985), w = W * q ** a * (1 - q) ** b / top * (1 + (leaf ? .03 : .07) * noise(t * 4.2, sd, .5)), k = Math.abs(s), x = s * w * (1 + asy * s) + bend * L * t * t * .5, y = L * (t + (leaf ? -.025 : .045) * k ** 1.7 * (1 - t));
     let z = curl * L * Math.sin(PI * .5 * t) ** 2 + cup * w * k ** 1.6 + rip * L * k ** 2.2 * (Math.sin(t * 8.5 + p1 + s * 1.2) + .6 * Math.sin(t * 15 + p2 - s)) * Math.sin(PI * Math.min(1, t * 1.1)) - .06 * w * Math.exp(-((s * 7) ** 2)) + tw * s * w * t;
     z += leaf ? L * .03 * noise(k * 4 - t * 4, t * 6, sd) : L * (.075 * noise(s * 1.5 + t * 1.1, t * 2.2, sd) + .040 * noise(k * 4.6 - t * 3.2, t * 6.5, sd + 3)) * Math.min(1, t * 4);
     return [x, y, z, s * w / W * .5 + .5];
@@ -149,7 +149,7 @@ function drop(h) {
       const m = Math.hypot(...w); if (m > 14) for (let a = 0; a < 3; a++) w[a] *= 14 / m;
       if (p[1] < .006 && v[1] < 0) { q.wet = .001; q.side = n[1] < 0 ? -1 : 1; ring(p[0], p[2], clamp(.35 + Math.abs(v[1]) * 1.6, .3, 1)); }
     } else {
-      q.wet += h; const nz = mul(n, q.side), k = cross(nz, [.05 * Math.sin(q.wet * 1.3 + q.ph), 1, .05 * Math.cos(q.wet * 1.1 + q.ph)]); for (let a = 0; a < 3; a++) w[a] += (k[a] * 60 - w[a] * 9) * h; w[1] += q.spin * .5 * h * 9 * .25;
+      q.wet += h; const nz = mul(n, q.side), k = cross(nz, [.05 * Math.sin(q.wet * 1.3 + q.ph), 1, .20 + .05 * Math.cos(q.wet * 1.1 + q.ph)]); for (let a = 0; a < 3; a++) w[a] += (k[a] * 60 - w[a] * 9) * h; { const lx = M[0] * q.y[0] + M[1] * q.y[1] + M[2] * q.y[2], lz = M[6] * q.y[0] + M[7] * q.y[1] + M[8] * q.y[2], s = lx * lz; w[1] += ((Math.abs(lx) < .2 ? Math.sign(s || 1) * .2 : s) * 26 + q.spin * .6) * h; }   // and comes to rest lying across, not end on
       const dr = .10; for (const a of [0, 2]) v[a] += (W3[a] * dr - v[a]) * h * 1.6; const under = q.wet > q.stay ? (q.wet - q.stay) * .006 : 0; v[1] = 0; p[1] += (.0035 + .0012 * Math.sin(q.wet * 1.7 + q.ph) - under - p[1]) * Math.min(1, h * 7); if (under > .035) { loose.splice(i, 1); continue; }
     }
     for (let a = 0; a < 3; a++) p[a] += v[a] * h; turn(E9, w[0] * h, w[1] * h, w[2] * h); both(M, 0, E9, 0, M, 0); if (p[1] < -.2 || p[2] < -26 || p[2] > .2 || Math.abs(p[0]) > 14 || q.t > 90) loose.splice(i, 1);
@@ -195,7 +195,7 @@ function step(dt, o) {
 function shed(P, x, y) { let best = null, s = -1; for (let i = 0; i < 26; i++) { const b = P.blooms[Math.random() * P.blooms.length | 0]; if (b.on < .9) continue; const k = Math.abs(b.om[0]) + Math.abs(b.om[2]) + Math.random() * .8 + (b.age > 0 ? .5 : 0) + (inside && !inside(add(b.pos, P.off)) ? -5 : 0); if (k > s) { s = k; best = b; } } return best && letGo(P, best); }
 /* there is more of the plant overhead, out of the picture. Sometimes a petal comes down from there, close by */
 function above() { const P = PLANTS.main, b = P.blooms[Math.random() * P.blooms.length | 0], n = loose.length, was = b.mask, on = b.on, gone = b.gone; if (gone < 0 || !letGo(P, b)) return; b.mask = was; b.on = on; b.gone = gone; if (loose.length > n) { const q = loose[n], z = any(.75, 1.9); q.p = [any(-.35, .85) * z * .42 * 1.5 - wind.x * .3, .34 + z * .42 * 1.9, -z]; } }
-function scatter() { const P = PLANTS.main; for (const [x, z] of [[.18, -2.1], [-.22, -2.5], [.62, -2.9], [1.15, -3.6], [.05, -4.2], [1.9, -4.6]]) { const b = P.blooms[Math.random() * P.blooms.length | 0], was = b.mask, n = loose.length; if (!letGo(P, b)) continue; b.mask = was; b.on = 1; b.gone = 0; const q = loose[n]; q.p = [x + any(-.1, .1), .004, z + any(-.15, .15)]; q.v = [0, 0, 0]; q.w = [0, 0, 0]; q.wet = any(1, 12); const t = any(0, TAU), y = [0, 1, 0], a = [Math.cos(t), 0, Math.sin(t)]; const B = facing(a, y); /* laid flat, face up */ const f = facing(q.y, q.n), F = new Float32Array([f[0], f[3], f[6], f[1], f[4], f[7], f[2], f[5], f[8]]); both(q.M, 0, new Float32Array(B), 0, F, 0); q.side = 1; } }
+function scatter() { const P = PLANTS.main; for (const [x, z] of [[.18, -2.1], [-.22, -2.5], [.62, -2.9], [1.15, -3.6], [.05, -4.2], [1.9, -4.6]]) { const b = P.blooms[Math.random() * P.blooms.length | 0], was = b.mask, n = loose.length; if (!letGo(P, b)) continue; b.mask = was; b.on = 1; b.gone = 0; const q = loose[n]; q.p = [x + any(-.1, .1), .004, z + any(-.15, .15)]; q.v = [0, 0, 0]; q.w = [0, 0, 0]; q.wet = any(1, 12); q.t = 1; const t = any(-.5, .5) + (Math.random() < .5 ? PI : 0), y = [0, 1, 0], a = [Math.cos(t), 0, Math.sin(t)]; const B = facing(a, y); /* laid flat, face up */ const f = facing(q.y, q.n), F = new Float32Array([f[0], f[3], f[6], f[1], f[4], f[7], f[2], f[5], f[8]]); both(q.M, 0, new Float32Array(B), 0, F, 0); q.side = 1; } }
 let inside = null;
 /* a hand on the branch: p is a place in the world, along the line of sight d. Everything near that line is pushed */
 function touch(e, d, vx, vy, pluck) {
@@ -212,7 +212,7 @@ precision highp float;layout(location=0) in vec3 aP;layout(location=1) in vec3 a
 uniform vec4 Cm,Pj,Nt[8],Bt;uniform vec2 Tm;uniform mat4 Lm;out vec3 vP,vN,vG;out vec2 vU;out vec3 vX;out vec4 vT;out vec2 vW;
 void main(){float bit=aX.x<.5?exp2(aX.y):8.;if(mod(floor(iM.x/bit),2.)<.5){gl_Position=vec4(3.,3.,3.,1.);vP=vN=vG=vX=vec3(0);vU=vW=vec2(0);vT=vec4(0);return;}
  vec3 q=aP;if(aX.x<.5||aX.x==3.)q+=aN*sin(Tm.x*(6.5+1.7*aX.y)+iM.y+aX.y*2.1+aX.z*1.5)*iM.z*aX.z*aX.z;
- vP=vec3(dot(i0.xyz,q)+i0.w,dot(i1.xyz,q)+i1.w,dot(i2.xyz,q)+i2.w);vN=vec3(dot(i0.xyz,aN),dot(i1.xyz,aN),dot(i2.xyz,aN));vG=aX.x>3.5?aG:vec3(dot(i0.xyz,aG),dot(i1.xyz,aG),dot(i2.xyz,aG));vU=aU;vX=aX;vT=iT;
+ vP=vec3(dot(i0.xyz,q)+i0.w,dot(i1.xyz,q)+i1.w,dot(i2.xyz,q)+i2.w);{vec3 a=cross(i1.xyz,i2.xyz),b=cross(i2.xyz,i0.xyz),c=cross(i0.xyz,i1.xyz);vN=vec3(dot(a,aN),dot(b,aN),dot(c,aN));}vG=aX.x>3.5?aG:vec3(dot(i0.xyz,aG),dot(i1.xyz,aG),dot(i2.xyz,aG));vU=aU;vX=aX;vT=iT;
  float w=0.;for(int i=0;i<5;i++){float t=Nt[i].y,d=(iM.w-mix(.05,.95,Nt[i].x))*6.5;w+=exp(-d*d)*smoothstep(0.,.14,t)*exp(-t*1.5)*Nt[i].z;}vW.x=min(w,1.4)*Bt.z;
 #ifdef LIGHT
  gl_Position=Lm*vec4(vP,1.);vW.y=0.;
@@ -308,7 +308,7 @@ function room(gl, k, w, h) {   // the sheets to draw on, as big as the picture
 }
 /* every flower, leaf and stem, written out for this moment */
 function put(g, M, p, s, off, hue, light, age, ao, mask, ph, amp, along) { if ((g.n + 1) * IN > g.d.length) { const d = new Float32Array(g.d.length * 2); d.set(g.d); g.d = d; } const d = g.d, i = g.n++ * IN; d[i] = M[0] * s; d[i + 1] = M[1] * s; d[i + 2] = M[2] * s; d[i + 3] = p[0] + off[0]; d[i + 4] = M[3] * s; d[i + 5] = M[4] * s; d[i + 6] = M[5] * s; d[i + 7] = p[1] + off[1]; d[i + 8] = M[6] * s; d[i + 9] = M[7] * s; d[i + 10] = M[8] * s; d[i + 11] = p[2] + off[2]; d[i + 12] = hue; d[i + 13] = light; d[i + 14] = age; d[i + 15] = ao; d[i + 16] = mask; d[i + 17] = ph; d[i + 18] = amp; d[i + 19] = along; }
-const NO = [0, 0, 0];
+const NO = [0, 0, 0], S9 = new Float32Array(9), L9 = new Float32Array(9);
 function stem(w, P, n, r0, r1, k, col, off) {   // a round stem through n places
   const at = w.v; if (at + n * k > 14e3) return; let run = 0; for (let i = 0; i < n; i++) {
     const a = Math.min(i + 1, n - 1) * 3, b = Math.max(i - 1, 0) * 3; let x = P[a] - P[b], y = P[a + 1] - P[b + 1], z = P[a + 2] - P[b + 2], l = 1 / (Math.hypot(x, y, z) || 1); if (i) run += Math.hypot(P[i * 3] - P[b], P[i * 3 + 1] - P[b + 1], P[i * 3 + 2] - P[b + 2]); x *= l; y *= l; z *= l; let ux = y * .94 - z * .31, uy = z * .13 - x * .94, uz = x * .31 - y * .13; l = 1 / (Math.hypot(ux, uy, uz) || 1); ux *= l; uy *= l; uz *= l; const vx = y * uz - z * uy, vy = z * ux - x * uz, vz = x * uy - y * ux, r = mix(r0, r1, i / (n - 1));
@@ -328,7 +328,8 @@ function gather(k, o) {
     for (const t of P.twigs) { const L = LINE; for (let i = 0; i < 4; i++) { const u = i / 3, a = 2 * u * (1 - u), b = u * u, d = [t.dm[0] * a + t.d[0] * b, t.dm[1] * a + t.d[1] * b, t.dm[2] * a + t.d[2] * b]; carry(D3, t.b, t.M, d); L.set(D3, i * 3); } stem(w, L, 4, fine ? .0022 : .004, fine ? .0013 : .002, fine ? 5 : 3, PINK, P.off); }
     for (const c of P.canes) { const m = fine ? 3 : 2, L = LINE, p = c.p; let j = 0; for (let i = 0; i < c.n; i++) for (let q = 0; q < m; q++) { const t = q / m, a = Math.max(i - 1, 0) * 3, b = i * 3, d = b + 3, e = Math.min(i + 2, c.n) * 3; for (let x = 0; x < 3; x++) L[j++] = .5 * (2 * p[b + x] + (p[d + x] - p[a + x]) * t + (2 * p[a + x] - 5 * p[b + x] + 4 * p[d + x] - p[e + x]) * t * t + (3 * p[b + x] - p[a + x] - 3 * p[d + x] + p[e + x]) * t * t * t); } for (let x = 0; x < 3; x++) L[j++] = p[c.n * 3 + x]; stem(w, L, j / 3, c.r, c.r * .24, fine ? 8 : 5, BARK, P.off); }
   }
-  for (const q of loose) { const p = add(q.p, NO); carry(p, q.p, q.M, mul(q.c, -1)); put(k.set[q.p[2] < -3.4 ? 'far' : 'close'][q.k], q.M, p, q.size, NO, q.hue, q.light, q.age, 1, q.mask, q.ph, .02, 2); }
+  /* once it lets go, a petal opens out: flatter and slimmer than it was on the flower. Folded, and seen low across the water, it could look like a heart */
+  for (const q of loose) { const e = ease(clamp(q.t / .7)), a = -.40 * e, b = -.64 * e, n = q.n, x = cross(q.y, n), p = [0, 0, 0]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) S9[i * 3 + j] = (i === j ? 1 : 0) + a * x[i] * x[j] + b * n[i] * n[j]; both(L9, 0, q.M, 0, S9, 0); carry(p, q.p, L9, mul(q.c, -1)); put(k.set[q.p[2] < -3.4 ? 'far' : 'close'][q.k], L9, p, q.size, NO, q.hue, q.light, q.age, 1, q.mask, q.ph, .02, 2); }
   if (o.birds) flock(w, o.birds);
 }
 /* a few birds far out over the water, each beating its wings a little behind the one in front, gliding in between */
