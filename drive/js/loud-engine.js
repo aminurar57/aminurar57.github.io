@@ -6,7 +6,7 @@ window.LOUDCAR = (() => {
 const S = window.SOUND, SC = window.SCENES, MD = window.MOODS, W4 = window.WORDS, GD = window.GARDEN, M = SC.heard, TAU = Math.PI * 2, W = 768, H = 432, GW = W >> 2, GH = H >> 2, PIC = SC.list.length - 1, ALL = SC.PALETTES.length;
 const MIRRORS = ['Off', 'Left and right', 'Four ways', '6 slices', '8 slices', '12 slices'], FINS = ['Clean', 'Dreamy', 'Old tape', 'Pixels', 'Comic', 'Neon lines', 'Old film'], LAYERS = ['None', 'Beat rings', 'Confetti', 'Snow', 'Hearts', 'Sound frame'], SHOWS = ['Nothing', 'Song name', 'Your words', 'Lyrics', 'Speed'];
 /* mood: -3 follows the drive, -2 leaves everything to you, -1 follows the song, 0 and up is one from moods.js */
-const O = {scene: 1, pal: 0, mirror: 0, auto: 32, fin: 0, layer: 0, mood: -3, speed: 100, punch: 100, glow: 100, trail: 0, split: 100, show: 0, time: 0, weather: 0, words: '', font: 0, fill: 1, move: 1, calm: false, party: false};   // party: false keeps the screen gentle, true lets it dance
+const O = {scene: 1, pal: 0, mirror: 0, auto: 32, fin: 0, layer: 0, mood: -3, speed: 100, punch: 100, glow: 100, trail: 0, split: 100, show: 0, time: 0, weather: 0, words: '', font: 0, fill: 1, move: 1, calm: false, party: false, dream: false};   // party: false keeps the screen gentle, true lets it dance
 const easy = () => O.calm || !O.party;
 const inGarden = () => GD.has(SC.list[O.scene].name);   // Bougainvillea has its own sky
 const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -50,17 +50,18 @@ function wordUniforms(u, k) { const f = (n, v) => { if (u[n]) gl.uniform1f(u[n],
 /* ---------- moods ---------- */
 let felt = -1, feltT = 9, cand = -1, away = -1;
 function feel(dt) { feltT += dt; if (feltT < (O.mood === -3 ? 5 : 3)) return; feltT = 0; const g = O.mood === -3 ? road() : MD.guess(S.feel), n = easy() ? MD.softer(g) : g, i = n ? MD.find(n) : -1; if (i < 0 || i === felt) { cand = -1; return; } if (felt < 0 || cand === i) { felt = i; cand = -1; wear(i, easy() && !!S.kind() && swapT < 60); changed(); } else cand = i; }   // it has to feel that way twice in a row
-const worn = () => S.nature && O.mood !== -2 ? MD.list[MD.find('Nature walk')] : MD.list[O.mood >= 0 ? O.mood : O.mood === -2 ? -1 : felt] || null;
+const worn = () => O.dream ? MD.arts[0] : S.nature && O.mood !== -2 ? MD.list[MD.find('Nature walk')] : MD.list[O.mood >= 0 ? O.mood : O.mood === -2 ? -1 : felt] || null;
 function wear(i, stays) { const m = MD.list[i]; if (!m) return; Object.assign(O, {speed: m.speed, punch: m.punch, glow: m.glow, trail: m.trail, split: m.split, fin: m.fin, layer: m.layer}); if (O.auto) O.auto = m.every; bag = []; pbag = []; if (!stays) shuffle(false); }
-function mood(i) { if (i >= 0 && MD.list[i].party) O.party = true; O.mood = i; felt = -1; feltT = 9; cand = -1; if (i >= 0) wear(i); else if (i === -2) Object.assign(O, {speed: 100, punch: 100, glow: 100, trail: 0, split: 100, fin: 0, layer: 0}); if (i === -1) S.feel.age = 0; changed(); }
+function vibe(n) { const was = O.dream; O.dream = n === 'dream'; O.party = n === 'party'; if (O.dream) { const m = MD.arts[0]; Object.assign(O, {speed: m.speed, punch: m.punch, glow: m.glow, trail: m.trail, split: m.split, fin: m.fin, layer: m.layer}); bag = []; pbag = []; if (!was) shuffle(false); changed(); } else mood(!O.party && O.mood >= 0 && MD.list[O.mood].party ? -3 : O.mood); }
+function mood(i) { O.dream = false; if (i >= 0 && MD.list[i].party) O.party = true; O.mood = i; felt = -1; feltT = 9; cand = -1; if (i >= 0) wear(i); else if (i === -2) Object.assign(O, {speed: 100, punch: 100, glow: 100, trail: 0, split: 100, fin: 0, layer: 0}); if (i === -1) S.feel.age = 0; changed(); }
 
 /* called every frame, even when the screen is out of sight, because the road and the lights listen too */
 function step(dt) {
   const on = !!S.kind() && !S.isPaused(); if (on) S.listen(dt, 1); else pretend(dt);
-  time += dt; SC.tick(dt, S, easy(), SC.list[O.scene].name); { const v = .32 + .22 * O.speed / 100; flow += dt * (v + (O.speed / 100 - v) * Math.max(0, M.party)) * (.55 + M.vol * 1.1 + (easy() ? 0 : M.kick * .55 * O.punch / 100)) * (1 - M.tense * .35); } fade = Math.min(1, fade + dt * (easy() ? .3 : 1.1)); colours(dt); if (inGarden()) GD.step(dt, M, O); for (let i = 2; i < 12; i += 3) rip[i] += dt;
+  time += dt; SC.tick(dt, S, easy(), SC.list[O.scene].name, O.dream ? 1 : 0); { const v = .32 + .22 * O.speed / 100; flow += dt * (v + (O.speed / 100 - v) * Math.max(0, M.party)) * (.55 + M.vol * 1.1 + (easy() ? 0 : M.kick * .55 * O.punch / 100)) * (1 - M.tense * .35); } fade = Math.min(1, fade + dt * (easy() ? .3 : 1.1)); colours(dt); if (inGarden()) GD.step(dt, M, O); for (let i = 2; i < 12; i += 3) rip[i] += dt;
   if (on && S.drops !== seen) { seen = S.drops; dropAt = time; if (!easy() && O.auto && swapT > 14) shuffle(false); }
   if (on && O.auto && !S.quiet) { swapT += dt; const n = S.beats - lastSwap, stays = O.auto * (easy() ? 3 : 1); if (S.hit && (S.locked ? n >= stays - 2 && S.down : n >= stays) || swapT > stays * 1.5) shuffle(false); }
-  if (O.mood === -3 || O.mood === -1 && on && !S.nature) feel(dt); wordStep(dt);
+  if (!O.dream && (O.mood === -3 || O.mood === -1 && on && !S.nature)) feel(dt); wordStep(dt);
 }
 let rp = 0; function touch(x, y) { rip.set([(x * 2 - 1) * W / H, 1 - y * 2, 0], rp * 3); rp = (rp + 1) % 4; }   // a tap on the glass makes a ripple
 function draw() {
@@ -83,6 +84,6 @@ function shuffle(all) { const m = all && !easy() ? null : worn() || MD[easy() ? 
   if (m) { if (!pbag.length) pbag = mix(m.colours); const c = SC.PALETTES.findIndex(p => p[0] === pbag[pbag.length - 1]); pbag.pop(); if (c >= 0) O.pal = c; O.mirror = !SC.list[n].place && !easy() && Math.random() < m.mirror ? 1 + pick(5) : 0; } else if (all || Math.random() < .4) O.pal = pick(ALL, O.pal); if (all && !easy()) { O.mirror = Math.random() < .5 ? 0 : 1 + pick(5); O.fin = Math.random() < .6 ? 0 : 1 + pick(5); O.layer = Math.random() < .6 ? 0 : 1 + pick(5); bag = []; } scene(n); }
 async function picture(f) { const b = await createImageBitmap(f), m = 1024 / Math.max(b.width, b.height, 1024), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(b.width * m)); c.height = Math.max(1, Math.round(b.height * m)); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); img = c; imgA = b.width / b.height; if (gl) upload(itx, c); O.auto = 0; O.mood = -2; scene(PIC); }
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ok = false; }); cv.addEventListener('webglcontextrestored', () => { gl = null; });
-return {O, cv, col, step, draw, warm, touch, scene, pal, mirror, shuffle, mood, reword, picture, title, MIRRORS, FINS, LAYERS, SHOWS, PIC, names: SC.list.map(s => s.name), pals: SC.PALETTES, moods: MD.list.map(m => m.name), get worn() { return worn(); }, get hasPic() { return !!img; }, get ok() { return ok; }, retype() { shown = null; }, set onchange(f) { changed = f; }, set road(f) { road = f; }, set speedText(f) { speedText = f; },
-  moodName() { const w = worn(); return O.mood === -2 ? 'My own' : O.mood >= 0 ? MD.list[O.mood].name : w ? w.name : O.mood === -1 ? 'Listening' : 'The drive'; }};
+return {O, cv, col, step, draw, warm, touch, scene, pal, mirror, shuffle, mood, vibe, reword, picture, title, MIRRORS, FINS, LAYERS, SHOWS, PIC, names: SC.list.map(s => s.name), pals: SC.PALETTES, moods: MD.list.map(m => m.name), get worn() { return worn(); }, get hasPic() { return !!img; }, get ok() { return ok; }, retype() { shown = null; }, set onchange(f) { changed = f; }, set road(f) { road = f; }, set speedText(f) { speedText = f; },
+  moodName() { const w = worn(); return O.dream ? 'Dream' : O.mood === -2 ? 'My own' : O.mood >= 0 ? MD.list[O.mood].name : w ? w.name : O.mood === -1 ? 'Listening' : 'The drive'; }};
 })();

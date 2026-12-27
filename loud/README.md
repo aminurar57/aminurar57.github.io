@@ -40,7 +40,7 @@ The first network (about 270 KB) is fetched while the start page is up, and two 
 
 ## What you can change
 
-33 scenes (10 from nature) and one for your own picture, 21 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
+41 scenes (10 from nature, 8 dreams) and one for your own picture, 25 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
 
 - **Heart** a scene to keep it. "My favourites" plays only those.
 - **Pin** a scene and it stays. Picking one from the gallery pins it for you.
@@ -51,11 +51,22 @@ The first network (about 270 KB) is fetched while the start page is up, and two 
 
 The page is black and white. The only colour is four bars that take the four colours of the picture. They're dots when it's quiet and bars when it's loud. They are the logo, the start buttons, the menu and the colour swatches.
 
-## Calm and Party
+## Calm, Party and Dream
 
 Calm is where everyone starts. The song becomes one slow, soft pulse every one to two seconds, whatever its tempo: it swells into the beat, peaks on it and lets go. One note at a time floats up, and each view stays three times as long.
 
 Party follows the music as it is: every beat, notes placed on the half beat, and energy that builds over eight bars. Choose it on the start page, in the bar at the bottom, or with `V`. The loud moods (Rave, Baraat, Rock and others) turn it on. The car screen in Loud Miles has the same choice under Music.
+
+Dream is as soft as Calm, but it wanders off into four kinds of art. Choose one under Mood, or let it drift between all four:
+
+| Kind of art | Scenes made for it |
+| --- | --- |
+| Psychedelic | **Sun poster**: flat inks, thick outlines, a sun that sings. **Flower spiral**: the same garden again and again, a little smaller each time |
+| Surreal | **Doorway**: a door standing on the sea, with another time of day behind it. **Sky whale**: a whale with the night on its back, over a sea of clouds |
+| Visionary | **Inner light**: somebody sitting still, and the energy inside. **World tree**: light climbs from the roots of one world to the branches of the other |
+| Lowbrow (pop surrealism) | **Monster choir**: seven monsters, each singing its own part of the sound. **Toadstool cat**: somebody lives in that hat |
+
+All eight are original drawings made in code, in the spirit of those styles and not after any one work. `#dream=surreal` in a link opens that kind.
 
 In Calm the whole picture swells together, once every one, two or four beats, or once a bar in a waltz. Pictures painted over the one before light up late, so each scene has its own head start (`LATE` in `scenes.js`) and still peaks on the beat.
 
@@ -74,7 +85,7 @@ Every scene answers six things: the kick, the snare, the hats, the notes of the 
 - **Vinyl:** one turn is one bar. **Night drive:** you pass one gate a beat, and a brighter one on the first beat of the bar.
 - **Liquid chrome:** the kick pulls spikes out of the metal. **Laser show:** every note is its own beam.
 
-A flash check keeps the big changes of light under three a second in Party. In Calm, large flashes are gone from every scene it picks.
+A flash check keeps the big changes of light under three a second in Party. In Calm and Dream, large flashes are gone from the scenes they pick.
 
 ## How a few scenes work
 
@@ -84,7 +95,7 @@ A flash check keeps the big changes of light under three a second in Party. In C
 - **Fireflies:** a flash starts somewhere on the beat and runs through the meadow, the way synchronous fireflies do it.
 - **Water:** lakes and rivers look at the last picture upside down, so they reflect everything for almost nothing.
 
-- `moods.js`: what each mood looks like
+- `moods.js`: what each mood and each kind of Dream looks like
 - `scenes.js`: the scenes and colours
 - `garden.js`: the Bougainvillea scene: sky, water, weather and light
 - `bloom.js`: its plant, wind and falling petals, in 3D

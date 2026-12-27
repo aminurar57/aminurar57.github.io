@@ -35,7 +35,15 @@ function guess(f) {
 /* Before a song has shown its mood, or when a visitor wants no mood at all: long quiet views in Calm, the dance floor in Party. */
 const views = {scenes: ['Ribbons', 'Open sea', 'Aurora lake', 'Sky lanterns', 'Fireflies', 'Lava lamp', 'Ink', 'Rain on glass', 'Snowfall', 'Beach', 'Mountains', 'Forest', 'Bougainvillea', 'Sand dunes', 'Vinyl'], colours: ['Rose', 'Aurora', 'Dusk', 'Moonlight', 'Deep sea', 'Camp'], speed: 60, punch: 60, glow: 95, trail: 10, split: 0, every: 64, fin: 0, layer: 0, mirror: 0};
 const floor = {scenes: ['Laser show', 'Fireworks', 'Mirrorball', 'Speaker', 'Skyline', 'Rangoli', 'Liquid chrome', 'Night drive', 'Arcade', 'Stained glass', 'Inferno', 'Hyperspace'], colours: ['Neon', 'Sweet shop', 'Marigold', 'Rave', 'Camp', 'All of them'], speed: 100, punch: 110, glow: 108, trail: 0, split: 80, every: 32, fin: 0, layer: 0, mirror: .15};
+/* Dream: as soft as Calm, but the picture wanders off. One entry for each kind of art, the first is all of them. say: the line under the choice. */
+const DREAM = {speed: 95, punch: 80, glow: 100, trail: 0, split: 40, every: 64, fin: 0, layer: 0, mirror: 0};
+const arts = [
+  {name: 'All four', say: 'It wanders between all four.', scenes: ['Sun poster', 'Doorway', 'Inner light', 'Monster choir', 'Flower spiral', 'Sky whale', 'World tree', 'Toadstool cat'], colours: ['Poster', 'Elsewhere', 'Inner light', 'Candy shop']},
+  {name: 'Psychedelic', say: 'Flat inks, melting lines and flowers without end, like a poster from the sixties.', scenes: ['Sun poster', 'Flower spiral', 'Lava lamp', 'Julia'], colours: ['Poster', 'Sweet shop']},
+  {name: 'Surreal', say: 'Things that are painted as if they were real, and can’t be.', scenes: ['Doorway', 'Sky whale'], colours: ['Elsewhere']},
+  {name: 'Visionary', say: 'Light on the inside: energy, patterns and a tree that joins two worlds.', scenes: ['Inner light', 'World tree', 'Rangoli', 'Stained glass'], colours: ['Inner light', 'Aurora']},
+  {name: 'Lowbrow', say: 'Pop surrealism: big eyes, bold outlines and far too much sugar.', scenes: ['Monster choir', 'Toadstool cat'], colours: ['Candy shop']}].map(a => ({...DREAM, ...a}));
 /* the calm cousin of each party mood, so Calm still follows the song */
 const COUSIN = {'House party': 'Sufi night', 'Baraat': 'Sufi night', 'Rave': 'Slow and dreamy', 'Hip-hop': 'Lo-fi', 'Rock': 'Heartbreak', 'Road trip': 'Nature walk', 'Retro games': 'Lo-fi'}, softer = n => COUSIN[n] || n;
-return {list, guess, views, floor, softer, find: n => list.findIndex(m => m.name === n)};
+return {list, guess, views, floor, softer, arts, find: n => list.findIndex(m => m.name === n)};
 })();
