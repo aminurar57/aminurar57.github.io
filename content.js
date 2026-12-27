@@ -150,7 +150,9 @@ window.SITE = {
              "soon" shows a dashed placeholder card. Replace those
              blocks with your real projects as you ship them.
      stack:  tools used, shown as small tags
-     The first project that isn't "soon" gets the large panel.
+     Every project that isn't "soon" gets a large panel.
+     pics:   its pictures, as [name, picture, what to add to the link]. The first one is large (1200 x 900),
+             the other three are small (800 x 600). Pressing one opens the project right there.
      Links:  leave "" until they exist; buttons appear automatically. */
   projects: [
     {
@@ -171,7 +173,7 @@ window.SITE = {
       what: "Remember media players that danced to your songs? This one fills the whole screen. It listens to any app on your computer, a browser tab, the mic or your own files, finds the beat and the notes, guesses the mood, and draws one of 42 scenes that play along, from laser shows to a quiet bougainvillea branch at sunset to a choir of monsters. It plays YouTube links too, and your words can dance along. Grumpy brings headphones.",
       learned: "Turning sound into numbers with the Fourier transform, finding a beat and its tempo in live audio, and drawing on the graphics card.",
       stack: ["JavaScript", "WebGL", "Web Audio", "Signal processing"],
-      img: "loud/card.jpg",     // a still from the project; delete this line to hide it
+      pics: [["Bougainvillea", "loud/pic-bougainvillea.webp", "#start=bougainvillea"], ["Fireworks", "loud/pic-fireworks.webp", "#start=fireworks"], ["Rangoli", "loud/pic-rangoli.webp", "#start=rangoli"], ["Night sky", "loud/pic-night-sky.webp", "#start=night-sky"]],
       repo: "https://github.com/aminurar57/aminurar57.github.io/tree/main/loud", demo: "loud/", post: "notes/beat/"
     },
     {
@@ -181,7 +183,7 @@ window.SITE = {
       what: "An endless 3D drive with Loud Colours on the dashboard. The car's screen really works, the roadside lights follow the beat, and the autopilot tells you why it does what it does. Pick from six places and eight cars, four of them far too fast, or let Sleep mode take you through a quiet night. Grumpy rides on the dashboard.",
       learned: "How drivers keep their distance in traffic, how a car steers itself along a path, why tyres let go, and testing it all on hundreds of simulated kilometres.",
       stack: ["JavaScript", "three.js", "WebGL", "Simulation"],
-      img: "drive/card.jpg",
+      pics: [["Monsoon coast", "drive/pic-coast.webp", "#coast-57"], ["Inside the car", "drive/pic-cabin.webp", "#coast-57"], ["Neon grid", "drive/pic-neon.webp", "#neon-57"], ["Maple road", "drive/pic-maple.webp", "#maple-57"]],
       repo: "https://github.com/aminurar57/aminurar57.github.io/tree/main/drive", demo: "drive/", post: ""
     },
     {

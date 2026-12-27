@@ -44,6 +44,11 @@ const hintAt = (href, as) => { const l = document.createElement('link'); l.rel =
 function soon(href, sure) { const c = navigator.connection; if (c?.saveData || !sure && /2g|3g/.test(c?.effectiveType || '')) return; const p = place(new URL(href, location.href)); if (fetched.has(p)) return; fetched.add(p); hintAt(location.origin + p); const k = p.slice(base.pathname.length); for (const f of HEAVY[k] || []) hintAt(at(f), 'script'); }
 for (const ev of ['pointerover', 'touchstart', 'focusin']) addEventListener(ev, e => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin) soon(a.href, true); }, {passive: true});
 
+/* the picture you pressed is the picture the next page opens with, so nothing changes under your finger */
+addEventListener('click', e => { const a = e.target.closest?.('.snaps a, .feat .go'), m = a && (a.closest('.snaps') ? a : a.closest('.feat').querySelector('.snaps a'))?.querySelector('img'); try { if (m) sessionStorage.setItem('poster', JSON.stringify([place(a.href), m.currentSrc || m.src])); } catch (x) {} });
+const dress = () => { const p = document.getElementById('poster'); if (!p || dress.done) return; dress.done = true; try { const [w, u] = JSON.parse(sessionStorage.getItem('poster') || '[]'); if (w === place(location.href) && u && new URL(u).origin === location.origin) { p.decoding = 'sync'; p.src = u; } } catch (e) {} };
+new MutationObserver((l, o) => { dress(); if (dress.done || document.readyState !== 'loading') o.disconnect(); }).observe(root, {childList: true, subtree: true});
+
 /* ---------- loading ---------- */
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
 /* one loading line: Grumpy, some words, and how far along it is (left out when nobody can know) */
