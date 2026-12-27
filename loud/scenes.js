@@ -774,6 +774,12 @@ const STAMP = `#version 300 es
 precision highp float;uniform vec2 R;uniform float K;uniform vec3 C[4];out vec4 O;
 ${LETTERS}
 void main(){vec2 p=(gl_FragCoord.xy*2.-R)/min(R.x,R.y),lo;vec4 v=word(p,lo);O=vec4(mix(wpal(lo.x*.8+Wt*.1),vec3(1.),.08)*max(v.x,v.z)*(.015+.2*WK),1.);}`;
+/* one picture melting into the next. Q is the old one, held still; P is the new one, already moving. Light goes first, and soft patches of it, so nothing slides across or blinks */
+const MIX = `#version 300 es
+precision highp float;uniform sampler2D P,Q;uniform vec2 R;uniform float E;out vec4 O;
+void main(){vec2 u=gl_FragCoord.xy/R;vec3 a=texture(Q,u).rgb,b=texture(P,u).rgb;vec2 p=(u-.5)*vec2(R.x/R.y,1.)*2.6;float n=.5+.25*sin(p.x*1.7+sin(p.y*2.1+1.3)*1.4)+.25*sin(p.y*1.9+sin(p.x*1.6)*1.5+.7),l=clamp(dot(b,vec3(.3,.58,.12))*.6,0.,1.);float k=clamp(.62*n+.38*(1.-l),0.,1.),m=smoothstep(0.,1.,E*1.55-.55*k);O=vec4(mix(a,b,m),1.);}`;
+/* how much work each scene is for a graphics card, in thousandths of a second on a quick laptop at full sharpness. loud.js uses it to start a scene at a sharpness your device can keep up with */
+const COST = {'Wormhole': 4.5, 'Night drive': 7.4, 'Lava lamp': 5.8, 'Hyperspace': 5.4, 'Scope': 7.3, 'Black hole': 7.3, 'Julia': 4, 'Ink': 5.1, 'Speaker': 5.2, 'Crystal cave': 11.7, 'Fireworks': 5.4, 'Liquid chrome': 8.7, 'Stained glass': 5.1, 'Ribbons': 7.2, 'Aurora lake': 12.9, 'Sky lanterns': 8, 'Rain on glass': 8.7, 'Vinyl': 4.5, 'Laser show': 9.1, 'Mirrorball': 5.3, 'Rangoli': 5.2, 'Inferno': 7.7, 'Skyline': 5.3, 'Arcade': 4.2, 'Mountains': 8.7, 'Snowfall': 9, 'Forest': 16.2, 'Birdsong': 10.9, 'Beach': 10.2, 'Open sea': 7.1, 'Sand dunes': 9.2, 'Fireflies': 11.3, 'Bougainvillea': 12, 'Sun poster': 6.8, 'Flower spiral': 4, 'Doorway': 14, 'Sky whale': 15, 'Inner light': 7.3, 'World tree': 6.6, 'Monster choir': 12, 'Toadstool cat': 8.8, 'Night sky': 16.5};
 const DOWN = `#version 300 es
 precision highp float;uniform vec2 R;uniform sampler2D P;out vec4 O;void main(){vec2 u=gl_FragCoord.xy/R,e=.5/R;vec3 c=(texture(P,u+e).rgb+texture(P,u-e).rgb+texture(P,u+vec2(e.x,-e.y)).rgb+texture(P,u+vec2(-e.x,e.y)).rgb)*.25;float l=max(c.r,max(c.g,c.b));O=vec4(c*smoothstep(.32,1.05,l),1.);}`;
 const BLUR = `#version 300 es
@@ -839,6 +845,6 @@ const FEEL = {'Fireworks': [.15, 1], 'Stained glass': [.15, .8], 'Ribbons': [.2,
   'Sun poster': [0, .22], 'Flower spiral': [0, .3], 'Doorway': [.05, .3], 'Sky whale': [.05, .4], 'Inner light': [.1, .9], 'World tree': [.1, .9], 'Monster choir': [0, .25], 'Toadstool cat': [.05, .35]};
 /* scenes that are places. A mood never folds these with a mirror by itself. */
 const PLACE = 'Night drive,Fireworks,Aurora lake,Sky lanterns,Rain on glass,Laser show,Mirrorball,Skyline,Arcade,Mountains,Snowfall,Forest,Birdsong,Beach,Open sea,Sand dunes,Fireflies,Bougainvillea,Night sky,Doorway,Sky whale,World tree,Monster choir,Toadstool cat'.split(',');
-return {list: L.map(([name, code]) => ({name, place: PLACE.includes(name), home: HOME[name] || '', split: (FEEL[name] || [1, 1])[0], glow: (FEEL[name] || [1, 1])[1], src: HEAD + code + TAIL})), POST, STAMP, DOWN, BLUR, PALETTES, tick, send, tap, heard: M, VERT: `#version 300 es
+return {list: L.map(([name, code]) => ({name, cost: COST[name] || 8, place: PLACE.includes(name), home: HOME[name] || '', split: (FEEL[name] || [1, 1])[0], glow: (FEEL[name] || [1, 1])[1], src: HEAD + code + TAIL})), POST, MIX, STAMP, DOWN, BLUR, PALETTES, tick, send, tap, heard: M, VERT: `#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0,1);}`};
 })();

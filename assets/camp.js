@@ -426,7 +426,10 @@ window.CAMP = {HIKER, DOG: DOGSVG, BIKE: BIKESVG, name: DOG, site: S, pause(v) {
 let last = 0, running = true;
 const swing = (p, k) => [-30 * k * Math.sin(p), 8 + 52 * k * Math.max(0, Math.cos(p))]; // thigh, knee
 /* one bad frame must never stop the camp */
-function loop(now) { if (!running) return; requestAnimationFrame(loop); try { step(now); } catch (e) { if (!loop.told) { loop.told = true; console.error(e); } } }
+/* a phone gets every second picture while nobody is walking or playing, and hardly any while the page is being scrolled: the fire looks the same and the battery lasts longer */
+const thrift = matchMedia('(pointer: coarse)').matches; let scrolled = -999; if (thrift) addEventListener('scroll', () => { scrolled = performance.now(); }, {passive: true});
+const still1 = () => !keys.l && !keys.r && !hk.moving && !hk.air && !hk.held && !dg.moving && !dg.air && !dg.held && !bike.on && stick.state === 'none' && !flipS.on;
+function loop(now) { if (!running) return; requestAnimationFrame(loop); if (thrift && last && now - last < (now - scrolled < 180 ? 95 : still1() ? 30 : 0)) return; try { step(now); } catch (e) { if (!loop.told) { loop.told = true; console.error(e); } } }
 function step(now) {
   const raw = Math.min(.05, (now - (last || now)) / 1000); last = now; slow = lerp(slow, flipS.on ? .6 : 1, Math.min(1, raw * 9)); const dt = raw * slow;
   if (!running) return; if (!W) layout();

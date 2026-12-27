@@ -92,7 +92,7 @@ function makeTune(i) {
 let ear = null, story = null, told = null, plan = null, fix = 0, fT = 0, seen = [], lag = 0, film = null, aT = 0, aP = 0;
 const LEAD = .03, SLOW = .045;   // a picture reaches your eyes about this long after it's drawn; the spectrum runs this far behind the sound
 function mute() { if (inp) try { inp.disconnect(out); } catch (e) {} }
-const NETS = ['ear-net.js', 'ear-net2.js', 'ear-net3.js'], slim = () => !!(navigator.connection && navigator.connection.saveData), nets = () => (slim() ? NETS.slice(0, 1) : NETS).map(near);
+const NETS = ['ear-net.js', 'ear-net2.js', 'ear-net3.js'], thrifty = () => !!(navigator.connection && navigator.connection.saveData), slim = () => thrifty() || matchMedia('(pointer: coarse)').matches   /* a phone listens with one network: nearly as good, a third of the work, and it stays cool */, nets = () => (slim() ? NETS.slice(0, 1) : NETS).map(near);
 function fresh() { story = told = plan = null; fix = 0; seen = []; sureness = 0; T1 = 0; votes = 0; pace.length = 0; pat.fill(.5); tellEar(); }
 function tellEar() { if (ear) ear.postMessage({rest: 1, drums: !!(tune && (tune.clock || tune.nat)), level: kind === 'mic' ? .35 : .2}); }
 async function earUp() {
@@ -104,7 +104,7 @@ async function earUp() {
 }
 /* your own song is heard from start to end while its first seconds play. From then on every beat is known, however the tempo moves. */
 async function study(f, me) {
-  if (!ac.audioWorklet || !window.Worker || !HERE || slim() || f.size > 6e7 || (navigator.hardwareConcurrency || 4) < 4) return;
+  if (!ac.audioWorklet || !window.Worker || !HERE || thrifty() || f.size > 6e7 || (navigator.hardwareConcurrency || 4) < 4) return;
   try { const b = await ac.decodeAudioData(await f.arrayBuffer()); if (el !== me || b.duration > 900) return; const n = b.length, k = b.numberOfChannels, m = new Float32Array(n), c = Array.from({length: k}, (_, i) => b.getChannelData(i)); for (let a = 0; a < n; a += 2e6) { for (const d of c) for (let i = a, z = Math.min(n, a + 2e6); i < z; i++) m[i] += d[i] / k; await new Promise(ok => setTimeout(ok)); if (el !== me) return; }
     const w = new Worker(near('ear.js')); w.onmessage = e => { w.terminate(); if (el === me && e.data && e.data.t.length > 8) { plan = e.data; plan.k = 0; } }; w.onerror = () => w.terminate(); w.postMessage({song: m, rate: b.sampleRate, nets: nets()}, [m.buffer]);
   } catch (e) {}
@@ -183,6 +183,6 @@ function listen(dt, sense) {
 function tap() { const t = performance.now() / 1000; if (taps.length && t - taps[taps.length - 1] > 2.2) taps = []; taps.push(t); if (taps.length > 9) taps.shift(); if (taps.length < 3) return taps.length; const n = taps.length - 1; S.manual = Math.max(40, Math.min(220, 60 * n / (taps[n] - taps[0]))) / S.mult; ph = Math.round(ph); tick = ph - 1; return taps.length; }
 async function silent(name) { await init(); stop(); kind = 'tap'; S.name = name || 'Tapping along'; }
 /* the first part of the network is fetched while the start page is up, so the first song doesn't have to wait for it */
-if (HERE && window.AudioWorkletNode && !slim()) setTimeout(() => { for (const n of ['ear.js', 'ear-net.js']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = near(n); document.head.append(l); } }, 3500);
+if (HERE && window.AudioWorkletNode && !thrifty()) setTimeout(() => { for (const n of ['ear.js', 'ear-net.js']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = near(n); document.head.append(l); } }, 3500);
 return Object.defineProperties(S, Object.getOwnPropertyDescriptors({BINS, WAVE, TUNES, init, mic, tab, files, play, skip, volume, inputs, tap, silent, parseLrc: lrc, follow() { S.manual = 0; taps = []; }, time: () => el ? el.currentTime : null, stop, toggle, listen, isPaused: paused, can: {mic: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), tab: !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && /Chrome\//.test(navigator.userAgent) && !/Android|Mobile/.test(navigator.userAgent), system: /Windows|CrOS|Macintosh/.test(navigator.userAgent)}, set onend(f) { onend = f; }, set onsong(f) { onsong = f; }, get stream() { return out; }, get ctx() { return ac; }, tapInto(node) { film = ac.createDelay(1); film.delayTime.value = lag; inp.connect(film).connect(node); }, untap() { try { inp.disconnect(film); } catch (e) {} film = null; }, get tune() { return tune ? tune.i : -1; }, get nature() { return tune && tune.nat || ''; }, get delay() { return lag; }, get sharp() { return !!ear; }, get known() { return !!plan; }}));
 })();

@@ -8,6 +8,7 @@
      data-stage="in"     the part of a page that a card grows into     data-stage="out"  the part that shrinks back into the card
      data-title          a heading that travels with its note
      <div class="ld" id="ld" data-say="While downloading|While starting">   the page's own loading line
+     <link rel="preload" as="script" data-run href="big.js">   a heavy script: fetched early, started in order once the page is on the screen
      data-early          buttons in here can be pressed before the page is ready. The press is kept and carried out. */
 window.SHELL = (() => {
 'use strict';
@@ -19,6 +20,8 @@ let t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
 root.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
 /* ---------- from page to page ---------- */
+/* the browser has to know about the move before it paints anything, and on a quick visit shell.css can be a moment too late for that. So it is said here as well */
+if (!calm) try { const c = new CSSStyleSheet(); c.replaceSync('@view-transition{navigation:auto}'); document.adoptedStyleSheets = [...document.adoptedStyleSheets, c]; } catch (e) {}
 let arriving = Promise.resolve();   // settles when the picture has finished growing
 const seen = el => { const r = el.getBoundingClientRect(); return r.bottom > 40 && r.top < innerHeight - 40 && r.width > 0; };
 function name(other, side, done) {
@@ -38,10 +41,12 @@ addEventListener('click', e => {
 /* pointing at a link is a good sign that it is about to be pressed, so its page starts coming */
 const HEAVY = {'explorer/': ['explorer/data.js'], 'loud/': ['loud/scenes.js', 'loud/loud.js'], 'drive/': ['drive/vendor/three.min.js', 'drive/js/world.js', 'drive/js/main.js']}, fetched = new Set([place(location.href)]);
 const hintAt = (href, as) => { const l = document.createElement('link'); l.rel = 'prefetch'; if (as) l.as = as; l.href = href; document.head.append(l); };
-for (const ev of ['pointerover', 'touchstart', 'focusin']) addEventListener(ev, e => {
-  const a = e.target.closest?.('a[href]'); if (!a || a.origin !== location.origin || navigator.connection?.saveData) return; const p = place(a.href); if (fetched.has(p)) return; fetched.add(p);
-  hintAt(a.origin + p); const k = p.slice(base.pathname.length); for (const f of HEAVY[k] || []) hintAt(at(f), 'script');
-}, {passive: true});
+function soon(href, sure) { const c = navigator.connection; if (c?.saveData || !sure && /2g|3g/.test(c?.effectiveType || '')) return; const p = place(new URL(href, location.href)); if (fetched.has(p)) return; fetched.add(p); hintAt(location.origin + p); const k = p.slice(base.pathname.length); for (const f of HEAVY[k] || []) hintAt(at(f), 'script'); }
+for (const ev of ['pointerover', 'touchstart', 'focusin']) addEventListener(ev, e => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin) soon(a.href, true); }, {passive: true});
+/* the picture you pressed is the picture the next page opens with, so nothing changes under your finger */
+addEventListener('click', e => { const a = e.target.closest?.('a[href]'), card = a?.closest('.pj'), m = card?.querySelector('.art img.on'); if (!m || !a.matches('.art, .go')) return; try { sessionStorage.setItem('poster', JSON.stringify([place(a.href), m.currentSrc || m.src])); } catch (x) {} });
+const dress = () => { const p = document.getElementById('poster'); if (!p || dress.done) return; dress.done = true; try { const [w, u] = JSON.parse(sessionStorage.getItem('poster') || '[]'); if (w === place(location.href) && u && new URL(u).origin === location.origin) { p.decoding = 'sync'; p.src = u; } } catch (e) {} };
+new MutationObserver((l, o) => { dress(); if (dress.done || document.readyState !== 'loading') o.disconnect(); }).observe(root, {childList: true, subtree: true});
 
 /* ---------- loading ---------- */
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
@@ -68,12 +73,17 @@ let boot = null, words = [], ready = false, held = null;
 const need = new Map(), came = n => { if (need.has(n)) { need.get(n).ok = true; tally(); } };
 function tally() { let all = 0, got = 0; for (const x of need.values()) { all += x.kb; if (x.ok) got += x.kb; } if (!all) return; boot?.to(.03 + .8 * got / all); if (got === all) boot?.say(words[1]); }
 try { new PerformanceObserver(l => { for (const e of l.getEntries()) came(e.name); }).observe({type: 'resource', buffered: true}); } catch (e) {}
-document.addEventListener('readystatechange', () => { if (document.readyState !== 'interactive') return; const box = document.getElementById('ld'); if (box && !ready) { words = (box.dataset.say || 'Loading').split('|'); boot = line(box, words[0]); } for (const s of document.scripts) if (s.src && s.defer) need.set(s.src, {kb: +s.dataset.kb || 12, ok: false}); for (const e of performance.getEntriesByType('resource')) came(e.name); });
+document.addEventListener('readystatechange', () => { if (document.readyState !== 'interactive') return; const box = document.getElementById('ld'); if (box && !ready) { words = (box.dataset.say || 'Loading').split('|'); boot = line(box, words[0]); } for (const s of document.scripts) if (s.src && s.defer) need.set(s.src, {kb: +s.dataset.kb || 12, ok: false}); for (const l of document.querySelectorAll('link[data-run]')) need.set(l.href, {kb: +l.dataset.kb || 12, ok: false}); for (const e of performance.getEntriesByType('resource')) came(e.name); });
+/* the heavy scripts are fetched at once but only start when the page has been painted and the move from the last page is over. So the picture is there first, and nothing stutters on the way in */
+document.addEventListener('DOMContentLoaded', () => { const l = [...document.querySelectorAll('link[data-run]')]; if (!l.length) return; const go = () => { for (const x of l) { const s = document.createElement('script'); s.async = false; s.src = x.href; document.body.append(s); } }; if (document.hidden) return go(); let t = setTimeout(go, 1600); const once = () => { if (t) { clearTimeout(t); t = 0; go(); } }; requestAnimationFrame(() => setTimeout(() => arriving.then(once), 0)); });
 addEventListener('error', e => { if (e.target?.tagName === 'SCRIPT' && !ready) boot?.fail(navigator.onLine === false ? 'You seem to be offline.' : 'Part of this page didn’t arrive.', () => location.reload()); }, true);
 addEventListener('click', e => { if (ready) return; const b = e.target.closest?.('[data-early] button'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); held = b; boot?.say('Got it. Starting as soon as it’s ready'); }, true);
 
+/* what has been fetched is kept on the device (sw.js), so the next visit starts at once, and works without a connection too. It waits until the page is up and quiet */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' && location.hostname.endsWith('github.io') || window.TESTSW)) addEventListener('load', () => setTimeout(() => { if (!navigator.connection?.saveData) navigator.serviceWorker.register(new URL('sw.js', base)).catch(() => {}); }, 4000));
+
 return {
-  at, calm, wait,
+  at, calm, wait, soon,
   say(w, v) { boot?.say(w); if (v) boot?.to(v); },
   /* lets the browser show the last words before the next heavy step */
   breathe: () => new Promise(r => { const go = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(go); r(); }, 0)); }),

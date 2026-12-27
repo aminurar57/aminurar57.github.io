@@ -116,7 +116,7 @@ function stepNear() {
   for (let it = 0; it < (reduce ? 60 : 5); it++) for (let p = 0; p < L.length; p++) for (let s = p + 1; s < L.length; s++) { const a = L[p], b = L[s]; if (a.out || b.out) continue;
     let ex = b.x - a.x, ey = b.y - a.y, d = Math.hypot(ex, ey) || 1; const o = a.r + b.r + (mode === 'fav' ? 11 : 7) - d; if (o <= 0) continue; ex /= d; ey /= d;
     const ha = a.i === focus || a.i === hover ? .12 : 1, hb = b.i === focus || b.i === hover ? .12 : 1, m = o * .5 / (ha + hb); a.x -= ex * m * ha; a.y -= ey * m * ha; b.x += ex * m * hb; b.y += ey * m * hb; }
-  for (const b of L) { if (b.out) continue; if (reduce && !b.set) { b.x = b.tx; b.y = b.ty; b.set = 1; } b.x += b.vx * K * 7; b.y += b.vy * K * 7; const m = b.r + 5; b.x = clamp(b.x, m, W - m); b.y = clamp(b.y, m, H - m); if (Math.abs(b.vx) + Math.abs(b.vy) > .06) busy = true; }
+  for (const b of L) { if (b.out) continue; if (reduce && !b.set) { b.x = b.tx; b.y = b.ty; b.set = 1; } b.x += b.vx * K * 7; b.y += b.vy * K * 7; const m = b.r + 5; b.x = clamp(b.x, m, W - m); b.y = clamp(b.y, m, H - m); if (Math.abs(b.x - b.wx) + Math.abs(b.y - b.wy) > .05 || b.wx === undefined) busy = true; b.wx = b.x; b.wy = b.y; }   /* neighbours can lean on each other for ever, so what counts is whether anything still moves on the screen */
   return busy;
 }
 function drawNear() {

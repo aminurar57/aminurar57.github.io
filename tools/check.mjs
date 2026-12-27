@@ -18,7 +18,7 @@ const link = (u, where) => { if (!u) return; if (/^https:\/\/\S+$/.test(u) || u.
 if (S) {
   for (const k of ['name', 'role', 'headline', 'intro', 'dog']) if (!S[k] || typeof S[k] !== 'string') fail(`content.js: "${k}" should be some text`);
   for (const k of ['projects', 'notes', 'life', 'experience', 'education', 'roadmap', 'learning', 'favourites']) if (!Array.isArray(S[k])) fail(`content.js: "${k}" should be a list, in square brackets`); else if (Array.from(S[k]).includes(undefined)) fail(`content.js: "${k}" has two commas in a row`);
-  for (const p of S.projects || []) { const w = `content.js, project "${p?.name}"`; if (!['live', 'building', 'planned', 'soon'].includes(p?.status)) fail(`${w}: status should be live, building, planned or soon`); for (const k of ['repo', 'demo', 'post', 'img']) link(p?.[k], w); }
+  for (const p of S.projects || []) { const w = `content.js, project "${p?.name}"`; if (!['live', 'building', 'planned', 'soon'].includes(p?.status)) fail(`${w}: status should be live, building, planned or soon`); for (const k of ['repo', 'demo', 'post', 'img']) link(p?.[k], w); for (const l of p?.looks || []) for (const z of ['wide', 'tall']) link(`${l[1]}-${z}.webp`, w); }
   for (const n of S.notes || []) { if (!/^\d{4}-\d{2}$/.test(n?.date)) fail(`content.js, note "${n?.title}": date should look like 2027-01`); link(n?.url, `content.js, note "${n?.title}"`); }
   for (const r of S.roadmap || []) if (!r || isNaN(Date.parse(r[1])) || !(Date.parse(r[1]) < Date.parse(r[2]))) fail(`content.js, route stage "${r?.[0]}": check its two dates`);
   for (const x of S.life || []) link(x?.link, `content.js, "${x?.title}"`);

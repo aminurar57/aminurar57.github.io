@@ -73,6 +73,7 @@ assets/site.css   design of the home page, notes and explorer
 assets/extras.css design of Cosy mode, the ride and the surprise (loads with them)
 assets/fonts/     Hanken Grotesk and DM Mono, self-hosted (SIL Open Font License, see OFL.txt)
 favicon.svg       tab icon
+sw.js             makes second visits quick, and lets the site open without a connection
 og.jpg            link preview image (1200×630)
 404.html          "page not found" page
 .nojekyll         tells GitHub Pages to serve the files as they are
@@ -84,8 +85,13 @@ Every page loads `assets/shell.js` and `assets/shell.css` first. A new page join
 
 - `data-go="loud/"` on a card: it grows into that page. `data-stage="in"` marks what it grows into, `data-stage="out"` what shrinks back into the card.
 - `data-home` on the link back: it goes back to exactly where the visitor was, if that's where they came from.
-- `<div class="ld" id="ld" data-say="While downloading|While starting">`: Grumpy's loading line. Scripts need `defer`, and big ones `data-kb` (their size once compressed), so the percentage is true. The page calls `SHELL.ready()` when it can be used, and `SHELL.say(words, share)` before a slow step.
+- `<div class="ld" id="ld" data-say="While downloading|While starting">`: Grumpy's loading line. Scripts need `defer` or `data-run`, and big ones `data-kb` (their size once compressed), so the percentage is true. The page calls `SHELL.ready()` when it can be used, and `SHELL.say(words, share)` before a slow step.
+- `<link rel="preload" as="script" data-run href="big.js">`: a heavy script. It is fetched early, but starts only once the page is on the screen, so nothing stutters on the way in. They run in the order they're written.
 - `data-early` round some buttons: a press before the page is ready is kept and carried out.
 - `SHELL.wait(words, true)` covers the screen for something that loads later; without `true` it's a small note. Finish with `.done()` or `.fail(words, again)`.
+
+`sw.js` keeps what a visitor has already fetched, so a second visit opens at once, even without a connection. It relies on the `?v=` numbers, so always raise them. To switch it off, replace the file with the single line `registration.unregister()`; don't just delete it.
+
+The pictures on the project cards are listed under `looks` in `content.js`. Each needs a `-wide.webp` (1600 × 900) and a `-tall.webp` (780 × 1040), and its link opens the project on that very view (`loud/#start=night-sky`, `drive/#neon-57`).
 
 Anything that opens or closes uses `hidden`. The style sheets ease it in and out, so scripts only set `hidden`.
