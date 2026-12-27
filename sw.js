@@ -1,6 +1,6 @@
 /* © 2026 Aminur (github.com/aminurar57). All rights reserved. See LICENSE. */
 /* sw.js: keeps what has been fetched, so a second visit opens at once and works without a connection.
-   Files with ?v=49 never change, so they come straight from the store. A new number makes a new store and clears the old one.
+   Files with ?v=50 never change, so they come straight from the store. A new number makes a new store and clears the old one.
    Pages are always asked for first. Only if the answer takes too long, or there is no connection, the kept copy is shown.
    Pictures are shown from the store and quietly renewed. To switch all this off: replace this file with one that only calls registration.unregister(). */
 'use strict';

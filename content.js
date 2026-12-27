@@ -150,16 +150,13 @@ window.SITE = {
              "soon" shows a dashed placeholder card. Replace those
              blocks with your real projects as you ship them.
      stack:  tools used, shown as small tags
-     Each one becomes a big card. short: the line on the card. what: the longer text behind "How it's made".
-     go: the words on its button. looks: its pictures, as [name, picture, what to add to the link].
-     Every picture needs two files: picture-wide.webp (1600 x 900) and picture-tall.webp (780 x 1040).
+     The first project that isn't "soon" gets the large panel.
      Links:  leave "" until they exist; buttons appear automatically. */
   projects: [
     {
       stage: "Base camp",
       status: "live",
       name: "Film and Series Explorer",
-      short: "Pick a film or series and its closest matches gather around it. 3,600 films, 1,000 series, my favourites starred.", go: "Explore",
       what: "Search a film or series and its closest matches gather around it as bubbles. Bigger bubbles are better rated, and nearer ones are more alike. It covers about 3,600 films and 1,000 series, from Hollywood to Hindi cinema and anime. My favourites wear a gold star, and you can mark your own.",
       learned: "Collecting open data, turning text into numbers with TF-IDF, cosine similarity, and testing recommendations on films the tuning never saw. It grew out of CampusX's movie recommender tutorial.",
       stack: ["Python", "scikit-learn", "TF-IDF", "t-SNE", "JavaScript"],
@@ -171,22 +168,20 @@ window.SITE = {
       stage: "The climb",
       status: "live",
       name: "Loud Colours",
-      short: "Play any song and watch it move. 42 scenes that follow the beat, from fireworks to a quiet night sky.", go: "Play something",
-      looks: [["Night sky", "loud/still-night-sky", "#start=night-sky"], ["Bougainvillea", "loud/still-bougainvillea", "#start=bougainvillea"], ["Fireworks", "loud/still-fireworks", "#start=fireworks"], ["Rangoli", "loud/still-rangoli", "#start=rangoli"], ["Open sea", "loud/still-open-sea", "#start=open-sea"]],
       what: "Remember media players that danced to your songs? This one fills the whole screen. It listens to any app on your computer, a browser tab, the mic or your own files, finds the beat and the notes, guesses the mood, and draws one of 42 scenes that play along, from laser shows to a quiet bougainvillea branch at sunset to a choir of monsters. It plays YouTube links too, and your words can dance along. Grumpy brings headphones.",
       learned: "Turning sound into numbers with the Fourier transform, finding a beat and its tempo in live audio, and drawing on the graphics card.",
       stack: ["JavaScript", "WebGL", "Web Audio", "Signal processing"],
+      img: "loud/card.jpg",     // a still from the project; delete this line to hide it
       repo: "https://github.com/aminurar57/aminurar57.github.io/tree/main/loud", demo: "loud/", post: "notes/beat/"
     },
     {
       stage: "The long way round",
       status: "live",
       name: "Loud Miles",
-      short: "An endless road with your music on the dashboard. Drive it yourself, or let the car do it.", go: "Take a drive",
-      looks: [["Neon grid", "drive/still-neon", "#neon-57"], ["Maple road", "drive/still-maple", "#maple-57"], ["Monsoon coast", "drive/still-coast", "#coast-57"], ["Red desert", "drive/still-desert", "#desert-57"], ["Pine valley", "drive/still-pine", "#pine-57"]],
       what: "An endless 3D drive with Loud Colours on the dashboard. The car's screen really works, the roadside lights follow the beat, and the autopilot tells you why it does what it does. Pick from six places and eight cars, four of them far too fast, or let Sleep mode take you through a quiet night. Grumpy rides on the dashboard.",
       learned: "How drivers keep their distance in traffic, how a car steers itself along a path, why tyres let go, and testing it all on hundreds of simulated kilometres.",
       stack: ["JavaScript", "three.js", "WebGL", "Simulation"],
+      img: "drive/card.jpg",
       repo: "https://github.com/aminurar57/aminurar57.github.io/tree/main/drive", demo: "drive/", post: ""
     },
     {

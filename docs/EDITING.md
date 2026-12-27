@@ -92,6 +92,4 @@ Every page loads `assets/shell.js` and `assets/shell.css` first. A new page join
 
 `sw.js` keeps what a visitor has already fetched, so a second visit opens at once, even without a connection. It relies on the `?v=` numbers, so always raise them. To switch it off, replace the file with the single line `registration.unregister()`; don't just delete it.
 
-The pictures on the project cards are listed under `looks` in `content.js`. Each needs a `-wide.webp` (1600 × 900) and a `-tall.webp` (780 × 1040), and its link opens the project on that very view (`loud/#start=night-sky`, `drive/#neon-57`).
-
 Anything that opens or closes uses `hidden`. The style sheets ease it in and out, so scripts only set `hidden`.
