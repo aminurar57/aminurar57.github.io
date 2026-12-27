@@ -3,7 +3,7 @@
    and draws into its own little canvas, which the dashboard then shows. */
 window.LOUDCAR = (() => {
 'use strict';
-const S = window.SOUND, SC = window.SCENES, MD = window.MOODS, W4 = window.WORDS, GD = window.GARDEN, M = SC.heard, TAU = Math.PI * 2, W = 768, H = 432, GW = W >> 2, GH = H >> 2, PIC = SC.list.length - 1, ALL = SC.PALETTES.length;
+const S = window.SOUND, SC = window.SCENES, MD = window.MOODS, W4 = window.WORDS, GD = window.GARDEN, NI = window.NIGHT, M = SC.heard, TAU = Math.PI * 2, W = 768, H = 432, GW = W >> 2, GH = H >> 2, PIC = SC.list.length - 1, ALL = SC.PALETTES.length;
 const MIRRORS = ['Off', 'Left and right', 'Four ways', '6 slices', '8 slices', '12 slices'], FINS = ['Clean', 'Dreamy', 'Old tape', 'Pixels', 'Comic', 'Neon lines', 'Old film'], LAYERS = ['None', 'Beat rings', 'Confetti', 'Snow', 'Hearts', 'Sound frame'], SHOWS = ['Nothing', 'Song name', 'Your words', 'Lyrics', 'Speed'];
 /* mood: -3 follows the drive, -2 leaves everything to you, -1 follows the song, 0 and up is one from moods.js */
 const O = {scene: 1, pal: 0, mirror: 0, auto: 32, fin: 0, layer: 0, mood: -3, speed: 100, punch: 100, glow: 100, trail: 0, split: 100, show: 0, time: 0, weather: 0, words: '', font: 0, fill: 1, move: 1, calm: false, party: false, dream: false};   // party: false keeps the screen gentle, true lets it dance
@@ -58,7 +58,7 @@ function mood(i) { O.dream = false; if (i >= 0 && MD.list[i].party) O.party = tr
 /* called every frame, even when the screen is out of sight, because the road and the lights listen too */
 function step(dt) {
   const on = !!S.kind() && !S.isPaused(); if (on) S.listen(dt, 1); else pretend(dt);
-  time += dt; SC.tick(dt, S, easy(), SC.list[O.scene].name, O.dream ? 1 : 0); { const v = .32 + .22 * O.speed / 100; flow += dt * (v + (O.speed / 100 - v) * Math.max(0, M.party)) * (.55 + M.vol * 1.1 + (easy() ? 0 : M.kick * .55 * O.punch / 100)) * (1 - M.tense * .35); } fade = Math.min(1, fade + dt * (easy() ? .3 : 1.1)); colours(dt); if (inGarden()) GD.step(dt, M, O); for (let i = 2; i < 12; i += 3) rip[i] += dt;
+  time += dt; SC.tick(dt, S, easy(), SC.list[O.scene].name, O.dream ? 1 : 0); { const v = .32 + .22 * O.speed / 100; flow += dt * (v + (O.speed / 100 - v) * Math.max(0, M.party)) * (.55 + M.vol * 1.1 + (easy() ? 0 : M.kick * .55 * O.punch / 100)) * (1 - M.tense * .35); } fade = Math.min(1, fade + dt * (easy() ? .3 : 1.1)); colours(dt); if (inGarden()) GD.step(dt, M, O); if (NI.has(SC.list[O.scene].name) && NI.step(dt)) fade = 0; for (let i = 2; i < 12; i += 3) rip[i] += dt;
   if (on && S.drops !== seen) { seen = S.drops; dropAt = time; if (!easy() && O.auto && swapT > 14) shuffle(false); }
   if (on && O.auto && !S.quiet) { swapT += dt; const n = S.beats - lastSwap, stays = O.auto * (easy() ? 3 : 1); if (S.hit && (S.locked ? n >= stays - 2 && S.down : n >= stays) || swapT > stays * 1.5) shuffle(false); }
   if (!O.dream && (O.mood === -3 || O.mood === -1 && on && !S.nature)) feel(dt); wordStep(dt);
@@ -71,7 +71,7 @@ function draw() {
   const t = Math.floor(flow * 4.4); if (t - tick > 64) tick = t - 64; for (; tick < t; tick++) { row = (row + 1) % 64; for (let i = 0; i < 64; i++) hrow[i] = Math.max(M.spec[i * 4], M.spec[i * 4 + 2]); bind(2, his); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, row, 64, 1, gl.RED, gl.FLOAT, hrow); }
   if (ask(O.scene) || liveS < 0) liveS = O.scene; const k = Math.min(1.35, M.kick * (calm ? Math.min(1, .6 + .4 * O.punch / 100) : O.punch / 100)), u = use(progs[liveS]), nx = 1 - cur;
   bind(0, tex[cur]); bind(1, aud); bind(2, his); bind(3, itx); gl.uniform1i(u.P, 0); gl.uniform1i(u.U, 1); gl.uniform1i(u.Y, 2); if (u.Im) gl.uniform1i(u.Im, 3); gl.uniform2f(u.R, W, H); gl.uniform3fv(u.C, col); const s1 = (n, v) => { if (u[n]) gl.uniform1f(u[n], v); };
-  s1('T', time); s1('S', flow); s1('B', M.bass); s1('M', M.mid); s1('H', M.high); s1('V', M.vol); s1('K', k); s1('J', M.snare); s1('Z', M.hat); s1('E', M.drop); s1('Ia', imgA); s1('N', M.beats); s1('A', fade >= 1 ? 1 : calm ? .014 + .3 * fade ** 4 : .04 + .3 * fade * fade); s1('D', O.trail / 100); s1('Yo', (row - tick % 2 + .5) / 64); SC.send(gl, u); GD.dress(gl, u); tri(fbo[nx], W, H); cur = nx;
+  s1('T', time); s1('S', flow); s1('B', M.bass); s1('M', M.mid); s1('H', M.high); s1('V', M.vol); s1('K', k); s1('J', M.snare); s1('Z', M.hat); s1('E', M.drop); s1('Ia', imgA); s1('N', M.beats); s1('A', fade >= 1 ? 1 : calm ? .014 + .3 * fade ** 4 : .04 + .3 * fade * fade); s1('D', O.trail / 100); s1('Yo', (row - tick % 2 + .5) / 64); SC.send(gl, u); GD.dress(gl, u); NI.dress(gl, u); tri(fbo[nx], W, H); cur = nx;
   let v = use(down); bind(0, tex[cur]); gl.uniform1i(v.P, 0); gl.uniform2f(v.R, GW, GH); tri(gf[0], GW, GH); v = use(blur); gl.uniform1i(v.P, 0); gl.uniform2f(v.R, GW, GH);
   for (let i = 0; i < 4; i++) { bind(0, gt[i % 2]); const d = 1 + (i >> 1) * 1.8; gl.uniform2f(v.Di, i % 2 ? 0 : d, i % 2 ? d : 0); tri(gf[1 - i % 2], GW, GH); }
   v = use(post); wordUniforms(v, k); bind(0, tex[cur]); bind(3, gt[0]); gl.uniform1i(v.P, 0); gl.uniform1i(v.G, 3); gl.uniform2f(v.R, W, H); if (v.C) gl.uniform3fv(v.C, col); if (v.Rp) gl.uniform3fv(v.Rp, rip); const p1 = (n, x) => { if (v[n]) gl.uniform1f(v[n], x); };

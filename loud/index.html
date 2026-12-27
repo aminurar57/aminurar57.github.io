@@ -18,10 +18,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<script src="../assets/shell.js?v=47"></script>
+<script src="../assets/shell.js?v=48"></script>
 <link rel="expect" href="#poster" blocking="render">
-<link rel="stylesheet" href="../assets/shell.css?v=47">
-<link rel="stylesheet" href="loud.css?v=47">
+<link rel="stylesheet" href="../assets/shell.css?v=48">
+<link rel="stylesheet" href="loud.css?v=48">
 </head>
 <body>
 <main>
@@ -48,7 +48,7 @@
     <button type="button" id="wfile"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><b>Your song</b></button>
     <button type="button" id="wear" aria-expanded="false" aria-controls="lform"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 14v-1.500a7.500 7.500 0 0 1 15 0V14"/><rect x="3" y="13.500" width="4.500" height="7" rx="2.200"/><rect x="16.500" y="13.500" width="4.500" height="7" rx="2.200"/></svg><b>Listen in</b></button>
   </div>
-  <div class="foot" data-early><button type="button" class="lk" id="wflower" aria-pressed="false">Bougainvillea</button><button type="button" class="lk" id="wnat">Nature sounds</button>
+  <div class="foot" data-early><button type="button" class="lk" id="wflower" aria-pressed="false">Bougainvillea</button><button type="button" class="lk" id="wnight" aria-pressed="false">Night sky</button><button type="button" class="lk" id="wnat">Nature sounds</button>
     <div class="vibe" role="group" aria-label="How it moves"><button type="button" data-vibe="calm" aria-pressed="true">Calm</button><button type="button" data-vibe="party" aria-pressed="false">Party</button><button type="button" data-vibe="dream" aria-pressed="false">Dream</button></div>
     <p class="fine">Calm is one soft pulse at a time. Dream is as soft, but stranger. Party is fast and flashes, so skip it if that can affect you. Your sound never leaves the browser.</p></div>
 </div>
@@ -86,6 +86,8 @@
     <h2>Also there</h2><div class="chips" id="gwiths"></div><h2>Moon</h2><div class="chips" id="gmoons"></div>
     <h2>By hand</h2><label class="sl">Wind<input type="range" id="s-gwind" min="0" max="100"></label><label class="sl">Falling petals<input type="range" id="s-gfall" min="0" max="100"></label><label class="sl">Blossoms<input type="range" id="s-gfull" min="8" max="100"></label><label class="sl">Soft focus<input type="range" id="s-gblur" min="0" max="100"></label><label class="sl">Wandering eye<input type="range" id="s-gdrift" min="0" max="100"></label><label class="sl">Ripples<input type="range" id="s-gwater" min="0" max="100"></label>
     <h2>Garden sounds</h2><p class="say">Water, wind, rain, birds by day and crickets at night, soft under your music. They follow what you see.</p><label class="sl">Loudness<input type="range" id="s-gsound" min="0" max="100"></label></div>
+    <div id="nightbox" hidden><h2>Ready-made</h2><div class="chips" id="nlooks"></div><h2>Colour of the sky</h2><div class="blooms" id="nskies"></div><h2>Where you are</h2><div class="chips" id="nplaces"></div><h2>Up there</h2><div class="chips" id="nwiths"></div>
+    <h2>By hand</h2><label class="sl">How fast the night turns<input type="range" id="s-nturn" min="0" max="100"></label><label class="sl">How many stars<input type="range" id="s-nstar" min="0" max="100"></label><label class="sl">Light on the land<input type="range" id="s-nlight" min="0" max="100"></label></div>
     <div id="colbox"><h2>Colours</h2><div class="pals" id="pals"></div><div class="own" id="own" hidden><input type="color" aria-label="Darkest colour"><input type="color" aria-label="Second colour"><input type="color" aria-label="Third colour"><input type="color" aria-label="Brightest colour"></div></div>
     <h2>Finish</h2><div class="chips" id="fins"></div><h2>On top</h2><div class="chips" id="layers"></div><h2>Mirrors</h2><div class="chips" id="mirrors"></div>
     <details><summary>Fine tuning</summary><label class="sl">Speed<input type="range" id="s-speed" min="20" max="250"></label><label class="sl">Glow<input type="range" id="s-glow" min="0" max="200"></label><label class="sl">Trails<input type="range" id="s-trail" min="0" max="96"></label><label class="sl">Colour split<input type="range" id="s-split" min="0" max="200"></label></details>
@@ -103,21 +105,22 @@
     <h2>Timing</h2><p class="say">The picture waits for slow speakers by itself. If it still looks late, slide right to run it earlier.</p><input type="range" id="s-nudge" min="-250" max="250" step="5" aria-label="Timing"><p class="say" id="nudgen"></p>
     <h2>Strength</h2><label class="sl">Beat punch<input type="range" id="s-punch" min="0" max="180"></label><label class="sl">Sensitivity<input type="range" id="s-sense" min="40" max="220"></label></details></div>
   <p class="say" id="msg" role="status"></p>
-  <details class="keys"><summary>Keyboard</summary><p><kbd>←</kbd><kbd>→</kbd> scene <kbd>V</kbd> calm, party or dream <kbd>R</kbd> surprise me <kbd>H</kbd> favourite <kbd>S</kbd> stay <kbd>↑</kbd><kbd>↓</kbd> volume <kbd>T</kbd> tap the beat <kbd>W</kbd> words <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>N</kbd> finish <kbd>L</kbd> on top <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>D</kbd> time, <kbd>E</kbd> weather, <kbd>B</kbd> flowers, <kbd>A</kbd> view and <kbd>J</kbd> a new branch in Bougainvillea <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p></details>
+  <details class="keys"><summary>Keyboard</summary><p><kbd>←</kbd><kbd>→</kbd> scene <kbd>V</kbd> calm, party or dream <kbd>R</kbd> surprise me <kbd>H</kbd> favourite <kbd>S</kbd> stay <kbd>↑</kbd><kbd>↓</kbd> volume <kbd>T</kbd> tap the beat <kbd>W</kbd> words <kbd>C</kbd> colours <kbd>M</kbd> mirrors <kbd>N</kbd> finish <kbd>L</kbd> on top <kbd>Space</kbd> pause <kbd>G</kbd> Grumpy <kbd>D</kbd> time, <kbd>E</kbd> weather, <kbd>B</kbd> flowers, <kbd>A</kbd> view and <kbd>J</kbd> a new branch in Bougainvillea; <kbd>D</kbd> sky and <kbd>A</kbd> place in Night sky <kbd>P</kbd> picture <kbd>F</kbd> full screen <kbd>O</kbd> options</p></details>
 </aside>
 <button type="button" class="gx ui" id="gx" aria-label="Hide Grumpy" hidden><svg class="gone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="11" r="2.200"/><circle cx="9.700" cy="7" r="2.200"/><circle cx="14.300" cy="7" r="2.200"/><circle cx="18.500" cy="11" r="2.200"/></svg></button>
 <div class="drop" id="drop" hidden><b>Drop your songs</b></div>
 </main>
-<script defer src="../content.js?v=47"></script>
-<script defer src="grumpy.js?v=47"></script>
-<script defer src="sound.js?v=47"></script>
-<script defer data-kb="24" src="bloom.js?v=47"></script>
-<script defer src="garden.js?v=47"></script>
-<script defer src="hush.js?v=47"></script>
-<script defer data-kb="42" src="scenes.js?v=47"></script>
-<script defer src="moods.js?v=47"></script>
-<script defer src="words.js?v=47"></script>
-<script defer src="youtube.js?v=47"></script>
-<script defer src="loud.js?v=47"></script>
+<script defer src="../content.js?v=48"></script>
+<script defer src="grumpy.js?v=48"></script>
+<script defer src="sound.js?v=48"></script>
+<script defer data-kb="24" src="bloom.js?v=48"></script>
+<script defer src="garden.js?v=48"></script>
+<script defer src="night.js?v=48"></script>
+<script defer src="hush.js?v=48"></script>
+<script defer data-kb="42" src="scenes.js?v=48"></script>
+<script defer src="moods.js?v=48"></script>
+<script defer src="words.js?v=48"></script>
+<script defer src="youtube.js?v=48"></script>
+<script defer src="loud.js?v=48"></script>
 </body>
 </html>

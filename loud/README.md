@@ -40,7 +40,7 @@ The first network (about 270 KB) is fetched while the start page is up, and two 
 
 ## What you can change
 
-41 scenes (10 from nature, 8 dreams) and one for your own picture, 25 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
+42 scenes (11 from nature, 8 dreams) and one for your own picture, 25 colour sets plus your own, 15 moods, 7 finishes, 5 layers and 5 mirrors. Words come in 7 letterings (Hindi included), 7 fills and 9 movements.
 
 - **Heart** a scene to keep it. "My favourites" plays only those.
 - **Pin** a scene and it stays. Picking one from the gallery pins it for you.
@@ -98,6 +98,7 @@ A flash check keeps the big changes of light under three a second in Party. In C
 - `moods.js`: what each mood and each kind of Dream looks like
 - `scenes.js`: the scenes and colours
 - `garden.js`: the Bougainvillea scene: sky, water, weather and light
+- `night.js`: the Night sky scene: its skies, places and clock
 - `bloom.js`: its plant, wind and falling petals, in 3D
 - `hush.js`: its sounds: water, wind, rain, birds and crickets, made by code
 - `thumbs.jpg`: the gallery pictures, six across, in the same order as `scenes.js`
@@ -129,6 +130,14 @@ How it works (`bloom.js`, with the sky and water in `garden.js`):
 - **The clouds** are a picture, simulated in three dimensions by `tools/clouds.c`.
 
 About 300,000 triangles a picture. A slow computer gets simpler petals and fewer pixels by itself.
+
+## Night sky
+
+A timelapse of one long night. The stars turn slowly round a still point, the land below stays dark and small, and the colour of the sky changes so gently that you only notice it afterwards.
+
+**What you can change** (the sun and cloud button, or the Sky tab): thirteen ready-made nights, twelve skies (the first one goes through a whole night, from the blue hour to first light), and nine places: a mountain valley, a still lake, a desert, a pine forest, a camp in a meadow, the sea, looking straight up through the trees, only sky, and a slow tour of them all. The Milky Way, star circles, northern lights, the moon, shooting stars, thin clouds, far lights and mist can each be there or not. Three sliders set how fast the night turns, how many stars there are and how much light falls on the land. D changes the sky and A the place. "Link to this look" keeps all of it, for example `/loud/#scene=night-sky&sky=violet&place=still-lake`.
+
+**What the music does:** very little, on purpose. The Milky Way breathes with the pulse, each star listens to its own part of the sound, and each note of the tune wakes one star for a moment.
 
 ## Limits
 
