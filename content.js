@@ -180,7 +180,7 @@ window.SITE = {
       stage: "The long way round",
       status: "live",
       name: "Loud Miles",
-      what: "An endless 3D drive with Loud Colours on the dashboard. The car's screen really works, the roadside lights follow the beat, and the autopilot tells you why it does what it does. Pick from six places and eight cars, four of them far too fast, or let Sleep mode take you through a quiet night. Grumpy rides on the dashboard.",
+      what: "An endless 3D drive with Loud Colours on the dashboard. The car's screen really works, the roadside lights follow the beat, and the autopilot tells you why it does what it does. Pick from thirteen places, from tea hills to a cliff road and a snowbound pass, and eight cars, four of them far too fast, each yours to paint, tune and dress up. Choose Long drive to be carried from one place to the next, or let Sleep mode take you through a quiet night. Grumpy rides on the dashboard.",
       learned: "How drivers keep their distance in traffic, how a car steers itself along a path, why tyres let go, and testing it all on hundreds of simulated kilometres.",
       stack: ["JavaScript", "three.js", "WebGL", "Simulation"],
       pics: [["Monsoon coast", "drive/pic-coast.webp", "#coast-57"], ["Inside the car", "drive/pic-cabin.webp", "#coast-57"], ["Neon grid", "drive/pic-neon.webp", "#neon-57"], ["Maple road", "drive/pic-maple.webp", "#maple-57"]],

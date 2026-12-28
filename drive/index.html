@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Loud Miles by Aminur</title>
-<meta name="description" content="An endless drive with a working car screen, traffic, an autopilot that explains itself, and lights that follow the music.">
+<meta name="description" content="An endless drive through thirteen places, with real weather, a working car screen, an autopilot that explains itself, and lights that follow the music.">
 <meta property="og:title" content="Loud Miles">
 <meta property="og:description" content="An endless 3D drive, with a music visualizer on the dashboard and lights that follow the beat.">
 <meta property="og:type" content="website">
@@ -18,10 +18,10 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<script src="../assets/shell.js?v=51"></script>
+<script src="../assets/shell.js?v=52"></script>
 <link rel="expect" href="#poster" blocking="render">
-<link rel="stylesheet" href="../assets/shell.css?v=51">
-<link rel="stylesheet" href="drive.css?v=51">
+<link rel="stylesheet" href="../assets/shell.css?v=52">
+<link rel="stylesheet" href="drive.css?v=52">
 </head>
 <body class="pre">
 <canvas id="c" data-stage="out" tabindex="-1" aria-label="The road ahead" role="img"></canvas>
@@ -72,30 +72,36 @@
   <div class="r"><button type="button" data-k="down">Brake</button><button type="button" data-k="boost" class="bst">Boost</button><button type="button" data-k="up" class="gas">Go</button></div>
 </div>
 <aside class="sheet" id="sheet" hidden aria-label="Garage and settings">
-  <header><div class="tabs" id="tabs" role="tablist"></div><button type="button" id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <header><div class="tabs" id="tabs" role="tablist"></div><button type="button" id="find" aria-label="Find a setting" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg></button><button type="button" id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <input class="text q" id="q" type="search" placeholder="Find a setting, like brakes or rain" aria-label="Find a setting" maxlength="30" autocomplete="off" hidden>
+  <div class="subs" id="subs" role="group" aria-label="Section"></div>
   <div class="body" id="body"></div>
+  <div class="tools" id="tools" role="group" aria-label="Car tools" hidden></div>
 </aside>
 <input type="file" id="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.flac,.ogg,.wav,.lrc" multiple hidden>
 <input type="file" id="pic" accept="image/*" hidden>
 <div class="help" id="help" hidden></div>
 
-<link rel="preload" as="script" data-run data-kb="168" href="vendor/three.min.js?v=51">
-<link rel="preload" as="script" data-run href="../loud/sound.js?v=51">
-<link rel="preload" as="script" data-run data-kb="24" href="../loud/bloom.js?v=51">
-<link rel="preload" as="script" data-run href="../loud/garden.js?v=51">
-<link rel="preload" as="script" data-run href="../loud/night.js?v=51">
-<link rel="preload" as="script" data-run data-kb="42" href="../loud/scenes.js?v=51">
-<link rel="preload" as="script" data-run href="../loud/moods.js?v=51">
-<link rel="preload" as="script" data-run href="../loud/words.js?v=51">
-<link rel="preload" as="script" data-run href="js/loud-engine.js?v=51">
-<link rel="preload" as="script" data-run href="js/road.js?v=51">
-<link rel="preload" as="script" data-run data-kb="22" href="js/world.js?v=51">
-<link rel="preload" as="script" data-run data-kb="22" href="js/cars.js?v=51">
-<link rel="preload" as="script" data-run href="js/drive.js?v=51">
-<link rel="preload" as="script" data-run href="js/fx.js?v=51">
-<link rel="preload" as="script" data-run href="js/screen.js?v=51">
-<link rel="preload" as="script" data-run href="js/noise.js?v=51">
-<link rel="preload" as="script" data-run href="js/score.js?v=51">
-<link rel="preload" as="script" data-run data-kb="22" href="js/main.js?v=51">
+<link rel="preload" as="script" data-run data-kb="168" href="vendor/three.min.js?v=52">
+<link rel="preload" as="script" data-run href="../loud/sound.js?v=52">
+<link rel="preload" as="script" data-run data-kb="24" href="../loud/bloom.js?v=52">
+<link rel="preload" as="script" data-run href="../loud/garden.js?v=52">
+<link rel="preload" as="script" data-run href="../loud/night.js?v=52">
+<link rel="preload" as="script" data-run data-kb="42" href="../loud/scenes.js?v=52">
+<link rel="preload" as="script" data-run href="../loud/moods.js?v=52">
+<link rel="preload" as="script" data-run href="../loud/words.js?v=52">
+<link rel="preload" as="script" data-run href="js/loud-engine.js?v=52">
+<link rel="preload" as="script" data-run href="js/road.js?v=52">
+<link rel="preload" as="script" data-run data-kb="18" href="js/scenery.js?v=52">
+<link rel="preload" as="script" data-run data-kb="18" href="js/places.js?v=52">
+<link rel="preload" as="script" data-run data-kb="28" href="js/world.js?v=52">
+<link rel="preload" as="script" data-run data-kb="22" href="js/body.js?v=52">
+<link rel="preload" as="script" data-run data-kb="22" href="js/cars.js?v=52">
+<link rel="preload" as="script" data-run href="js/drive.js?v=52">
+<link rel="preload" as="script" data-run href="js/fx.js?v=52">
+<link rel="preload" as="script" data-run href="js/screen.js?v=52">
+<link rel="preload" as="script" data-run href="js/noise.js?v=52">
+<link rel="preload" as="script" data-run href="js/score.js?v=52">
+<link rel="preload" as="script" data-run data-kb="22" href="js/main.js?v=52">
 </body>
 </html>
